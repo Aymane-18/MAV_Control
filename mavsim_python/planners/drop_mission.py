@@ -223,7 +223,7 @@ class DropMission:
         return path
 
     def _velocity_ned(self, s):
-        return s.Vg * np.array([np.cos(s.gamma) * np.cos(s.chi), np.cos(s.gamma) * np.sin(s.chi), np.sin(s.gamma)])
+        return s.Vg * np.array([np.cos(s.gamma) * np.cos(s.chi), np.cos(s.gamma) * np.sin(s.chi), -np.sin(s.gamma)])
 
     # -------------------------------------------------------------- step
     def step(self):

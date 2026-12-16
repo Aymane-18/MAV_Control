@@ -11,6 +11,7 @@ from tools.rotations import Euler2Quaternion, quaternion_to_euler
 import parameters.aerosonde_parameters as MAV
 from parameters.simulation_parameters import ts_simulation as Ts
 from message_types.msg_delta import MsgDelta
+from models.mav_dynamics_control import lift_drag_coefficients
 
 
 def compute_model(mav, trim_state, trim_input):
@@ -104,7 +105,7 @@ def compute_tf_model(mav, trim_state, trim_input):
     dT_dVa_val = dT_dVa(mav, Va_trim, trim_input.throttle)
     dT_ddelta_t_val = dT_ddelta_t(mav, Va_trim, trim_input.throttle)
 
-    a_V1 = (MAV.rho * Va_trim * MAV.S_wing / MAV.mass) * (MAV.C_D_0 + MAV.C_D_alpha * alpha_trim + MAV.C_D_delta_e * trim_input.elevator) - dT_dVa_val / MAV.mass
+    a_V1 = (MAV.rho * Va_trim * MAV.S_wing / MAV.mass) * (lift_drag_coefficients(alpha_trim)[1] + MAV.C_D_delta_e * trim_input.elevator) - dT_dVa_val / MAV.mass
     a_V2 = dT_ddelta_t_val / MAV.mass
     a_V3 = MAV.gravity * np.cos(theta_trim - alpha_trim)
 

@@ -17,6 +17,22 @@ import parameters.aerosonde_parameters as MAV
 from tools.rotations import quaternion_to_rotation, quaternion_to_euler
 
 
+def lift_drag_coefficients(alpha):
+    """
+    Nonlinear lift and drag coefficients from the book (eqs 4.9-4.11):
+    the linear lift curve is blended into flat-plate lift past stall with the
+    sigmoid sigma(alpha), and drag is parasitic plus induced drag.
+    """
+    e_neg = np.exp(-MAV.M * (alpha - MAV.alpha0))
+    e_pos = np.exp(MAV.M * (alpha + MAV.alpha0))
+    sigma = (1 + e_neg + e_pos) / ((1 + e_neg) * (1 + e_pos))
+    C_L_linear = MAV.C_L_0 + MAV.C_L_alpha * alpha
+    C_L = (1 - sigma) * C_L_linear \
+        + sigma * 2 * np.sign(alpha) * np.sin(alpha)**2 * np.cos(alpha)
+    C_D = MAV.C_D_p + C_L_linear**2 / (np.pi * MAV.e * MAV.AR)
+    return C_L, C_D
+
+
 class MavDynamics(MavDynamicsForces):
     def __init__(self, Ts):
         super().__init__(Ts)
@@ -110,11 +126,13 @@ class MavDynamics(MavDynamicsForces):
             Fgz = MAV.mass * MAV.gravity * (e3**2 + e0**2 - e1**2 - e2**2)
 
             # Compute aerodynamic force coefficients using provided summary equations
-            CX_alpha = -(MAV.C_D_0 + MAV.C_D_alpha * self._alpha) * np.cos(self._alpha) + (MAV.C_L_0+ MAV.C_L_alpha * self._alpha) * np.sin(self._alpha)
+            # lift and drag with stall blending and induced drag (book eqs 4.9-4.11)
+            C_L, C_D = lift_drag_coefficients(self._alpha)
+            CX_alpha = -C_D * np.cos(self._alpha) + C_L * np.sin(self._alpha)
             CX_q = -MAV.C_D_q * np.cos(self._alpha) + MAV.C_L_q * np.sin(self._alpha)
             CX_delta_e = -MAV.C_D_delta_e * np.cos(self._alpha) + MAV.C_L_delta_e * np.sin(self._alpha)
 
-            CZ_alpha = -(MAV.C_D_0 + MAV.C_D_alpha * self._alpha)*np.sin(self._alpha) - (MAV.C_L_0+ MAV.C_L_alpha * self._alpha) * np.cos(self._alpha)
+            CZ_alpha = -C_D * np.sin(self._alpha) - C_L * np.cos(self._alpha)
             CZ_q = -MAV.C_D_q * np.sin(self._alpha) - MAV.C_L_q * np.cos(self._alpha)
             CZ_delta_e = -MAV.C_D_delta_e * np.sin(self._alpha) - MAV.C_L_delta_e * np.cos(self._alpha)
 
@@ -207,7 +225,7 @@ class MavDynamics(MavDynamicsForces):
         self.true_state.theta = theta
         self.true_state.psi = psi
         self.true_state.Vg = np.linalg.norm(pdot)
-        self.true_state.gamma = np.arcsin(pdot.item(2) / self.true_state.Vg)
+        self.true_state.gamma = np.arcsin(-pdot.item(2) / self.true_state.Vg)  # climb positive
         self.true_state.chi = np.arctan2(pdot.item(1), pdot.item(0))
         self.true_state.p = self._state.item(10)
         self.true_state.q = self._state.item(11)

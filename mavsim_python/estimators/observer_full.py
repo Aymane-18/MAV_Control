@@ -161,7 +161,7 @@ def to_MsgState(x):
     state.alpha = np.arctan2(v_air.item(2), v_air.item(0))
     state.beta = np.arcsin(np.clip(v_air.item(1) / max(state.Va, 1e-3), -1, 1))
     state.Vg = np.linalg.norm(v_i)
-    state.gamma = np.arcsin(np.clip(v_i.item(2) / max(state.Vg, 1e-3), -1, 1))
+    state.gamma = np.arcsin(np.clip(-v_i.item(2) / max(state.Vg, 1e-3), -1, 1))  # climb positive
     state.chi = np.arctan2(v_i.item(1), v_i.item(0))
     return state
 

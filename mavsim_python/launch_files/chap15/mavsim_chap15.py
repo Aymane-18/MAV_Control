@@ -54,7 +54,7 @@ def hud_text():
             f"<span style='color:{col}'><b>{a.status}</b></span>"]
     if a.mode in ('PATROL', 'ENGINE OUT'):
         rows.append(f'altitude {s.altitude:5.1f} m &nbsp; airspeed {s.Va:4.1f} m/s &nbsp; '
-                    f'sink {max(0., s.Vg * np.sin(s.gamma)):3.1f} m/s')   # gamma > 0: descending (NED)
+                    f'sink {max(0., -s.Vg * np.sin(s.gamma)):3.1f} m/s')   # gamma < 0: descending
     if a.engine_out is not None:
         eo = a.engine_out
         site = eo.site
