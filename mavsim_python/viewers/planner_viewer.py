@@ -49,7 +49,10 @@ class PlannerViewer:
         DrawMap(world_map, self.window)
         # draw things to the screen
         for i in range(1, tree.num_waypoints):
-            if dubins_path == None:
+            parent = int(tree.parent.item(i))
+            if dubins_path is None or not (np.isfinite(tree.course[i])
+                                           and np.isfinite(tree.course[parent])):
+                # straight-line trees store course = inf: draw straight edges
                 points = self.get_straight_line_points(tree, i)
             else:
                 points = self.get_dubins_points(tree,i,radius,dubins_path)

@@ -226,8 +226,4 @@ def mod(x: float):
     '''
     wrap x to be between 0 and 2*pi
     '''
-    while x < 0:
-        x += 2*np.pi
-    while x > 2*np.pi:
-        x -= 2*np.pi
-    return x
+    return np.mod(x, 2*np.pi)
