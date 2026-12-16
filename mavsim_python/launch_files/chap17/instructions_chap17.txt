@@ -1,0 +1,54 @@
+Chapter 17 - Precision package drop into a moving truck
+
+UAV-1 orbits the truck and keeps its camera on it. UAV-2 carries three
+packages and drops them, one per pass, into the truck's open cargo bed.
+The truck is known only from the two cameras (the shared Kalman filter of
+chapter 16). See also the book's supplement "Dropping an Object on a
+Target".
+
+Run:  python launch_files/chap17/mavsim_chap17.py
+      (set SEED, N_PACKAGES, DROP_HEIGHT, WIND_NE, AUTO_CAMERA)
+
+Files
+  tools/make_truck_stl.py      builds viewers/truck.stl (semi-truck with an
+                               open cargo bed); the STL attribute of each
+                               triangle stores its part, for colors
+  models/package_dynamics.py   falling package with drag in the wind;
+                               predict_impact() is the bomb sight
+  planners/drop_mission.py     the two aircraft, the drop-run guidance,
+                               the release decision and the scoring
+  viewers/city_world_viewer.py truck model, packages, impact-point cross
+
+17.1 The falling package. Model it as a point mass with quadratic drag
+relative to the air:  m dv/dt = m g - 1/2 rho Cd A |v - w| (v - w).
+For a dense 4 kg box of 0.3 m the terminal speed is about 26 m/s. Show
+how far a 1 m/s gust pushes it during the fall, for 2 kg and 4 kg boxes,
+and for drops from 15 m and 25 m (lighter and higher = further).
+
+17.2 The bomb sight (CCIP). At every instant, simulate the package's fall
+from the aircraft's current position and velocity, with the steady wind,
+down to the bed floor. That gives the impact point and the fall time
+t_f. The bed will then be at  p_truck + v_truck * t_f  (plus the bed's
+offset from the truck's middle). The difference, split into along and
+across the truck's direction, is what the aircraft must null.
+
+17.3 Lining up. Get well behind the truck, then hold its lane line. Start
+the drop run only after tracking the line steadily for 2 s at least
+120 m behind the truck. In the run, descend to the drop height (15 m above
+the street, which is clear of buildings), hold a line offset sideways by
+the package's wind drift (measured continuously as the bomb sight's
+cross error minus the aircraft's own offset), and close in a few m/s
+faster than the truck.
+
+17.4 Release. Release when the impact point reaches the bed (the along
+error changes sign) if the cross error is under 0.8 m, the aircraft is
+within 3 m of the drop height, and a camera has seen the truck in the
+last 1.5 s. Otherwise, climb out straight along the street and try again.
+
+17.5 Losing the truck. If no camera has seen the truck for 8 s, stop
+extrapolating its motion (it may have turned), widen the search around
+its last position, and do not drop until it is seen again.
+
+17.6 Test it. Over 20 random missions (city, truck route, wind up to
+6 m/s with gusts), 51 of 60 packages were released within 10 minutes and
+49 of those landed in the bed, typically within 0.6 m of its center.

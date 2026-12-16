@@ -88,6 +88,10 @@ class CityWorldViewer:
         self.window.addItem(self.site_ring)
         self.site_label = gl.GLTextItem(pos=(0, 0, -100), text='', color=(255, 70, 50, 255))
         self.window.addItem(self.site_label)
+        self.package_items, self.package_trails = [], []
+        self.ccip = gl.GLLinePlotItem(pos=np.zeros((2, 3)), width=3, mode='lines', color=(1, 1, 1, 0.0), antialias=True)
+        self.ccip.setGLOptions('translucent')
+        self.window.addItem(self.ccip)
         self.reach_ring = gl.GLLinePlotItem(pos=np.zeros((2, 3)), width=3, color=(1.0, 0.9, 0.2, 0.0), antialias=True)
         self.reach_ring.setGLOptions('translucent')
         self.window.addItem(self.reach_ring)
@@ -273,23 +277,21 @@ class CityWorldViewer:
         self.coverage_item.setGLOptions('translucent')
         self.window.addItem(self.coverage_item)
 
-    def _add_truck(self, s=1.6):
-        # local frame: x forward, y left, z up (cab red, box white)
-        def box(x0, x1, y0, y1, z0, z1):
-            return [(x0, y0, z0), (x1, y0, z0), (x1, y1, z0), (x0, y1, z0),
-                    (x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)]
-        verts, faces, colors = [], [], []
-        for b, col in ((box(-6.5, 3.0, -1.3, 1.3, 1.0, 4.0), (0.95, 0.95, 0.93)),
-                       (box(3.2, 6.0, -1.25, 1.25, 1.0, 3.4), (0.85, 0.12, 0.10)),
-                       (box(-6.0, 5.5, -1.1, 1.1, 0.4, 1.0), (0.12, 0.12, 0.13))):
-            base = len(verts)
-            verts += [tuple(s * np.array(v)) for v in b]
-            for (a_, b_, c_, d_), nrm in (((0, 1, 5, 4), (0, -1, 0)), ((1, 2, 6, 5), (1, 0, 0)), ((2, 3, 7, 6), (0, 1, 0)),
-                                          ((3, 0, 4, 7), (-1, 0, 0)), ((4, 5, 6, 7), (0, 0, 1))):
-                cc = _shade(col, np.array(nrm, float), 0.6)
-                faces += [(base + a_, base + b_, base + c_), (base + a_, base + c_, base + d_)]
-                colors += [cc, cc]
-        md = gl.MeshData(vertexes=np.array(verts, float), faces=np.array(faces), faceColors=np.array(colors))
+    def _add_truck(self, scale=1.0):
+        """semi-truck with an open cargo bed from viewers/truck.stl (made by
+        tools/make_truck_stl.py); the STL attribute of each triangle is its part"""
+        from tools.make_truck_stl import PART_COLORS
+        m = stl_mesh.Mesh.from_file(os.path.join(os.path.dirname(__file__), 'truck.stl'))
+        tri = scale * m.vectors                       # local: x forward, y left, z up
+        n = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
+        n /= np.linalg.norm(n, axis=1, keepdims=True) + 1e-12
+        light = np.array([0.3, 0.5, 0.8]); light /= np.linalg.norm(light)
+        k = 0.55 + 0.45 * np.abs(n @ light)
+        base = np.array([PART_COLORS.get(int(p), (0.5, 0.5, 0.5)) for p in m.attr.ravel()])
+        colors = np.column_stack((np.clip(base * k[:, None], 0, 1), np.ones(len(tri))))
+        verts = tri.reshape(-1, 3)
+        faces = np.arange(len(verts)).reshape(-1, 3)
+        md = gl.MeshData(vertexes=verts, faces=faces, faceColors=colors)
         self.truck = gl.GLMeshItem(meshdata=md, smooth=False, drawEdges=False, glOptions='opaque')
         self.window.addItem(self.truck)
 
@@ -385,6 +387,35 @@ class CityWorldViewer:
             col = (0.2, 0.95, 0.35, 0.95) if ok else (0.55, 0.55, 0.55, 0.6)
             self.site_marks[k].setData(pos=np.column_stack((s_['e'] + r * np.cos(th), s_['n'] + r * np.sin(th),
                                                             np.full(40, 1.5))), color=col)
+
+    def show_packages(self, packages):
+        '''packages: list of objects with .position_ned() (3,), .trail (list of NED points)'''
+        cube = np.array([(-1, -1, -1), (1, -1, -1), (1, 1, -1), (-1, 1, -1), (-1, -1, 1), (1, -1, 1), (1, 1, 1), (-1, 1, 1)]) * 0.35
+        faces = np.array([(0, 1, 5), (0, 5, 4), (1, 2, 6), (1, 6, 5), (2, 3, 7), (2, 7, 6), (3, 0, 4), (3, 4, 7), (4, 5, 6), (4, 6, 7)])
+        while len(self.package_items) < len(packages):
+            col = np.array([(0.80, 0.62, 0.38, 1), (0.70, 0.52, 0.30, 1)] * 5)
+            md = gl.MeshData(vertexes=cube, faces=faces, faceColors=col)
+            it = gl.GLMeshItem(meshdata=md, smooth=False, glOptions='opaque')
+            self.window.addItem(it); self.package_items.append(it)
+            tr = gl.GLLinePlotItem(pos=np.zeros((2, 3)), width=2, color=(1.0, 0.85, 0.4, 0.8), antialias=True)
+            tr.setGLOptions('translucent')
+            self.window.addItem(tr); self.package_trails.append(tr)
+        for it, tr, pk in zip(self.package_items, self.package_trails, packages):
+            p = pk.position_ned()
+            it.resetTransform(); it.translate(p[1], p[0], -p[2])
+            it.setVisible(True)
+            if len(pk.trail) > 1:
+                t = np.array(pk.trail)
+                tr.setData(pos=np.column_stack((t[:, 1], t[:, 0], -t[:, 2])))
+
+    def show_ccip(self, point_ne, size=6.0, color=(1.0, 1.0, 1.0, 0.95)):
+        '''bomb-sight cross on the ground where the package would land now'''
+        if point_ne is None:
+            self.ccip.setData(color=(1, 1, 1, 0.0)); return
+        n, e = point_ne
+        z = 0.5
+        self.ccip.setData(pos=np.array([(e - size, n, z), (e + size, n, z), (e, n - size, z), (e, n + size, z)]),
+                          color=color)
 
     def update_coverage(self, coverage):
         img = np.zeros(coverage.shape[::-1] + (4,), np.ubyte)
