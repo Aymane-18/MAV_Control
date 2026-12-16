@@ -37,82 +37,61 @@ class Autopilot:
                         kp=AP.pitch_kp,
                         kd=AP.pitch_kd,
                         limit=np.radians(45))
-        # throttle gains (unitless)
-        self.E_kp = 0
-        self.E_ki = 0
-        # pitch gains
-        self.L_kp = 0
-        self.L_ki = 0
-        # saturated altitude error
-        self.h_error_max = 0  # meters
-        self.E_integrator = 0
-        self.L_integrator = 0
-        self.E_error_d1 = 0
-        self.L_error_d1 = 0
-        self.delta_t_d1 = 0
-        self.theta_c_d1 = 0
-        self.theta_c_max = 0
+        # Energies are divided by m*g, so they are in meters:
+        #   potential  h,   kinetic  Va^2 / (2 g)
+        # total energy error   E = (h_c - h) + (Va_c^2 - Va^2) / (2 g)  -> throttle
+        # energy balance error B = (h_c - h) - (Va_c^2 - Va^2) / (2 g)  -> pitch
+        self.E_kp = 0.02      # throttle per meter of total energy error
+        self.E_ki = 0.008
+        self.L_kp = 0.012     # pitch (rad) per meter of balance error
+        self.L_ki = 0.004
+        self.h_error_max = 15.0          # meters: altitude error used is limited to this
+        self.theta_c_max = np.radians(25)
+        self.delta_t_trim = 0.6
+        self.E_integrator = 0.0
+        self.L_integrator = 0.0
         self.Ts = ts_control
         self.commanded_state = MsgState()
 
-def update(self, cmd, state):
-    ### 1. Lateral Autopilot ###
-    # Compute desired roll angle (phi_c) from course command (chi_c)
-    phi_c = self.course_from_roll.update(cmd.course - state.chi)
-    phi_c = self.saturate(phi_c, -np.radians(30), np.radians(30))  # limit to ±30 degrees
+    def update(self, cmd, state):
+        # ---- lateral autopilot (same as the successive-loop autopilot)
+        chi_c = wrap(cmd.course_command, state.chi)
+        phi_c = self.saturate(cmd.phi_feedforward + self.course_from_roll.update(chi_c, state.chi),
+                              -np.radians(30), np.radians(30))
+        delta_a = self.roll_from_aileron.update(phi_c, state.phi, state.p)
+        delta_r = self.yaw_damper.update(state.r)
 
-    # Compute aileron deflection using roll controller
-    delta_a = self.roll_from_aileron.update(phi_c - state.phi, state.p)
+        # ---- longitudinal: total energy control
+        g = MAV.gravity
+        h_error = self.saturate(cmd.altitude_command - state.altitude, -self.h_error_max, self.h_error_max)
+        k_error = (cmd.airspeed_command**2 - state.Va**2) / (2 * g)
+        E_error = h_error + k_error
+        B_error = h_error - k_error
 
-    # Compute rudder deflection using yaw damper
-    delta_r = self.yaw_damper.update(state.r)
+        delta_t_unsat = self.delta_t_trim + self.E_kp * E_error + self.E_ki * self.E_integrator
+        delta_t = self.saturate(delta_t_unsat, 0.0, 1.0)
+        if delta_t == delta_t_unsat:                  # anti-windup: integrate only when not saturated
+            self.E_integrator += self.Ts * E_error
 
-    ### 2. Longitudinal TECS Autopilot ###
-    # Compute altitude and airspeed errors
-    h_error = self.saturate(cmd.altitude - state.h, -self.h_error_max, self.h_error_max)
-    Va_error = cmd.airspeed - state.Va
+        theta_c_unsat = self.L_kp * B_error + self.L_ki * self.L_integrator
+        theta_c = self.saturate(theta_c_unsat, -self.theta_c_max, self.theta_c_max)
+        if theta_c == theta_c_unsat:
+            self.L_integrator += self.Ts * B_error
+        delta_e = self.pitch_from_elevator.update(theta_c, state.theta, state.q)
 
-    # Total Energy (E) error and Load Factor (L) error
-    E_error = Va_error + 9.81 * h_error  # Total energy error
-    L_error = -h_error  # Load factor error (opposite sign of h_error)
+        delta = MsgDelta(elevator=delta_e, aileron=delta_a, rudder=delta_r, throttle=delta_t)
+        self.commanded_state.altitude = cmd.altitude_command
+        self.commanded_state.Va = cmd.airspeed_command
+        self.commanded_state.phi = phi_c
+        self.commanded_state.theta = theta_c
+        self.commanded_state.chi = chi_c
+        return delta, self.commanded_state
 
-    # Integrate errors for PI control
-    self.E_integrator += (self.Ts / 2) * (E_error + self.E_error_d1)
-    self.L_integrator += (self.Ts / 2) * (L_error + self.L_error_d1)
-
-    # Compute throttle control (delta_t) using energy balance
-    delta_t = self.E_kp * E_error + self.E_ki * self.E_integrator
-    delta_t = self.saturate(delta_t, 0, 1)  # limit throttle between 0 and 1
-
-    # Compute pitch angle command (theta_c)
-    theta_c = self.L_kp * L_error + self.L_ki * self.L_integrator
-    theta_c = self.saturate(theta_c, -self.theta_c_max, self.theta_c_max)
-
-    # Compute elevator deflection (delta_e) using pitch controller
-    delta_e = self.pitch_from_elevator.update(theta_c - state.theta, state.q)
-
-    ### Construct Output ###
-    delta = MsgDelta(elevator=delta_e, aileron=delta_a, rudder=delta_r, throttle=delta_t)
-
-    # Update commanded state
-    self.commanded_state.altitude = cmd.altitude
-    self.commanded_state.Va = cmd.airspeed
-    self.commanded_state.phi = phi_c
-    self.commanded_state.theta = theta_c
-    self.commanded_state.chi = cmd.course
-
-    # Store previous errors for next iteration
-    self.E_error_d1 = E_error
-    self.L_error_d1 = L_error
-
-    return delta, self.commanded_state
-
-
-def saturate(self, input, low_limit, up_limit):
-    if input <= low_limit:
-        output = low_limit
-    elif input >= up_limit:
-        output = up_limit
-    else:
-        output = input
-    return output
+    def saturate(self, input, low_limit, up_limit):
+        if input <= low_limit:
+            output = low_limit
+        elif input >= up_limit:
+            output = up_limit
+        else:
+            output = input
+        return output

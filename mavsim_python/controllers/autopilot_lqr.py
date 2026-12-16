@@ -33,8 +33,11 @@ class Autopilot:
         BBlat = concatenate((M.B_lat, zeros((1,2))), axis=0)
         #Qlat = diag([0.001, 0.05, 0.5, 50, 1, 50.0])  # v, p, r, phi, chi, intChi
         #Qlat = diag([0.001, 0.02, 0.2, 30, 1, 10.0])
-        Qlat = diag([0.001, 1, 1, 1, 1, 0.1])
-        Rlat = diag([1.0, 1.0])
+        # sideslip (v) weighted heavily and the rudder made expensive, so the
+        # rudder coordinates the turn and the ailerons bank the aircraft into it
+        # (with v weighted 0.001 the design turned by skidding, up to 28 deg sideslip)
+        Qlat = diag([100, 1, 1, 1, 1, 0.1])
+        Rlat = diag([1.0, 10.0])
         #Rlat = diag([3.0, 3.0])
 
         #Rlat = diag([5, 5])  # aileron, rudder
@@ -66,14 +69,18 @@ class Autopilot:
         # ---------------- Lateral LQR ----------------
         errorAirspeed = state.Va - cmd.airspeed_command
         wrapped_chi = wrap(cmd.course_command, state.chi)
-        errorCourse = state.chi - wrapped_chi
-        errorCourse = saturate(errorCourse, -np.radians(5), np.radians(5))
+        errorCourse_raw = state.chi - wrapped_chi
+        errorCourse = saturate(errorCourse_raw, -np.radians(30), np.radians(30))
 
-        self.integratorCourse += 0.5 * self.Ts * (errorCourse + self.errorCourseD1)
+        # anti-windup: integrate only once the course error is inside the
+        # saturation band (otherwise a long turn winds the integrator up and
+        # the aircraft overshoots the new course)
+        if abs(errorCourse_raw) < np.radians(5):
+            self.integratorCourse += 0.5 * self.Ts * (errorCourse + self.errorCourseD1)
         self.errorCourseD1 = errorCourse
 
         xLat = array([
-            [errorAirspeed * np.sin(state.beta)],
+            [state.Va * np.sin(state.beta)],              # side velocity v
             [state.p],
             [state.r],
             [state.phi],
@@ -89,9 +96,10 @@ class Autopilot:
                               state.altitude - 0.2 * AP.altitude_zone,
                               state.altitude + 0.2 * AP.altitude_zone)
         errorAltitude = -(state.altitude - altitude_c)
-  
 
-        self.integratorAltitude += 0.5 * self.Ts * (errorAltitude + self.errorAltitudeD1)
+        # anti-windup: only integrate altitude error near the commanded altitude
+        if abs(cmd.altitude_command - state.altitude) < 0.2 * AP.altitude_zone:
+            self.integratorAltitude += 0.5 * self.Ts * (errorAltitude + self.errorAltitudeD1)
         self.errorAltitudeD1 = errorAltitude
 
         self.integratorAirspeed += 0.5 * self.Ts * (errorAirspeed + self.errorAirspeedD1)
@@ -102,8 +110,8 @@ class Autopilot:
             [errorAirspeed * np.sin(state.alpha)],  # approximate w
             [state.q],
             [state.theta],
-            [errorAltitude],
-            [self.integratorAltitude],
+            [-errorAltitude],                 # h - h_c (A_lon uses altitude h)
+            [-self.integratorAltitude],
             [self.integratorAirspeed]
         ])
         uLon = -self.Klon @ xLon

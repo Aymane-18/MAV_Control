@@ -4,6 +4,7 @@ compute_ss_model
     - Update history:  
         2/4/2019 - RWB
 """
+import os
 import numpy as np
 from scipy.optimize import minimize
 from tools.rotations import Euler2Quaternion, quaternion_to_euler
@@ -19,7 +20,7 @@ def compute_model(mav, trim_state, trim_input):
     a_V1, a_V2, a_V3 = compute_tf_model(mav, trim_state, trim_input)
 
     # write transfer function gains to file
-    file = open('/Users/aymanesaissi/Desktop/mavsim_public-main/mavsim_python/models/model_coef.py', 'w')
+    file = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'model_coef.py'), 'w')
     file.write('import numpy as np\n')
     file.write('x_trim = np.array([[%f, %f, %f, %f, %f, %f, %f, %f, %f, %f, %f, %f, %f]]).T\n' %
                (trim_state.item(0), trim_state.item(1), trim_state.item(2), trim_state.item(3),
@@ -146,9 +147,13 @@ def compute_ss_model(mav, trim_state, trim_input):
     # Lateral inputs: [aileron, rudder]
     lat_inputs = [1, 2]
 
-    # Extract longitudinal A and B matrices
+    # Extract longitudinal A and B matrices; index 2 of the state is the down
+    # position, so flip its sign to get the book's altitude h = -p_d
     A_lon = A[np.ix_(lon_states, lon_states)]
     B_lon = B[np.ix_(lon_states, lon_inputs)]
+    T = np.diag([1., 1., 1., 1., -1.])
+    A_lon = T @ A_lon @ T
+    B_lon = T @ B_lon
 
     # Extract lateral A and B matrices
     A_lat = A[np.ix_(lat_states, lat_states)]
