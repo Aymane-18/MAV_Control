@@ -1,0 +1,57 @@
+Chapter 18: import and replay of real flight data
+
+The chapters so far only simulate. From here on the simulation is compared
+with real flights, and the first step is to read real flight records
+correctly: every channel with the right meaning, units, axes and timing.
+This chapter checks the data handling only; it makes no claim about how well
+the simulation predicts a flight (that is chapter 19).
+
+Data: IDF_DS fixed-wing telemetry benchmark (Garcia Gascon et al.,
+Universitat Politecnica de Valencia; Zenodo 10.5281/zenodo.16992976;
+Scientific Data, doi 10.1038/s41597-026-06716-3; CC-BY-4.0). The SpeedyBee
+subset: a small conventional airplane (elevator, flaperons, rudder) on a
+SpeedyBee F405 WING running INAV 7.1.1, flying a 17-waypoint autonomous
+mission over a field near Cheste, Spain. Get it with
+    python tools/fetch_idfds.py            (581 MB, MD5 checked, into data/)
+The data folder is not in the repository.
+
+Files
+  flight_data/flight_record.py   a recorded flight in the book's conventions;
+                                 each stream keeps its own timestamps; gaps are
+                                 reported, never silently bridged
+  flight_data/idfds.py           the importer: every channel conversion and how
+                                 it was established; flown_waypoints()
+  flight_data/checks.py          acceptance checks: the converted channels must
+                                 agree with each other as the physics requires
+  tools/make_idfds_manifest.py   manifest (checksums, contents, checks of every
+                                 lap, repeat-import fingerprints)
+  flight_data/idfds_manifest.json, flight_data/idfds_quality_report.md
+  viewers/replay_viewer.py       3D replay with plots on one time axis
+  mavsim_chap18.py               replay one lap (set LAP)
+
+What the logs turned out to contain (found from the data, not assumed)
+  - telemetry at 62.5 Hz with no gaps in any lap; GPS at 5 Hz on the same clock
+  - INAV body axes are front-left-up: pitch and yaw rates change sign
+  - INAV pitch is positive nose DOWN; attitude is in tenths of a degree
+  - navigation position/velocity: north-east-UP, cm and cm/s from home; the
+    origin differs from the GPS home by a constant on each lap (up to ~40 m)
+  - accelerometer scale acc_1G = 2048 (from the log header): |a| = 1.00 g
+  - wind is the velocity of the air: airspeed = ground velocity - wind
+  - servo 1 = elevator, servos 2 and 3 = flaperons (identical), servo 4 = rudder
+  - no airspeed channel: airspeed here is derived (ground speed - INAV wind)
+  - the QGroundControl plan in the archive is NOT the mission these laps flew
+
+Results (see the quality report)
+  - 110 laps (1-111 without 68; laps 112-120 of the readme are not in the
+    archive). 109 pass every convention check and import repeatably.
+  - Lap 69: navigation position jumps of up to 75 m (fails).
+  - Laps 33-40: no GPS and no wind/flags channels. Laps 53-57: GPS gaps of
+    17-37 s. 30 laps have an INAV wind estimate that is missing or not usable,
+    so their derived airspeed should not be trusted.
+
+Still unknown, needed for chapter 19
+  - the airframe: mass, inertia, wing geometry, propeller (not in the archive;
+    the paper may give some of it)
+  - servo PWM to surface-angle calibration
+  - true airspeed (not logged); chapter 19 will have to work from ground
+    speed and the wind estimate, or identify both

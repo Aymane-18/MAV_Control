@@ -128,3 +128,6 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# flight datasets (chapter 18): fetched with mavsim_python/tools/fetch_idfds.py
+data/
