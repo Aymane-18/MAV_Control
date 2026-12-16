@@ -41,108 +41,89 @@ class DubinsParameters:
         chie = self.chi_e
         R = self.radius
         ell = np.linalg.norm(pe[0:2] - ps[0:2])
+        e1 = np.array([[1.], [0.], [0.]])
 
         if ell < 2 * R:
             print('Error in Dubins Parameters: Distance between nodes must be larger than 2R.')
+            self.length = np.inf
+            return
+
+        # circle centers: right (r) and left (l) at the start (s) and end (e)
+        crs = ps + R * rotz(np.pi/2) @ np.array([[np.cos(chis)], [np.sin(chis)], [0]])
+        cls = ps + R * rotz(-np.pi/2) @ np.array([[np.cos(chis)], [np.sin(chis)], [0]])
+        cre = pe + R * rotz(np.pi/2) @ np.array([[np.cos(chie)], [np.sin(chie)], [0]])
+        cle = pe + R * rotz(-np.pi/2) @ np.array([[np.cos(chie)], [np.sin(chie)], [0]])
+
+        # Case 1: RSR
+        theta = angle(cre - crs)
+        L1 = np.linalg.norm(crs[0:2] - cre[0:2]) \
+            + R * mod(2*np.pi + mod(theta - np.pi/2) - mod(chis - np.pi/2)) \
+            + R * mod(2*np.pi + mod(chie - np.pi/2) - mod(theta - np.pi/2))
+
+        # Case 2: RSL
+        ell = np.linalg.norm(cle[0:2] - crs[0:2])
+        if ell < 2 * R:
+            L2 = np.inf
         else:
-            # Compute centers
-            crs = ps + R * rotz(np.pi/2) @ np.array([[np.cos(chis)], [np.sin(chis)], [0]])
-            cls = ps + R * rotz(-np.pi/2) @ np.array([[np.cos(chis)], [np.sin(chis)], [0]])
-            cre = pe + R * rotz(np.pi/2) @ np.array([[np.cos(chie)], [np.sin(chie)], [0]])
-            cle = pe + R * rotz(-np.pi/2) @ np.array([[np.cos(chie)], [np.sin(chie)], [0]])
+            theta = angle(cle - crs)
+            theta2 = theta - np.pi/2 + np.arcsin(2*R/ell)
+            L2 = np.sqrt(ell**2 - 4*R**2) \
+                + R * mod(2*np.pi + mod(theta2) - mod(chis - np.pi/2)) \
+                + R * mod(2*np.pi + mod(theta2 + np.pi) - mod(chie + np.pi/2))
 
-            # Compute path lengths
-            # Case 1: RSR
-            theta = np.arctan2(cre[1,0] - crs[1,0], cre[0,0] - crs[0,0])
-            L1 = np.linalg.norm(crs[0:2] - cre[0:2]) + R * (mod(theta - chis) + mod(chie - theta))
+        # Case 3: LSR
+        ell = np.linalg.norm(cre[0:2] - cls[0:2])
+        if ell < 2 * R:
+            L3 = np.inf
+        else:
+            theta = angle(cre - cls)
+            theta2 = np.arccos(2*R/ell)
+            L3 = np.sqrt(ell**2 - 4*R**2) \
+                + R * mod(2*np.pi + mod(chis + np.pi/2) - mod(theta + theta2)) \
+                + R * mod(2*np.pi + mod(chie - np.pi/2) - mod(theta + theta2 - np.pi))
 
-            # Case 2: RSL
-            ell = np.linalg.norm(cre[0:2] - crs[0:2])
-            temp = 2*R/ell
-            if temp > 1.0:
-                temp = 1.0
-            theta = np.arctan2(cre[1,0] - crs[1,0], cre[0,0] - crs[0,0])
-            L2 = np.sqrt(ell**2 - 4*R**2) + R*(mod(theta - chis) + mod(theta - np.pi - chie))
+        # Case 4: LSL
+        theta = angle(cle - cls)
+        L4 = np.linalg.norm(cls[0:2] - cle[0:2]) \
+            + R * mod(2*np.pi + mod(chis + np.pi/2) - mod(theta + np.pi/2)) \
+            + R * mod(2*np.pi + mod(theta + np.pi/2) - mod(chie + np.pi/2))
 
-            # Case 3: LSR
-            ell = np.linalg.norm(cle[0:2] - cls[0:2])
-            temp = 2*R/ell
-            if temp > 1.0:
-                temp = 1.0
-            theta = np.arctan2(cle[1,0] - cls[1,0], cle[0,0] - cls[0,0])
-            L3 = np.sqrt(ell**2 - 4*R**2) + R*(mod(chis - theta) + mod(chie - theta + np.pi))
-
-            # Case 4: LSL
-            theta = np.arctan2(cle[1,0] - cls[1,0], cle[0,0] - cls[0,0])
-            L4 = np.linalg.norm(cls[0:2] - cle[0:2]) + R * (mod(chis - theta) + mod(theta - chie))
-
-            # Pick shortest path
-            Ls = [L1, L2, L3, L4]
-            L = min(Ls)
-            idx = np.argmin(Ls)
-
-            # Set parameters according to best path
-            if idx == 0:
-                # RSR
-                self.center_s = crs
-                self.dir_s = 1
-                self.center_e = cre
-                self.dir_e = 1
-                q1 = (cre - crs) / np.linalg.norm(cre - crs)
-                self.r1 = crs + R * rotz(-np.pi/2) @ q1
-                self.n1 = q1
-                self.r2 = self.r1 + (np.linalg.norm(cre-crs) - 2*R) * q1
-                self.r3 = cre + R * rotz(-np.pi/2) @ q1
-                self.n3 = q1
-
-            elif idx == 1:
-                # RSL
-                self.center_s = crs
-                self.dir_s = 1
-                self.center_e = cle
-                self.dir_e = -1
-                q1 = (cle - crs) / np.linalg.norm(cle - crs)
-                ell = np.linalg.norm(cle[0:2] - crs[0:2])
-                theta = np.arctan2(cle[1,0] - crs[1,0], cle[0,0] - crs[0,0])
-                v = np.sqrt(ell**2 - 4*R**2)
-                angle = np.arccos(2*R/ell)
-                self.r1 = crs + R * rotz(theta + angle - np.pi/2) @ np.array([[1],[0],[0]])
-                self.n1 = rotz(theta + angle) @ np.array([[1],[0],[0]])
-                self.r2 = cle + R * rotz(theta + angle + np.pi/2) @ np.array([[1],[0],[0]])
-                self.r3 = pe
-                self.n3 = rotz(chie) @ np.array([[1],[0],[0]])
-
-            elif idx == 2:
-                # LSR
-                self.center_s = cls
-                self.dir_s = -1
-                self.center_e = cre
-                self.dir_e = 1
-                q1 = (cre - cls) / np.linalg.norm(cre - cls)
-                ell = np.linalg.norm(cre[0:2] - cls[0:2])
-                theta = np.arctan2(cre[1,0] - cls[1,0], cre[0,0] - cls[0,0])
-                v = np.sqrt(ell**2 - 4*R**2)
-                angle = np.arccos(2*R/ell)
-                self.r1 = cls + R * rotz(theta - angle + np.pi/2) @ np.array([[1],[0],[0]])
-                self.n1 = rotz(theta - angle) @ np.array([[1],[0],[0]])
-                self.r2 = cre + R * rotz(theta - angle - np.pi/2) @ np.array([[1],[0],[0]])
-                self.r3 = pe
-                self.n3 = rotz(chie) @ np.array([[1],[0],[0]])
-
-            elif idx == 3:
-                # LSL
-                self.center_s = cls
-                self.dir_s = -1
-                self.center_e = cle
-                self.dir_e = -1
-                q1 = (cle - cls) / np.linalg.norm(cle - cls)
-                self.r1 = cls + R * rotz(np.pi/2) @ q1
-                self.n1 = q1
-                self.r2 = self.r1 + (np.linalg.norm(cle-cls) - 2*R) * q1
-                self.r3 = cle + R * rotz(np.pi/2) @ q1
-                self.n3 = q1
-
-            self.length = L
+        # pick the shortest path and compute its switching surfaces
+        Ls = [L1, L2, L3, L4]
+        idx = int(np.argmin(Ls))
+        self.length = Ls[idx]
+        if idx == 0:  # RSR
+            self.center_s, self.dir_s = crs, 1
+            self.center_e, self.dir_e = cre, 1
+            q1 = (cre - crs) / np.linalg.norm(cre - crs)
+            self.r1 = crs + R * rotz(-np.pi/2) @ q1
+            self.r2 = cre + R * rotz(-np.pi/2) @ q1
+        elif idx == 1:  # RSL
+            self.center_s, self.dir_s = crs, 1
+            self.center_e, self.dir_e = cle, -1
+            ell = np.linalg.norm(cle[0:2] - crs[0:2])
+            theta2 = angle(cle - crs) - np.pi/2 + np.arcsin(2*R/ell)
+            q1 = rotz(theta2 + np.pi/2) @ e1
+            self.r1 = crs + R * rotz(theta2) @ e1
+            self.r2 = cle + R * rotz(theta2 + np.pi) @ e1
+        elif idx == 2:  # LSR
+            self.center_s, self.dir_s = cls, -1
+            self.center_e, self.dir_e = cre, 1
+            ell = np.linalg.norm(cre[0:2] - cls[0:2])
+            theta = angle(cre - cls)
+            theta2 = np.arccos(2*R/ell)
+            q1 = rotz(theta + theta2 - np.pi/2) @ e1
+            self.r1 = cls + R * rotz(theta + theta2) @ e1
+            self.r2 = cre + R * rotz(theta + theta2 - np.pi) @ e1
+        else:  # LSL
+            self.center_s, self.dir_s = cls, -1
+            self.center_e, self.dir_e = cle, -1
+            q1 = (cle - cls) / np.linalg.norm(cle - cls)
+            self.r1 = cls + R * rotz(np.pi/2) @ q1
+            self.r2 = cle + R * rotz(np.pi/2) @ q1
+        self.n1 = q1
+        self.r3 = pe
+        self.n3 = rotz(chie) @ e1
 
     def compute_points(self):
         Del = 0.1  # distance between point
@@ -226,6 +207,12 @@ class DubinsParameters:
                                    self.center_e.item(2)]])
             points = np.concatenate((points, new_point), axis=0)
         return points
+
+def angle(v: np.ndarray):
+    '''
+    heading angle of the north-east part of v
+    '''
+    return np.arctan2(v.item(1), v.item(0))
 
 def rotz(theta: float):
     '''

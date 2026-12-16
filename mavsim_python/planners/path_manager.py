@@ -105,24 +105,30 @@ class PathManager:
             pe = waypoints.ned[:, self._ptr_current].reshape((3,1))
             chie = waypoints.course.item(self._ptr_current)
             self.dubins_path.update(ps, chis, pe, chie, radius)
+            waypoints.flag_waypoints_changed = False  # only start the new path once
 
-        if self._manager_state == 1:
+        # switching logic (Beard & McLain, Algorithm 11): each circle is left only after
+        # the MAV has first been on the far side of its half plane, so a circle that
+        # must be flown for more than half a turn is not cut short
+        if self._manager_state == 1:  # start circle, before the r1 half plane
+            self._construct_dubins_circle_start(waypoints, self.dubins_path)
+            if self._inHalfSpace(mav_pos, flip=True):
+                self._manager_state = 2
+        elif self._manager_state == 2:  # start circle, until crossing r1
             self._construct_dubins_circle_start(waypoints, self.dubins_path)
             if self._inHalfSpace(mav_pos):
-                print("[Transition] Exiting start orbit, moving to straight line.")
-                self._manager_state = 2
-                self._orbit_counter = 0  # Reset counter
-
-        elif self._manager_state == 2:
+                self._manager_state = 3
+        elif self._manager_state == 3:  # straight line r1 -> r2
             self._construct_dubins_line(waypoints, self.dubins_path)
             if self._inHalfSpace(mav_pos):
-                print("[Transition] Exiting straight line, moving to end orbit.")
-                self._manager_state = 3
-
-        elif self._manager_state == 3:
+                self._manager_state = 4
+        elif self._manager_state == 4:  # end circle, before the r3 half plane
             self._construct_dubins_circle_end(waypoints, self.dubins_path)
-            if self._inHalfSpace(mav_pos) or self._orbit_counter > 300:
-                print("[Transition] Exiting end orbit, moving to next waypoint!")
+            if self._inHalfSpace(mav_pos, flip=True):
+                self._manager_state = 5
+        elif self._manager_state == 5:  # end circle, until crossing r3
+            self._construct_dubins_circle_end(waypoints, self.dubins_path)
+            if self._inHalfSpace(mav_pos):
                 if self._ptr_current == self._num_waypoints - 1:
                     self.manager_requests_waypoints = True
                 else:
@@ -133,11 +139,6 @@ class PathManager:
                     chie = waypoints.course.item(self._ptr_current)
                     self.dubins_path.update(ps, chis, pe, chie, radius)
                     self._manager_state = 1
-            else:
-                self._orbit_counter += 1
-
-
-
 
     def _initialize_pointers(self):
         if self._num_waypoints >= 3:
@@ -158,7 +159,7 @@ class PathManager:
         q_prev = (current - previous) / np.linalg.norm(current - previous)
         self._halfspace_n = q_prev
         self._halfspace_r = current
-        self._path.flag = 1
+        self._path.type = 'line'
         self._path.airspeed = waypoints.airspeed.item(self._ptr_current)
         self._path.line_origin = previous.flatten()
         self._path.line_direction = q_prev.flatten()
@@ -173,7 +174,7 @@ class PathManager:
         z = current - (radius / np.tan(angle/2)) * q_prev
         self._halfspace_r = z
         self._halfspace_n = q_prev
-        self._path.flag = 1
+        self._path.type = 'line'
         self._path.airspeed = waypoints.airspeed.item(self._ptr_current)
         self._path.line_origin = z.flatten()
         self._path.line_direction = q_prev.flatten()
@@ -201,7 +202,7 @@ class PathManager:
             q_curr = -q_curr
             q_curr /= np.linalg.norm(q_curr)  # Renormalize after flip
 
-        self._path.flag = 2
+        self._path.type = 'orbit'
         self._path.airspeed = waypoints.airspeed.item(self._ptr_current)
         self._path.orbit_center = c.flatten()
         self._path.orbit_radius = radius
@@ -218,41 +219,34 @@ class PathManager:
 
 
     def _construct_dubins_circle_start(self, waypoints: MsgWaypoints, dubins_path: DubinsParameters):
-        self._path.flag = 2
+        self._path.type = 'orbit'
         self._path.airspeed = waypoints.airspeed.item(self._ptr_current)
         self._path.orbit_center = dubins_path.center_s.flatten()
         self._path.orbit_radius = dubins_path.radius
         self._path.orbit_direction = dubins_path.dir_s
         self._halfspace_r = dubins_path.r1
         self._halfspace_n = dubins_path.n1
-        print("[Dubins] Start Circle")
-        print(f"  Halfspace r1: {self._halfspace_r.flatten()}, n1: {self._halfspace_n.flatten()}")
 
     def _construct_dubins_line(self, waypoints: MsgWaypoints, dubins_path: DubinsParameters):
-        self._path.flag = 1
+        self._path.type = 'line'
         self._path.airspeed = waypoints.airspeed.item(self._ptr_current)
         self._path.line_origin = dubins_path.r1.flatten()
         self._path.line_direction = (dubins_path.r2.flatten() - dubins_path.r1.flatten())
         self._path.line_direction /= np.linalg.norm(self._path.line_direction)
         self._halfspace_r = dubins_path.r2
         self._halfspace_n = dubins_path.n1
-        print("[Dubins] Straight Line")
-        print(f"  Halfspace r2: {self._halfspace_r.flatten()}, n1: {self._halfspace_n.flatten()}")
 
     def _construct_dubins_circle_end(self, waypoints: MsgWaypoints, dubins_path: DubinsParameters):
-        self._path.flag = 2
+        self._path.type = 'orbit'
         self._path.airspeed = waypoints.airspeed.item(self._ptr_current)
         self._path.orbit_center = dubins_path.center_e.flatten()
         self._path.orbit_radius = dubins_path.radius
         self._path.orbit_direction = dubins_path.dir_e
         self._halfspace_r = dubins_path.r3
         self._halfspace_n = dubins_path.n3
-        print("[Dubins] End Circle")
-        print(f"  Halfspace r3: {self._halfspace_r.flatten()}, n3: {self._halfspace_n.flatten()}")
 
 
-    def _inHalfSpace(self, pos: np.ndarray) -> bool:
-        distance = (pos - self._halfspace_r).T @ self._halfspace_n
-        if abs(distance.item()) < 20.0:
-            print(f"[Halfspace Close] Distance = {distance.item():.2f}")
+    def _inHalfSpace(self, pos: np.ndarray, flip: bool = False) -> bool:
+        n = -self._halfspace_n if flip else self._halfspace_n
+        distance = (pos - self._halfspace_r).T @ n
         return distance.item() > -1

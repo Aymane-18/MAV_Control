@@ -52,7 +52,7 @@ class PathFollower:
     def _follow_orbit(self, path: MsgPath, state: MsgState):
         c = path.orbit_center
         rho = path.orbit_radius
-        lam = 1 if path.orbit_direction == 'CW' else -1
+        lam = 1 if path.orbit_direction in ('CW', 1) else -1
 
         d = sqrt((state.north - c.item(0))**2 + (state.east - c.item(1))**2)
         varphi = atan2(state.east - c.item(1), state.north - c.item(0))
@@ -77,7 +77,7 @@ class PathFollower:
     def _follow_helix(self, path: MsgPath, state: MsgState):
         c = path.orbit_center
         rho = path.orbit_radius
-        lam = 1 if path.orbit_direction == 'CW' else -1
+        lam = 1 if path.orbit_direction in ('CW', 1) else -1
         gamma = path.helix_climb_angle
         start_angle = path.helix_start_angle
 
