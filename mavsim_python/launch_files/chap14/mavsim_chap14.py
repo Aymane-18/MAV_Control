@@ -78,9 +78,11 @@ landing_controller = LandingController()
 
 # Simulation loop
 sim_time = SIM.start_time
+# landings that need several go-arounds can take a while (slowest seen: about 450 s)
+end_time = 900.
 print("Press Command-Q to exit...")
 
-while sim_time < SIM.end_time:
+while sim_time < end_time:
     # ------- Sensors / Camera -------
     measurements = mav.sensors()
     camera.updateProjectedPoints(mav.true_state, target.position())
