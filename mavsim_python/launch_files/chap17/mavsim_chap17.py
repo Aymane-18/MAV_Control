@@ -36,7 +36,8 @@ city = MsgCityMap(seed=seed)
 mission = DropMission(city, seed=seed, n_packages=N_PACKAGES, wind_ne=WIND_NE, h_drop=DROP_HEIGHT)
 
 app = pg.QtWidgets.QApplication([])
-viewer = CityWorldViewer(app, city, [a.color for a in mission.aircraft], size=(1400, 850),
+# aircraft drawn 3x life size (7x in chapters 15-16): the close views here put them next to the truck
+viewer = CityWorldViewer(app, city, [a.color for a in mission.aircraft], size=(1400, 850), plane_scale=3.0,
                          title='Chapter 17 - precision package drop into a moving truck')
 hud = pg.QtWidgets.QLabel(viewer.window)
 hud.setStyleSheet('QLabel { background-color: rgba(10, 16, 24, 170); color: white; '
