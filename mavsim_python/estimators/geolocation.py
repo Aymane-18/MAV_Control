@@ -51,8 +51,8 @@ class Geolocation:
             [mav.north],
             [mav.east],
             [-mav.altitude],
-            [mav.Va * np.cos(mav.chi)],
-            [mav.Va * np.sin(mav.chi)],
+            [mav.Vg * np.cos(mav.chi)],  # ground velocity
+            [mav.Vg * np.sin(mav.chi)],
             [0.0]  # flat earth assumption: vertical velocity = 0
         ])
         
@@ -106,21 +106,10 @@ class Geolocation:
         ell = np.array([[pixels.pixel_x], [pixels.pixel_y], [CAM.f]])
         ell_c = ell / np.linalg.norm(ell)
 
-        # Step 3: Compute total rotation from camera to inertial frame
-        R_b_i = euler_to_rotation(mav.phi, mav.theta, mav.psi).T  # inertial <- body
-
-        # Use camera_az and camera_el instead of gimbal_az and gimbal_el
-        R_g_b = np.array([
-            [np.cos(mav.camera_az), -np.sin(mav.camera_az), 0],
-            [np.sin(mav.camera_az),  np.cos(mav.camera_az), 0],
-            [0,                     0,                      1]
-        ]) @ np.array([
-            [np.cos(mav.camera_el), 0, np.sin(mav.camera_el)],
-            [0,                    1, 0],
-            [-np.sin(mav.camera_el), 0, np.cos(mav.camera_el)]
-        ])  # body <- gimbal
-
-        R_c_g = np.eye(3)  # camera and gimbal assumed aligned
+        # Step 3: rotations back from camera to inertial frame (inverse of models/camera.py)
+        R_b_i = euler_to_rotation(mav.phi, mav.theta, mav.psi)            # body -> inertial
+        R_g_b = euler_to_rotation(0, mav.camera_el, mav.camera_az)          # gimbal -> body
+        R_c_g = np.array([[0, 1, 0], [0, 0, 1], [1, 0, 0]]).T               # camera -> gimbal
 
         # Step 4: Rotate LOS vector to inertial frame
         ell_i = R_b_i @ R_g_b @ R_c_g @ ell_c

@@ -61,9 +61,17 @@ def compute_trim(mav, Va, gamma):
                                 ])
              })
 
-    # Solve the minimization problem using SLSQP optimizer
+    # Solve the minimization problem using SLSQP optimizer; the throttle can
+    # only be between 0 and 1
+    bounds = [(None, None)] * 16 + [(0., 1.)]
+    saved_state = mav._state.copy()  # the optimizer overwrites the model's state
     res = minimize(trim_objective_fun, x0, method='SLSQP', args=(mav, Va, gamma),
-                   constraints=cons, options={'ftol': 1e-10, 'disp': True})
+                   bounds=bounds, constraints=cons, options={'ftol': 1e-10, 'disp': True})
+    mav._state = saved_state
+    if res.fun > 1e-3:
+        print(f'Warning: no exact trim at Va={Va} m/s, gamma={np.degrees(gamma):.1f} deg '
+              f'(remaining error {res.fun:.2e}); the aircraft cannot hold this condition '
+              f'with throttle between 0 and 1.')
     
     # Extract trim state and control input
     trim_state = np.array([res.x[0:13]]).T

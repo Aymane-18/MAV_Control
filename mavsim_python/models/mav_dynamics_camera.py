@@ -12,6 +12,7 @@ import numpy as np
 from message_types.msg_sensors import MsgSensors
 import parameters.aerosonde_parameters as MAV
 import parameters.sensor_parameters as SENSOR
+import parameters.camera_parameters as CAM
 from models.mav_dynamics_control import MavDynamics as MavDynamicsNoSensors
 from tools.rotations import quaternion_to_rotation, quaternion_to_euler, euler_to_rotation
 
@@ -26,6 +27,18 @@ class MavDynamics(MavDynamicsNoSensors):
         self._gps_eta_h = 0.
         # timer so that gps only updates every ts_gps seconds
         self._t_gps = 999.  # large value ensures gps updates at initial time.
+        # gimbal azimuth and elevation (states 13 and 14) start pointing down
+        self._state[13, 0] = CAM.az0
+        self._state[14, 0] = CAM.el0
+        self._update_true_state()
+
+    def update(self, delta, wind):
+        # gimbal angles follow the commanded rates: azdot = az_gain*u_az, eldot = el_gain*u_el
+        self._state[13, 0] = np.clip(self._state[13, 0] + self._ts_simulation * CAM.az_gain * delta.gimbal_az,
+                                     -CAM.az_limit, CAM.az_limit)
+        self._state[14, 0] = np.clip(self._state[14, 0] + self._ts_simulation * CAM.el_gain * delta.gimbal_el,
+                                     -CAM.el_limit, CAM.el_limit)
+        super().update(delta, wind)
 
     def sensors(self):
         "Return value of sensors on MAV: gyros, accels, absolute_pressure, dynamic_pressure, GPS"

@@ -30,9 +30,12 @@ class Camera:
         points = self._rotatePoints(points, Rcam)  # rotate into camera frame
         # rotate and translate points defining mav
         self.projected_points = self._projectOnCameraPlane(points)
-        # set pixel value as the first projected point
-        self.pixels.pixel_x = self.projected_points[0, 0]
-        self.pixels.pixel_y = self.projected_points[1, 0]
+        # the pixel measurement is the target's own position (not a corner of
+        # the box drawn around it), plus pixel noise
+        center = Rcam @ Rgim.T @ R.T @ (target_position - mav_position)
+        pixel = self._projectOnCameraPlane(center)
+        self.pixels.pixel_x = pixel[0, 0] + np.random.normal(0., CAM.sigma_pixel)
+        self.pixels.pixel_y = pixel[1, 0] + np.random.normal(0., CAM.sigma_pixel)
 
     def getPixels(self):
         return self.pixels
