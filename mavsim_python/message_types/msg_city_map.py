@@ -1,6 +1,6 @@
 """
 msg_city_map
-    - a city for chapter 15: a street grid, buildings of varied size and
+    - a city for chapters 15 and 16: a street grid, buildings of varied size and
       height (downtown towers, mid-rise ring, houses at the edge), parks,
       and farmland around the city
     - the same map is used by the physics (collisions, camera line of

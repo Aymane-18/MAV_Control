@@ -1,6 +1,6 @@
 """
 swarm_mission
-    - chapter 15: several aircraft search a city for a moving truck, track
+    - chapter 16: several aircraft search a city for a moving truck, track
       it together and land one aircraft on it; any aircraft can lose its
       engine during the search and must glide to an emergency landing
 

@@ -1,6 +1,6 @@
 """
 city_world_viewer
-    - 3D view of the chapter 15 mission: a textured city with shaded
+    - 3D view of the chapter 15 and 16 missions: a textured city with shaded
       buildings, parks, trees and farmland under a sky; the aircraft with
       trails and camera footprints; the truck; the search coverage; the
       shared target estimate; engine-out smoke and the emergency landing
@@ -39,11 +39,12 @@ def transform_from(R_enu, t_enu):
 
 
 class CityWorldViewer:
-    def __init__(self, app, city, aircraft_colors, size=(1280, 720), plane_scale=7.0):
+    def __init__(self, app, city, aircraft_colors, size=(1280, 720), plane_scale=7.0,
+                 title='Chapter 16 - cooperative search, track and land'):
         self.app = app
         self.city = city
         self.window = gl.GLViewWidget()
-        self.window.setWindowTitle('Chapter 15 - cooperative search, track and land')
+        self.window.setWindowTitle(title)
         self.window.resize(*size)
         self.window.setBackgroundColor((200, 220, 238))
         self.window.opts['fov'] = 50
@@ -80,11 +81,17 @@ class CityWorldViewer:
             lb = gl.GLTextItem(pos=(0, 0, 0), text='', color=tuple(int(255 * x) for x in c) + (255,))
             self.window.addItem(lb); self.labels.append(lb)
         self.estimate_ring = gl.GLLinePlotItem(pos=np.zeros((2, 3)), width=3, color=(1.0, 0.9, 0.1, 0.0), antialias=True)
+        self.estimate_ring.setGLOptions('translucent')
         self.window.addItem(self.estimate_ring)
         self.site_ring = gl.GLLinePlotItem(pos=np.zeros((2, 3)), width=3, color=(1.0, 0.2, 0.15, 0.0), antialias=True)
+        self.site_ring.setGLOptions('translucent')   # additive would turn red into yellow over grass
         self.window.addItem(self.site_ring)
         self.site_label = gl.GLTextItem(pos=(0, 0, -100), text='', color=(255, 70, 50, 255))
         self.window.addItem(self.site_label)
+        self.reach_ring = gl.GLLinePlotItem(pos=np.zeros((2, 3)), width=3, color=(1.0, 0.9, 0.2, 0.0), antialias=True)
+        self.reach_ring.setGLOptions('translucent')
+        self.window.addItem(self.reach_ring)
+        self.site_marks = []
         self.smoke = gl.GLScatterPlotItem(pos=np.zeros((1, 3)), size=1, color=(0.3, 0.3, 0.3, 0.0), pxMode=False)
         self.smoke.setGLOptions('translucent')
         self.window.addItem(self.smoke)
@@ -315,21 +322,24 @@ class CityWorldViewer:
                 self.fovs[k].setVisible(False)
                 self.fov_outlines[k].setVisible(False)
             # sighting ray to the truck
-            tp = mission.truck.position()
-            if alive and getattr(a, 'sees', False):
+            truck = getattr(mission, 'truck', None)
+            tp = truck.position() if truck is not None else None
+            if alive and truck is not None and getattr(a, 'sees', False):
                 self.rays[k].setData(pos=np.array([pos, (tp.item(1), tp.item(0), 2.0)]), color=(1, 1, 0.4, 0.8))
             else:
                 self.rays[k].setData(color=(1, 1, 0.4, 0.0))
             self.labels[k].setData(pos=(pos[0], pos[1], pos[2] + 18), text=f'{a.name}')
         # truck
-        tp = mission.truck.position()
-        hd = mission.truck.heading
-        Rt = np.array([[np.sin(hd), -np.cos(hd), 0], [np.cos(hd), np.sin(hd), 0], [0, 0, 1]])  # forward = heading
-        self.truck.setTransform(transform_from(Rt, np.array([tp.item(1), tp.item(0), 0.05])))
+        if truck is not None:
+            hd = truck.heading
+            Rt = np.array([[np.sin(hd), -np.cos(hd), 0], [np.cos(hd), np.sin(hd), 0], [0, 0, 1]])  # forward = heading
+            self.truck.setTransform(transform_from(Rt, np.array([tp.item(1), tp.item(0), 0.05])))
+        self.truck.setVisible(truck is not None)
         # shared estimate
-        if mission.geo.initialized and not mission.geo.lost(mission.t):
-            ep = mission.geo.position()
-            r = max(3 * mission.geo.sigma_position(), 14.)
+        geo = getattr(mission, 'geo', None)
+        if geo is not None and geo.initialized and not geo.lost(mission.t):
+            ep = geo.position()
+            r = max(3 * geo.sigma_position(), 14.)
             th = np.linspace(0, 2 * np.pi, 48)
             self.estimate_ring.setData(pos=np.column_stack((ep.item(1) + r * np.cos(th), ep.item(0) + r * np.sin(th),
                                                             np.full(48, 1.2))), color=(1.0, 0.85, 0.1, 0.95))
@@ -353,6 +363,28 @@ class CityWorldViewer:
                 self.smoke.setData(pos=tr, size=sizes, color=col)
             else:
                 self.smoke.setData(color=(0.3, 0.3, 0.3, 0.0))
+
+    def show_reach(self, ring_ne, alpha=0.9):
+        '''ground points (N x 2, north-east) of the area still reachable by gliding'''
+        if ring_ne is None:
+            self.reach_ring.setData(color=(1, 0.9, 0.2, 0.0)); return
+        pts = np.column_stack((ring_ne[:, 1], ring_ne[:, 0], np.full(len(ring_ne), 2.0)))
+        self.reach_ring.setData(pos=np.vstack((pts, pts[:1])), color=(1.0, 0.9, 0.2, alpha))
+
+    def show_sites(self, sites, reachable, chosen=None):
+        '''rings over every emergency landing site: green reachable, grey not, red chosen'''
+        th = np.linspace(0, 2 * np.pi, 40)
+        while len(self.site_marks) < len(sites):
+            it = gl.GLLinePlotItem(pos=np.zeros((2, 3)), width=2.5, antialias=True)
+            it.setGLOptions('translucent')
+            self.window.addItem(it); self.site_marks.append(it)
+        for k, (s_, ok) in enumerate(zip(sites, reachable)):
+            if s_ is chosen:
+                self.site_marks[k].setData(color=(0, 0, 0, 0)); continue
+            r = 0.45 * min(s_['half_n'], s_['half_e'])
+            col = (0.2, 0.95, 0.35, 0.95) if ok else (0.55, 0.55, 0.55, 0.6)
+            self.site_marks[k].setData(pos=np.column_stack((s_['e'] + r * np.cos(th), s_['n'] + r * np.sin(th),
+                                                            np.full(40, 1.5))), color=col)
 
     def update_coverage(self, coverage):
         img = np.zeros(coverage.shape[::-1] + (4,), np.ubyte)

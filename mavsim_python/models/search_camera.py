@@ -1,6 +1,6 @@
 """
 search_camera
-    - wide field-of-view gimballed camera for chapter 15
+    - wide field-of-view gimballed camera for chapter 16
     - the target is seen only if it is inside the image, closer than the
       maximum detection range, and not hidden behind a building
     - same frame conventions as models/camera.py: body->inertial from the

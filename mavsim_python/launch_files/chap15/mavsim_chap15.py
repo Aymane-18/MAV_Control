@@ -1,17 +1,17 @@
 """
 mavsim_python
-    - Chapter 15: cooperative search, track and land on a moving truck,
-      with a random engine failure during the search
+    - Chapter 15: emergency landing after an engine failure
 
-    Four aircraft search a city for a truck, using only what their cameras
-    see. After the first sighting they orbit the truck together and fuse
-    their camera measurements into one estimate; then one aircraft lines
-    up behind the truck along its street and lands on it. During the
-    search a random aircraft may lose its engine and has to glide to a
-    park or field it can still reach.
+    One aircraft patrols over the city. At a random moment its engine
+    quits. It works out which parks and fields it can still reach by
+    gliding (height, glide ratio, wind, and the roofs under each glide
+    path), chooses the nearest one with height to spare, glides there at
+    best-glide airspeed, spirals down over it and lands straight ahead.
 
-    Controls: with AUTO_CAMERA the view follows the action; set it to
-    False to move the camera with the mouse.
+    In the 3D view: the yellow ring is the ground the aircraft can still
+    glide to (it shrinks as the aircraft comes down and stretches
+    downwind); green rings are reachable landing sites, grey ones are out
+    of reach, and the red ring is the chosen one.
 """
 import os, sys
 from pathlib import Path
@@ -20,25 +20,25 @@ import time
 import numpy as np
 import pyqtgraph as pg
 from message_types.msg_city_map import MsgCityMap
-from planners.swarm_mission import SwarmMission
+from planners.engine_out_mission import EngineOutMission
 from viewers.city_world_viewer import CityWorldViewer
 
 SEED = None                 # None: a new city and scenario every run; or an integer to repeat one
-N_AIRCRAFT = 4
-ENGINE_FAILURE = 'random_one'   # 'random_one', 'none', or (aircraft index, time in s)
-AUTO_CAMERA = True
-REAL_TIME_FACTOR = 4.0      # simulated seconds per wall-clock second (if the computer keeps up)
-END_TIME = 900.
+FAILURE_TIME = None         # seconds after the start; None = random (15-60 s)
+ALTITUDE = None             # patrol altitude (m); None = random (140-240 m)
+WIND_NE = None              # steady wind (north, east) in m/s; None = random, up to 7 m/s
+AUTO_CAMERA = True          # False: move the camera with the mouse
+REAL_TIME_FACTOR = 2.0      # simulated seconds per wall-clock second (if the computer keeps up)
 
 seed = SEED if SEED is not None else int(np.random.randint(0, 100000))
 print(f'Chapter 15 mission, seed {seed}')
 city = MsgCityMap(seed=seed)
-mission = SwarmMission(city, n_aircraft=N_AIRCRAFT, seed=seed,
-                       engine_failure=ENGINE_FAILURE if ENGINE_FAILURE != 'none' else None)
+mission = EngineOutMission(city, seed=seed, failure_time=FAILURE_TIME, altitude=ALTITUDE, wind_ne=WIND_NE)
+a = mission.aircraft[0]
 
 app = pg.QtWidgets.QApplication([])
-viewer = CityWorldViewer(app, city, [a.color for a in mission.aircraft], size=(1400, 850))
-# status panel drawn over the 3D view
+viewer = CityWorldViewer(app, city, [a.color], size=(1400, 850),
+                         title='Chapter 15 - emergency landing after engine failure')
 hud = pg.QtWidgets.QLabel(viewer.window)
 hud.setStyleSheet('QLabel { background-color: rgba(10, 16, 24, 170); color: white; '
                   'padding: 10px; border-radius: 8px; font-family: Menlo, monospace; font-size: 13px; }')
@@ -47,53 +47,50 @@ hud.show()
 
 
 def hud_text():
-    phase_col = {'SEARCH': '#78c8ff', 'TRACK': '#ffd250', 'LAND': '#78ff8c', 'DONE': '#78ff8c'}[mission.phase]
-    rows = [f"<b>COOPERATIVE SEARCH · TRACK · LAND</b>",
-            f"<span style='color:{phase_col}'>T+{mission.t:6.1f} s &nbsp; PHASE: {mission.phase}</span>",
-            f"city searched {mission.coverage_fraction() * 100:4.1f} %"]
-    if mission.geo.initialized:
-        rows.append(f"truck estimate ±{mission.geo.sigma_position():.1f} m, "
-                    f"{sum(a.sees for a in mission.aircraft)} cameras on target")
-    for a in mission.aircraft:
-        c = '#%02x%02x%02x' % tuple(int(255 * x) for x in a.color)
-        alt = '' if a.mode in ('LANDED', 'DOWN') else f" {a.state.altitude:4.0f} m {a.state.Va:4.1f} m/s"
-        rows.append(f"<span style='color:{c}'>● <b>{a.name}</b></span> {a.status}{alt}")
-    for t, e in mission.events[-4:]:
+    s = a.state
+    col = '#ff5a46' if 'ENGINE' in a.status or 'CRASH' in a.status else ('#78ff8c' if 'SAFE' in a.status else '#78c8ff')
+    rows = ['<b>ENGINE FAILURE - EMERGENCY LANDING</b>',
+            f'T+{mission.t:6.1f} s &nbsp; wind {np.hypot(*mission.wind_ne):.1f} m/s',
+            f"<span style='color:{col}'><b>{a.status}</b></span>"]
+    if a.mode in ('PATROL', 'ENGINE OUT'):
+        rows.append(f'altitude {s.altitude:5.1f} m &nbsp; airspeed {s.Va:4.1f} m/s &nbsp; '
+                    f'sink {max(0., s.Vg * np.sin(s.gamma)):3.1f} m/s')   # gamma > 0: descending (NED)
+    if a.engine_out is not None:
+        eo = a.engine_out
+        site = eo.site
+        rows.append(f"{sum(eo.reachable)} of {len(eo.reachable)} sites reachable; "
+                    f"target: {site['kind']} {np.hypot(site['n'] - s.north, site['e'] - s.east):.0f} m away")
+    for t, e in mission.events[-3:]:
         rows.append(f"<span style='color:#bbbbbb'>[{t:5.1f}s] {e}</span>")
     return '<br>'.join(rows)
 
 
 cam = None
-orbit_az = -60.
 t_wall0 = time.time()
-frame = 0
-while mission.t < END_TIME and viewer.window.isVisible():
-    # advance the simulation in steps of 0.05 s
+t_done = None
+while viewer.window.isVisible():
     for _ in range(5):
-        mission.step()          # keeps running after touchdown: the others still fly
-    frame += 1
-    if frame % 10 == 0:
-        viewer.update_coverage(mission.coverage)
+        if mission.phase != 'DONE':
+            mission.step()
+    if mission.phase == 'DONE' and t_done is None:
+        t_done = time.time()
     viewer.update(mission)
+    eo = a.engine_out
+    if eo is not None:
+        viewer.show_sites(city.emergency_sites, eo.reachable, chosen=eo.site)
+    viewer.show_reach(mission.reach_area())
     if AUTO_CAMERA:
-        tp = mission.truck.position()
-        lander = mission.lander if mission.lander is not None and mission.lander.mode in ('LAND', 'LANDED') else None
-        if lander is not None:
-            s = lander.state
-            az = np.degrees(np.arctan2(np.cos(s.chi), np.sin(s.chi))) + 205
-            close = s.altitude < 60
-            center = np.array([s.east, s.north, max(s.altitude, 0.5)])
-            if close:
-                center = 0.5 * center + 0.5 * np.array([tp.item(1), tp.item(0), 0.])
-            target = np.array([*center, 170 if close else 380, 14 if close else 24, az])
-        elif mission.phase == 'TRACK' and mission.geo.initialized:
-            orbit_az += 0.25
-            ep = mission.geo.position()
-            target = np.array([ep.item(1), ep.item(0), 60, 1350, 32, orbit_az])
+        s = a.state
+        az = np.degrees(np.arctan2(np.cos(s.chi), np.sin(s.chi))) + 210
+        if a.mode == 'PATROL':
+            target = np.array([s.east, s.north, s.altitude, 700, 30, az])
+        elif a.mode == 'ENGINE OUT' and eo.phase == 'glide':
+            # frame both the aircraft and its landing site
+            mid = 0.5 * np.array([s.east + eo.site['e'], s.north + eo.site['n'], s.altitude])
+            span = np.hypot(s.east - eo.site['e'], s.north - eo.site['n'])
+            target = np.array([*mid, max(500, 1.6 * span), 35, az])
         else:
-            orbit_az += 0.12
-            W = city.city_width
-            target = np.array([W / 2, W / 2, 0, 3600, 40, orbit_az])
+            target = np.array([s.east, s.north, max(s.altitude, 1.), 230, 22, az])
         if cam is None:
             cam = target
         else:
@@ -102,10 +99,11 @@ while mission.t < END_TIME and viewer.window.isVisible():
         viewer.set_camera(cam[0:3], cam[3], cam[4], cam[5])
     hud.setText(hud_text()); hud.adjustSize()
     app.processEvents()
-    # keep to the requested speed if the computer is fast enough
     lag = mission.t / REAL_TIME_FACTOR - (time.time() - t_wall0)
-    if lag > 0:
+    if lag > 0 and mission.phase != 'DONE':
         time.sleep(lag)
+    if t_done is not None and time.time() - t_done > 1.0 and mission.phase == 'DONE':
+        break
 
 print('Mission log:')
 for t, e in mission.events:

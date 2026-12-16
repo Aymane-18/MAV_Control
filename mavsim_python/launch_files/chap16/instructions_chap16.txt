@@ -1,0 +1,55 @@
+Chapter 16 - Cooperative search, track and land, with engine failure
+
+Four aircraft search a city for a moving truck, track it together and land
+one aircraft on it. During the search any aircraft may lose its engine and
+must glide to an emergency landing. Only camera measurements of the truck
+are used: it must be inside an image and not hidden behind a building.
+
+Run:  python launch_files/chap16/mavsim_chap16.py
+      (set SEED for a repeatable mission, ENGINE_FAILURE, AUTO_CAMERA)
+
+Files
+  message_types/msg_city_map.py        city: street grid, downtown towers,
+                                       mid-rise ring, houses, parks, farmland;
+                                       building collision and line-of-sight
+                                       queries; emergency landing sites
+  models/truck_dynamics.py             truck driving on the streets
+  models/search_camera.py              wide gimballed camera, occlusion by
+                                       buildings, pixel -> ground point
+  estimators/cooperative_geolocation.py  one Kalman filter for the truck fed
+                                       by all cameras
+  controllers/engine_out_controller.py   site choice (glide ratio, wind,
+                                       buildings on the way), glide, spiral
+                                       descent, final approach
+  planners/swarm_mission.py            mission logic: shared search strips,
+                                       evenly spaced tracking orbits, choice of
+                                       the landing aircraft, landing in the
+                                       street corridor behind the truck
+  viewers/city_world_viewer.py         3D view of the whole mission
+
+16.1 Search. The city is divided into north-south strips. Each aircraft
+takes the nearest free strip; when it finishes, it takes the next. The
+coverage map shows what the cameras have seen. If an aircraft fails, its
+strip goes back to the pool. Compare the time to the first sighting for
+different camera depression angles and strip spacings (steeper cameras
+are blocked by buildings less often but see narrower strips).
+
+16.2 Cooperative tracking. After the first sighting all healthy aircraft
+orbit the estimated truck position, each at its own altitude. The orbit
+moves with the truck, and its radius is the smallest one the aircraft can
+fly: (Va + v_truck)^2 / (g tan(phi_max)). Airspeed is adjusted to spread
+the aircraft evenly around the orbit. Show how the estimate's uncertainty
+shrinks as more cameras see the truck.
+
+16.3 Engine failure. Chapter 15's engine-out controller, now inside a
+team: the failed aircraft glides to the nearest park or field it can
+still reach, and its unfinished search strip goes back to the pool for
+the others. Set ENGINE_FAILURE in the launch file to 'none', 'random_one'
+or (aircraft index, time).
+
+16.4 Landing on the truck. The aircraft lines up behind the truck on its
+street, staying above the roofs. Only once it is in the street corridor
+right behind the truck may it descend between the buildings; it then
+slows to just above the truck's speed so that it can lose height while
+closing in. If the truck turns off, it climbs out straight along the
+street (which is clear) before turning.

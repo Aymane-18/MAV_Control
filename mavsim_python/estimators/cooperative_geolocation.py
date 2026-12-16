@@ -1,7 +1,7 @@
 """
 cooperative_geolocation
     - one shared Kalman filter for the target, fed by the cameras of all
-      aircraft (chapter 15)
+      aircraft (chapter 16)
     - state x = [pn, pe, vn, ve]; constant-velocity model whose process
       noise allows the target to turn at intersections
     - each sighting is turned into a ground position by intersecting the

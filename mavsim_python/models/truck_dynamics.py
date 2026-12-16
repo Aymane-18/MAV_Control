@@ -1,6 +1,6 @@
 """
 truck_dynamics
-    - ground vehicle for chapter 15: drives along the streets of a
+    - ground vehicle for chapter 16: drives along the streets of a
       MsgCityMap at constant speed, mostly straight on, turning left or
       right at some intersections, never reversing unless at a dead end
     - same interface as TargetDynamics: update(), position(), velocity()

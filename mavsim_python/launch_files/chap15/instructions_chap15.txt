@@ -1,55 +1,52 @@
-Chapter 15 - Cooperative search, track and land, with engine failure
+Chapter 15 - Emergency landing after an engine failure
 
-Four aircraft search a city for a moving truck, track it together and land
-one aircraft on it. During the search any aircraft may lose its engine and
-must glide to an emergency landing. Only camera measurements of the truck
-are used: it must be inside an image and not hidden behind a building.
+One aircraft patrols over the city. At a random moment its engine quits
+and it must glide to a safe landing in a park or a field. Chapter 16 uses
+the same engine-out controller inside a team of aircraft.
 
 Run:  python launch_files/chap15/mavsim_chap15.py
-      (set SEED for a repeatable mission, ENGINE_FAILURE, AUTO_CAMERA)
+      (set SEED for a repeatable scenario; FAILURE_TIME, ALTITUDE, WIND_NE
+      to choose the failure; AUTO_CAMERA)
 
 Files
-  message_types/msg_city_map.py        city: street grid, downtown towers,
-                                       mid-rise ring, houses, parks, farmland;
-                                       building collision and line-of-sight
-                                       queries; emergency landing sites
-  models/truck_dynamics.py             truck driving on the streets
-  models/search_camera.py              wide gimballed camera, occlusion by
-                                       buildings, pixel -> ground point
-  estimators/cooperative_geolocation.py  one Kalman filter for the truck fed
-                                       by all cameras
-  controllers/engine_out_controller.py   site choice (glide ratio, wind,
-                                       buildings on the way), glide, spiral
-                                       descent, final approach
-  planners/swarm_mission.py            mission logic: shared search strips,
-                                       evenly spaced tracking orbits, choice of
-                                       the landing aircraft, landing in the
-                                       street corridor behind the truck
-  viewers/city_world_viewer.py         3D view of the whole mission
+  message_types/msg_city_map.py        city with parks and farmland; the
+                                       emergency landing sites; roof heights
+                                       along a ground track
+  controllers/engine_out_controller.py   site choice, glide, spiral descent,
+                                       final approach, reachable area
+  planners/engine_out_mission.py       the patrol, the failure, and scoring
+                                       the landing
+  viewers/city_world_viewer.py         3D view, reachable-area ring and
+                                       site markers
 
-15.1 Search. The city is divided into north-south strips. Each aircraft
-takes the nearest free strip; when it finishes, it takes the next. The
-coverage map shows what the cameras have seen. If an aircraft fails, its
-strip goes back to the pool. Compare the time to the first sighting for
-different camera depression angles and strip spacings (steeper cameras
-are blocked by buildings less often but see narrower strips).
+15.1 Gliding without thrust. With the throttle at zero, altitude can no
+longer be held. Instead the elevator holds an airspeed: the pitch command
+comes from the airspeed error (nose down when too slow). Measure the sink
+rate and the glide ratio (distance flown / height lost) for several
+airspeeds with a short script (engine off, airspeed held by pitch), and
+find the best-glide airspeed. For the Aerosonde model it is about 17-18 m/s,
+with a glide ratio of about 6.
 
-15.2 Cooperative tracking. After the first sighting all healthy aircraft
-orbit the estimated truck position, each at its own altitude. The orbit
-moves with the truck, and its radius is the smallest one the aircraft can
-fly: (Va + v_truck)^2 / (g tan(phi_max)). Airspeed is adjusted to spread
-the aircraft evenly around the orbit. Show how the estimate's uncertainty
-shrinks as more cameras see the truck.
+15.2 Where can it still go? With height h and glide ratio G the aircraft
+can reach about G*h over the ground in still air. A wind w along the track
+changes the ground glide ratio to G*(Va + w)/Va, so the reachable area
+stretches downwind (the yellow ring). Keep enough height for one spiral
+turn and the final approach.
 
-15.3 Engine failure. With the engine off the elevator holds the best-glide
-airspeed (about 18 m/s, glide ratio about 6). The aircraft chooses the
-nearest park or field it can still reach with height to spare, allowing
-for the wind and the roofs under the glide path, spirals down over it and
-lands straight ahead.
+15.3 Choosing a site. For every park and field, check the glide line in
+pieces: the aircraft must stay above the roofs under it (plus a margin)
+and still have the reserve height when it arrives. Choose the nearest
+site that passes; if none does, take the least bad one.
 
-15.4 Landing on the truck. The aircraft lines up behind the truck on its
-street, staying above the roofs. Only once it is in the street corridor
-right behind the truck may it descend between the buildings; it then
-slows to just above the truck's speed so that it can lose height while
-closing in. If the truck turns off, it climbs out straight along the
-street (which is clear) before turning.
+15.4 Spiral and final approach. Glide straight towards the site; from
+about four spiral radii out, the orbit follower takes it onto a circle
+over the site. Spiral down until about 11 m, then roll out on the first
+heading that crosses the open area (within 35 deg of a side of the site)
+and land straight ahead. On final, fly a little faster (22 m/s) with the
+nose lower: the steeper glide stops the aircraft from floating past the
+end of the park on the speed left over from the turn.
+
+15.5 Test it. Run many random scenarios (failure time and place, height
+140-240 m, wind up to 7 m/s from any direction). A landing is safe if the
+aircraft touches down on open ground inside the chosen site without
+hitting anything on the way. Over 60 random scenarios all 60 were safe.
