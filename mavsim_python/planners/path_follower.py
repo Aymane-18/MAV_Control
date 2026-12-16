@@ -71,8 +71,11 @@ class PathFollower:
         # Altitude command is simply orbit altitude
         altitude_c = -c.item(2)
 
-        # Compute roll feedforward (to improve tracking with wind, Eq. on Slide "Roll Feedforward: wind")
-        phi_ff = lam * atan2(state.Vg**2, self.gravity * rho * cos(state.chi - state.psi))
+        # Compute roll feedforward (to improve tracking with wind, Eq. on Slide "Roll Feedforward: wind");
+        # it is the bank for flying ON the circle, so only use it near the circle
+        # (far away it would fight the turn onto the circle)
+        phi_ff = lam * atan2(state.Vg**2, self.gravity * rho * cos(state.chi - state.psi)) \
+            if abs(d - rho) < 0.5 * rho else 0.0
 
         # Update commands
         self.autopilot_commands.airspeed_command = path.airspeed
@@ -92,7 +95,7 @@ class PathFollower:
         chi_c = atan2(v_ground[1], v_ground[0])
         # roll feedforward: circling at relative speed s_rel needs a turn of
         # s_rel^2 / rho perpendicular to the ground track
-        a_perp = s_rel**2 / rho * cos(chi_rel - chi_c) if d > 0.5 * rho else 0.
+        a_perp = s_rel**2 / rho * cos(chi_rel - chi_c) if abs(d - rho) < 0.5 * rho else 0.
         phi_ff = lam * atan2(a_perp, self.gravity)
 
         self.autopilot_commands.airspeed_command = path.airspeed
