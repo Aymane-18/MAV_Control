@@ -55,8 +55,10 @@ class CityWorldViewer:
         self._add_coverage()
         self._add_truck()
         self.planes, self.trails, self.fovs, self.fov_outlines, self.labels, self.rays = [], [], [], [], [], []
+        self.shadows = []
         pts = stl_mesh.Mesh.from_file(os.path.join(os.path.dirname(__file__), 'aircraft1.stl')).points.reshape(-1, 3)
         body = plane_scale * pts @ (np.diag([-1, -1, 1]) @ R_NED_TO_ENU.T).T      # body frame (NED axes)
+        self._plane_body = body.reshape(-1, 3, 3)       # triangles, body frame (for the shadows)
         faces = np.arange(len(body)).reshape(-1, 3)
         tri = body[faces]
         nrm = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0])
@@ -69,6 +71,10 @@ class CityWorldViewer:
             md = gl.MeshData(vertexes=body, faces=faces, faceColors=fc)
             p = gl.GLMeshItem(meshdata=md, smooth=False, shader=None, glOptions='opaque')
             self.window.addItem(p); self.planes.append(p)
+            # ground shadow: the same shape flattened onto the ground (shows the height)
+            sh = gl.GLMeshItem(vertexes=np.zeros((1, 3, 3)), color=(0.0, 0.0, 0.0, 0.35), smooth=False,
+                               shader=None, glOptions='translucent', drawEdges=False)
+            self.window.addItem(sh); self.shadows.append(sh)
             tr = gl.GLLinePlotItem(pos=np.zeros((2, 3)), width=2, antialias=True, mode='line_strip')
             tr.setGLOptions('translucent'); self.window.addItem(tr); self.trails.append(tr)
             fv = gl.GLMeshItem(vertexes=np.zeros((4, 3, 3)), color=(c[0], c[1], c[2], 0.13),
@@ -274,7 +280,13 @@ class CityWorldViewer:
         self.coverage_item = gl.GLImageItem(np.zeros((n, n, 4), np.ubyte))
         self.coverage_item.scale(self._cov_cell, self._cov_cell, 1)
         self.coverage_item.translate(0, 0, 0.6)
-        self.coverage_item.setGLOptions('translucent')
+        # blend over the ground without writing depth: fully transparent cells must
+        # not hide shadows and markers drawn after it
+        from OpenGL import GL
+        self.coverage_item.setGLOptions({GL.GL_DEPTH_TEST: True, GL.GL_BLEND: True,
+                                         'glBlendFunc': (GL.GL_SRC_ALPHA, GL.GL_ONE_MINUS_SRC_ALPHA),
+                                         'glDepthMask': (GL.GL_FALSE,)})
+        self.coverage_item.setVisible(False)          # shown once there is coverage to show
         self.window.addItem(self.coverage_item)
 
     def _add_truck(self, scale=1.0):
@@ -303,6 +315,12 @@ class CityWorldViewer:
             R = R_NED_TO_ENU @ euler_to_rotation(s.phi, s.theta, s.psi)
             pos = np.array([s.east, s.north, max(s.altitude, 0.3)])
             self.planes[k].setTransform(transform_from(R, pos))
+            # shadow straight below, on the roof or the ground under the aircraft
+            ground = self.city.height_at(s.north, s.east) + 0.8
+            tri = self._plane_body @ R.T + pos
+            tri[:, :, 2] = ground
+            self.shadows[k].setMeshData(vertexes=tri)
+            self.shadows[k].setVisible(s.altitude > 0.3)
             # trail fading out
             if len(a.trail) > 1:
                 tr = np.array(a.trail)[:, [1, 0, 2]] * [1, 1, -1]
@@ -413,11 +431,12 @@ class CityWorldViewer:
         if point_ne is None:
             self.ccip.setData(color=(1, 1, 1, 0.0)); return
         n, e = point_ne
-        z = 0.5
+        z = 0.9
         self.ccip.setData(pos=np.array([(e - size, n, z), (e + size, n, z), (e, n - size, z), (e, n + size, z)]),
                           color=color)
 
     def update_coverage(self, coverage):
+        self.coverage_item.setVisible(True)
         img = np.zeros(coverage.shape[::-1] + (4,), np.ubyte)
         cov = coverage.T   # coverage[i_north, j_east] -> image[east, north]
         img[cov] = (70, 200, 255, 70)
