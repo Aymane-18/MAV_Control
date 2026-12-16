@@ -37,11 +37,14 @@ class PathFollower:
         # Desired course angle (Eq. 10.8 textbook)
         chi_c = chi_q - self.chi_inf * (2/pi) * atan2(self.k_path * e_py, 1)
 
-        # Compute altitude command (Eq. 10.5 textbook)
-        n = np.cross(q.flatten(), np.array([0, 0, 1]))
-        n /= np.linalg.norm(n[:2])
-        s = p - r
-        altitude_c = -r.item(2) - sqrt(s.item(0)**2 + s.item(1)**2) * (q.item(2)/sqrt(q.item(0)**2 + q.item(1)**2))
+        # Compute altitude command (Eq. 10.5 textbook): project the position
+        # error onto the vertical plane that contains the path
+        q3 = np.asarray(q, float).reshape(3)
+        e_p = p.reshape(3) - np.asarray(r, float).reshape(3)
+        n = np.cross(q3, np.array([0., 0., 1.]))
+        n = n / np.linalg.norm(n)
+        s = e_p - (e_p @ n) * n
+        altitude_c = -r.item(2) - sqrt(s[0]**2 + s[1]**2) * (q3[2] / sqrt(q3[0]**2 + q3[1]**2))
 
         # Update commands
         self.autopilot_commands.airspeed_command = path.airspeed

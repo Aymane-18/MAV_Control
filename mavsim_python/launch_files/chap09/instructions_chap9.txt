@@ -1,0 +1,32 @@
+Chapter 9 - Nonlinear design models: the guidance model
+
+The chapter 10 and 11 assignments ask you to design and debug path
+following on the guidance model of eq. (9.18) first, then fly it on the
+six-DOF model. The guidance model describes the aircraft *with its
+autopilot* as a low-order system that responds to course, altitude and
+airspeed commands.
+
+Run:  python launch_files/chap09/mavsim_chap9.py
+
+9.1 Implement the guidance model (models/mav_dynamics_guidance.py):
+        pn_dot  = Va cos(psi) + wn,   pe_dot = Va sin(psi) + we
+        chi_ddot = b_chidot (chidot_c - chi_dot) + b_chi (chi_c - chi)
+        h_ddot   = b_hdot (hdot_c - h_dot) + b_h (h_c - h)
+        Va_dot   = b_Va (Va_c - Va)
+    with the heading psi from the course and the wind (wind triangle),
+    the turn rate limited by the autopilot's bank limit
+    (chi_dot <= g tan(phi_max) / Vg) and the climb rate limited.
+    It has the same interface as the six-DOF models: update(commands,
+    wind) and true_state.
+
+9.2 Choose the coefficients. Start from the autopilot's design
+    bandwidths: b_chi = wn_course^2, b_chidot = 2 zeta_course wn_course,
+    and likewise for altitude; then compare step responses with the
+    six-DOF model (the launch file does this) and adjust. The altitude
+    loop of this autopilot is faster than its design bandwidth: wn_h = 0.7
+    and a 9 m/s climb limit fit it within about 5 m on a 50 m climb. Course
+    stays within about 5 deg and airspeed within 0.3 m/s.
+
+9.3 Use it for chapters 10 and 11: the path follower and path manager
+    work unchanged with it, and it runs many times faster than the
+    six-DOF model (here about 3-4 times faster).

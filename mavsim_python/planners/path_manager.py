@@ -39,59 +39,51 @@ class PathManager:
             print('Error in Path Manager: Undefined waypoint type.')
         return self._path
 
+    def _next_waypoint(self):
+        """at the last waypoint: ask the planner for new waypoints, and meanwhile
+        carry on around the list (chapter 11 has no planner; in chapter 12 the
+        new plan replaces the list on the next step)"""
+        if self._ptr_current == self._num_waypoints - 1:
+            self.manager_requests_waypoints = True
+        self._increment_pointers()
+
     def _line_manager(self, waypoints: MsgWaypoints, state: MsgState):
+        # Algorithm 7: follow the line from the previous to the current waypoint;
+        # switch at the plane through the current waypoint that bisects the corner
         mav_pos = np.array([[state.north, state.east, -state.altitude]]).T
         if waypoints.flag_waypoints_changed:
             self._num_waypoints = waypoints.num_waypoints
             self._initialize_pointers()
+            waypoints.flag_waypoints_changed = False
+        w_prev, w, w_next = (waypoints.ned[:, i:i + 1] for i in (self._ptr_previous, self._ptr_current, self._ptr_next))
+        q_prev = (w - w_prev) / np.linalg.norm(w - w_prev)
+        q_next = (w_next - w) / np.linalg.norm(w_next - w)
+        self._halfspace_r = w
+        n = q_prev + q_next
+        self._halfspace_n = n / np.linalg.norm(n) if np.linalg.norm(n) > 1e-6 else q_prev
         if self._inHalfSpace(mav_pos):
-            if self._ptr_current == self._num_waypoints - 1:
-                self.manager_requests_waypoints = True
-            else:
-                self._increment_pointers()
+            self._next_waypoint()
         self._construct_line(waypoints)
 
     def _fillet_manager(self, waypoints: MsgWaypoints, radius: float, state: MsgState):
+        # Algorithm 8: straight line, then a circle of the given radius that
+        # joins it smoothly to the next leg
         mav_pos = np.array([[state.north, state.east, -state.altitude]]).T
-
-        # Only process changed waypoints once
         if waypoints.flag_waypoints_changed:
             self._num_waypoints = waypoints.num_waypoints
             self._initialize_pointers()
             self._manager_state = 1
-            waypoints.flag_waypoints_changed = False  # <- prevent repeat reset
-
+            waypoints.flag_waypoints_changed = False
         if self._manager_state == 1:
             self._construct_fillet_line(waypoints, radius)
             if self._inHalfSpace(mav_pos):
-                print("[Transition] Switching from line to circle!")
                 self._manager_state = 2
-                self._orbit_counter = 0
-                self._construct_fillet_circle(waypoints, radius)
-
-        elif self._manager_state == 2:
-            if self._orbit_counter == 0:
-                print("[DEBUG] Constructing circle once")
-                self._construct_fillet_circle(waypoints, radius)
-
-            distance = np.dot((mav_pos - self._halfspace_r).T, self._halfspace_n).item()
-            print(f"[DEBUG] Orbit exit check: distance = {distance:.2f}, counter = {self._orbit_counter}")
-
-            if distance > -1 or self._orbit_counter > 100:
-                print("[Transition] Exiting circle and moving to next segment.")
-                if self._ptr_current == self._num_waypoints - 1:
-                    self.manager_requests_waypoints = True
-                else:
-                    self._increment_pointers()
-                    self._manager_state = 1
-                    self._construct_fillet_line(waypoints, radius)
-                    self._orbit_counter = 0
-            else:
-                self._orbit_counter += 1
-
-
-
-
+        if self._manager_state == 2:
+            self._construct_fillet_circle(waypoints, radius)
+            if self._inHalfSpace(mav_pos):
+                self._next_waypoint()
+                self._manager_state = 1
+                self._construct_fillet_line(waypoints, radius)
 
     def _dubins_manager(self, waypoints: MsgWaypoints, radius: float, state: MsgState):
         mav_pos = np.array([[state.north, state.east, -state.altitude]]).T
@@ -129,16 +121,13 @@ class PathManager:
         elif self._manager_state == 5:  # end circle, until crossing r3
             self._construct_dubins_circle_end(waypoints, self.dubins_path)
             if self._inHalfSpace(mav_pos):
-                if self._ptr_current == self._num_waypoints - 1:
-                    self.manager_requests_waypoints = True
-                else:
-                    self._increment_pointers()
-                    ps = waypoints.ned[:, self._ptr_previous].reshape((3,1))
-                    chis = waypoints.course.item(self._ptr_previous)
-                    pe = waypoints.ned[:, self._ptr_current].reshape((3,1))
-                    chie = waypoints.course.item(self._ptr_current)
-                    self.dubins_path.update(ps, chis, pe, chie, radius)
-                    self._manager_state = 1
+                self._next_waypoint()
+                ps = waypoints.ned[:, self._ptr_previous].reshape((3,1))
+                chis = waypoints.course.item(self._ptr_previous)
+                pe = waypoints.ned[:, self._ptr_current].reshape((3,1))
+                chie = waypoints.course.item(self._ptr_current)
+                self.dubins_path.update(ps, chis, pe, chie, radius)
+                self._manager_state = 1
 
     def _initialize_pointers(self):
         if self._num_waypoints >= 3:
@@ -185,38 +174,17 @@ class PathManager:
         next_wp = waypoints.ned[:, self._ptr_next:self._ptr_next+1]
         q_prev = (current - previous) / np.linalg.norm(current - previous)
         q_curr = (next_wp - current) / np.linalg.norm(next_wp - current)
-
-        # Ensure unit vector
-        q_prev /= np.linalg.norm(q_prev)
-        q_curr /= np.linalg.norm(q_curr)
-
-        angle = np.arccos(-q_prev.T @ q_curr)
-        c = current - (radius / np.sin(angle/2)) * (q_prev - q_curr) / np.linalg.norm(q_prev - q_curr)
-        z2 = current + (radius / np.tan(angle/2)) * q_curr
-
-        dot_check = (z2 - current).T @ q_curr
-        print(f"  Dot (z2 - current) · q_curr = {dot_check.item():.3f}")
-
-        if dot_check.item() < 0:
-            print("⚠️ Reversing q_curr direction to face outward.")
-            q_curr = -q_curr
-            q_curr /= np.linalg.norm(q_curr)  # Renormalize after flip
-
+        angle = np.arccos(np.clip(-q_prev.T @ q_curr, -1.0, 1.0)).item()
+        c = current - (radius / np.sin(angle / 2)) * (q_prev - q_curr) / np.linalg.norm(q_prev - q_curr)
+        z2 = current + (radius / np.tan(angle / 2)) * q_curr
         self._path.type = 'orbit'
         self._path.airspeed = waypoints.airspeed.item(self._ptr_current)
         self._path.orbit_center = c.flatten()
         self._path.orbit_radius = radius
-        self._path.orbit_direction = 1 if np.sign(q_prev[0]*q_curr[1] - q_prev[1]*q_curr[0]) > 0 else -1
+        # clockwise (1) for a right turn, counter-clockwise (-1) for a left turn
+        self._path.orbit_direction = 1 if (q_prev[0, 0] * q_curr[1, 0] - q_prev[1, 0] * q_curr[0, 0]) > 0 else -1
         self._halfspace_r = z2
         self._halfspace_n = q_curr
-
-        print("[Circle Constructed]")
-        print(f"  Center c: {c.flatten()}")
-        print(f"  Exit point z2: {z2.flatten()}")
-        print(f"  Exit normal q_curr: {q_curr.flatten()}")
-        print(f"  Orbit direction: {'CW' if self._path.orbit_direction == 1 else 'CCW'}")
-
-
 
     def _construct_dubins_circle_start(self, waypoints: MsgWaypoints, dubins_path: DubinsParameters):
         self._path.type = 'orbit'
