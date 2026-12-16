@@ -16,7 +16,7 @@ from tools.rotations import quaternion_to_euler, quaternion_to_rotation
 
 class TargetDynamics:
     def __init__(self, Ts, map):
-        self.velocity = 15 #40.  # nominal velocity of the target
+        self.speed = 15 #40.  # nominal speed of the target
         self.ts_simulation = Ts
         self.map = map
         # randomly select initial position of target
@@ -29,13 +29,13 @@ class TargetDynamics:
         vn0 = 0.
         ve0 = 0.
         if temp < 0.25:
-            vn0 = self.velocity
+            vn0 = self.speed
         elif temp < 0.5:
-            ve0 = self.velocity
+            ve0 = self.speed
         elif temp < 0.75:
-            vn0 = -self.velocity
+            vn0 = -self.speed
         else:
-            ve0 = -self.velocity
+            ve0 = -self.speed
         # set initial states based on parameter file
         # _state is the 6x1 internal state of the target
         # _state = [pn, pe, pd, vn, ve, vd] - inertial positions and velocities
@@ -59,20 +59,20 @@ class TargetDynamics:
         if np.linalg.norm(self.position()-self._last_intersection) >= self.map.building_width + self.map.street_width:
             temp = np.random.rand()
             if (temp < 0.25) and (self._state[0][0] < self.map.city_width - self.map.street_width):
-                self._state[3][0] = self.velocity
+                self._state[3][0] = self.speed
                 self._state[4][0] = 0.
             elif (temp < 0.5) and (self._state[1][0] < self.map.city_width - self.map.street_width):
                 self._state[3][0] = 0.
-                self._state[4][0] = self.velocity
+                self._state[4][0] = self.speed
             elif (temp < 0.75) and (self._state[0][0] > self.map.street_width):
-                self._state[3][0] = -self.velocity
+                self._state[3][0] = -self.speed
                 self._state[4][0] = 0.
             elif self._state[1][0] > self.map.street_width :
                 self._state[3][0] = 0.
-                self._state[4][0] = -self.velocity
+                self._state[4][0] = -self.speed
             else:
                 self._state[3][0] = 0.
-                self._state[4][0] = self.velocity
+                self._state[4][0] = self.speed
             self._last_intersection = self.position()
 
     # return the inertial position of the target

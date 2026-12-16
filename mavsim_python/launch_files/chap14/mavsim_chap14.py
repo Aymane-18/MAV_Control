@@ -102,11 +102,11 @@ while sim_time < SIM.end_time:
     autopilot_commands = path_follower.update(path, estimated_state)
 
     # ------- Landing Controller Integration -------
-    landing_cmd = landing_controller.update(estimated_state, target.position())
+    landing_cmd = landing_controller.update(estimated_state, target.position(), target.velocity())
     if landing_cmd is not None:
-        phi_c, theta_c = landing_cmd
-        autopilot_commands.phi_feedforward = phi_c
-        autopilot_commands.altitude_command = -mav.true_state.altitude + 10 * np.tan(theta_c)
+        autopilot_commands = landing_cmd
+    if landing_controller.miss_distance is not None:
+        break  # touched down
 
 
     # ------- Control / Actuation -------
