@@ -45,6 +45,9 @@ class MavDynamics(MavDynamicsForces):
         '''
         # get forces and moments acting on rigid bod
         forces_moments = self._forces_moments(delta)
+        # keep the total force for the accelerometer model (it was never updated,
+        # so the accelerometers only felt gravity)
+        self._forces = forces_moments[0:3].copy()
         super()._rk4_step(forces_moments)
         # update the airspeed, angle of attack, and side slip angles using new state
         self._update_velocity_data(wind)

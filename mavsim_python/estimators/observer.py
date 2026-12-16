@@ -7,6 +7,7 @@ import parameters.control_parameters as CTRL
 import parameters.sensor_parameters as SENSOR
 import parameters.aerosonde_parameters as MAV  
 from tools.wrap import wrap
+from tools.rotations import euler_to_rotation
 from message_types.msg_state import MsgState
 from message_types.msg_sensors import MsgSensors
 from estimators.filters import AlphaFilter, ExtendedKalmanFilterContinuousDiscrete
@@ -50,8 +51,11 @@ class Observer:
             N=10
         )
 
-        self.R_accel = np.diag([SENSOR.accel_sigma**2] * 3)
+        # the steady-flight accelerometer model is only approximate in manoeuvres:
+        # trust it at about 1 m/s^2, not at the sensor's raw noise (0.025 m/s^2)
+        self.R_accel = np.diag([1.0**2] * 3)
         self.R_pseudo = np.diag([0.1, 0.1])
+        self.R_mag = np.array([[np.radians(1.0)**2]])   # heading from the magnetometer (incl. its 1 deg bias)
         self.R_gps = np.diag([
             SENSOR.gps_n_sigma**2,
             SENSOR.gps_e_sigma**2,
@@ -77,10 +81,12 @@ class Observer:
         self.estimated_state.Va = max(np.sqrt(2 * diff_pressure / MAV.rho), 0.01)
 
         # 8.2 EKF for phi and theta
+        # integrate attitude with the raw gyros: the low-pass filtered rates lag
+        # by about 0.2 s, which alone gives several degrees of roll error in turns
         u_att = np.array([
-            [self.estimated_state.p],
-            [self.estimated_state.q],
-            [self.estimated_state.r],
+            [measurement.gyro_x],
+            [measurement.gyro_y],
+            [measurement.gyro_z],
             [self.estimated_state.Va]
         ])
         xhat_att, _ = self.attitude_ekf.propagate_model(u_att)
@@ -119,6 +125,17 @@ class Observer:
             self.gps_e_old = measurement.gps_e
             self.gps_Vg_old = measurement.gps_Vg
             self.gps_course_old = measurement.gps_course
+
+        # magnetometer heading: level the measured field with the estimated roll
+        # and pitch, take its direction and remove the declination
+        phi, theta = self.estimated_state.phi, self.estimated_state.theta
+        m_b = np.array([measurement.mag_x, measurement.mag_y, measurement.mag_z])
+        if np.linalg.norm(m_b) > 0.1:
+            m_level = euler_to_rotation(phi, theta, 0.) @ m_b      # = Rz(psi)^T m_inertial
+            # the levelled field points at (declination - psi) from the nose
+            psi_mag = SENSOR.mag_declination - np.arctan2(m_level[1], m_level[0])
+            y_mag = np.array([[wrap(psi_mag, xhat_pos[6, 0])]])
+            xhat_pos, _ = self.position_ekf.measurement_update(y_mag, u_pos, self.h_mag, self.R_mag)
 
         self.estimated_state.north = xhat_pos[0, 0]
         self.estimated_state.east = xhat_pos[1, 0]
@@ -164,9 +181,11 @@ class Observer:
     def h_accel(self, x, u):
         phi, theta = x[0, 0], x[1, 0]
         p, q, r, Va = u[0, 0], u[1, 0], u[2, 0], u[3, 0]
-        ax = q*r*MAV.Jy/MAV.Jx - r*q*MAV.Jz/MAV.Jx + MAV.gravity*np.sin(theta)
-        ay = r*p*MAV.Jz/MAV.Jy - p*r*MAV.Jx/MAV.Jy - MAV.gravity*np.cos(theta)*np.sin(phi)
-        az = p*q*MAV.Jx/MAV.Jz - q*p*MAV.Jy/MAV.Jz - MAV.gravity*np.cos(theta)*np.cos(phi)
+        # book eq. (8.24): accelerometers in steady flight, including the
+        # centripetal terms of turning and pitching
+        ax = q*Va*np.sin(theta) + MAV.gravity*np.sin(theta)
+        ay = r*Va*np.cos(theta) - p*Va*np.sin(theta) - MAV.gravity*np.cos(theta)*np.sin(phi)
+        az = -q*Va*np.cos(theta) - MAV.gravity*np.cos(theta)*np.cos(phi)
         return np.array([[ax], [ay], [az]])
 
     def f_smooth(self, x, u):
@@ -195,6 +214,9 @@ class Observer:
         # plus wind minus ground velocity
         return np.array([[Va * np.cos(psi) + wn - Vg * np.cos(chi)],
                          [Va * np.sin(psi) + we - Vg * np.sin(chi)]])
+
+    def h_mag(self, x, u):
+        return x[[6], :]  # heading psi
 
     def h_gps(self, x, u):
         return x[[0, 1, 2, 3], :]  # [pn, pe, Vg, chi]

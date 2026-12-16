@@ -17,8 +17,10 @@ diff_pres_sigma = 0.002*1000  # standard deviation in Pascals
 diff_pres_bias = 0.020*1000
 
 #-------- Magnetometer --------
-mag_beta = np.radians(1.0)
-mag_sigma = np.radians(0.03)
+mag_beta = np.radians(1.0)      # heading bias of the magnetometer
+mag_sigma = np.radians(0.03)    # noise on each axis of the unit field vector
+mag_declination = np.radians(12.5)   # Provo, Utah
+mag_inclination = np.radians(66.0)
 
 # #-------- GPS --------
 # ts_gps = 1.0

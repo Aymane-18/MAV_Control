@@ -18,8 +18,9 @@ import parameters.simulation_parameters as SIM
 from models.mav_dynamics_sensors import MavDynamics
 from models.wind_simulation import WindSimulation
 from controllers.autopilot import Autopilot
-#from estimators.observer_full import Observer
-from estimators.observer import Observer
+# full-state filter: estimates the gyro biases (the chapter 8 observer cannot)
+from estimators.observer_full import Observer
+#from estimators.observer import Observer
 from planners.path_follower import PathFollower
 from viewers.view_manager import ViewManager
 from message_types.msg_path import MsgPath

@@ -60,6 +60,17 @@ class MavDynamics(MavDynamicsNoSensors):
         self._sensors.diff_pressure = 0.5 * MAV.rho * self._Va**2 \
                                     + SENSOR.diff_pres_bias + np.random.normal(0., SENSOR.diff_pres_sigma)
 
+        # ---------- Magnetometer ----------
+        # Earth's field (unit vector, NED): declination 12.5 deg, inclination 66 deg
+        # (Provo); the sensor's heading bias mag_beta rotates it about the vertical
+        decl = SENSOR.mag_declination + SENSOR.mag_beta
+        incl = SENSOR.mag_inclination
+        m_i = np.array([np.cos(incl) * np.cos(decl), np.cos(incl) * np.sin(decl), np.sin(incl)])
+        m_b = quaternion_to_rotation(self._state[6:10]).T @ m_i
+        self._sensors.mag_x = m_b.item(0) + np.random.normal(0., SENSOR.mag_sigma)
+        self._sensors.mag_y = m_b.item(1) + np.random.normal(0., SENSOR.mag_sigma)
+        self._sensors.mag_z = m_b.item(2) + np.random.normal(0., SENSOR.mag_sigma)
+
         # ---------- GPS (Eq. 7.18–7.20 and 7.25–7.26) ----------
         if self._t_gps >= SENSOR.ts_gps:
             self._t_gps = 0.
