@@ -8,6 +8,7 @@ mavsim_python: drawing tools
 import numpy as np
 import pyqtgraph.opengl as gl
 from planners.dubins_parameters import DubinsParameters
+from planners.dubins_airplane import DubinsAirplane
 
 
 class DrawWaypoints:
@@ -19,6 +20,8 @@ class DrawWaypoints:
             points = self.straight_waypoint_points(waypoints)
         elif waypoints.type=='dubins':
             points = self.dubins_points(waypoints, self.radius, 0.1)
+        elif waypoints.type=='dubins_airplane':
+            points = self.dubins_airplane_points(waypoints, self.radius)
         waypoint_color = np.tile(color, (points.shape[0], 1))
         self.waypoint_plot_object = gl.GLLinePlotItem(pos=points,
                                                       color=waypoint_color,
@@ -41,6 +44,8 @@ class DrawWaypoints:
             points = self.straight_waypoint_points(waypoints)
         elif waypoints.type=='dubins':
             points = self.dubins_points(waypoints, self.radius, 0.1)
+        elif waypoints.type=='dubins_airplane':
+            points = self.dubins_airplane_points(waypoints, self.radius)
         self.waypoint_plot_object.setData(pos=points)
 
     def straight_waypoint_points(self, waypoints):
@@ -67,6 +72,20 @@ class DrawWaypoints:
         R = np.array([[0, 1, 0], [1, 0, 0], [0, 0, -1]])
         points = points @ R.T
         return points
+
+    def dubins_airplane_points(self, waypoints, radius):
+        # points along the 3D (climbing / descending) Dubins airplane paths
+        path = DubinsAirplane()
+        points = []
+        for j in range(0, waypoints.num_waypoints-1):
+            path.update(waypoints.ned[:, j:j+1], waypoints.course.item(j),
+                        waypoints.ned[:, j+1:j+2], waypoints.course.item(j+1), radius)
+            if np.isfinite(path.length):
+                points.append(path.compute_points(step=5.0))
+        if not points:
+            return self.straight_waypoint_points(waypoints)
+        R = np.array([[0, 1, 0], [1, 0, 0], [0, 0, -1]])
+        return np.concatenate(points, axis=0) @ R.T
 
     def mod(self, x):
         # force x to be between 0 and 2*pi

@@ -10,3 +10,23 @@ as an example. Implement "rrt_straight.py" and set the planner_flag = 'rrt_strai
 to plan straight-line paths through the map.  Implement "rrt_dubins.py" and set the planner_flag = 'rrt_dubins'  to plan Dubins paths through the map. Test and debug
 the algorithm on the full six-DOF model using estimated states.
 
+
+Supplement: Dubins airplane paths (3D path planning)
+The Dubins airplane (Owen, Beard & McLain, 2014) extends Dubins paths to 3D
+for an aircraft whose flight-path angle is limited to gamma_max (8 deg here):
+  - planners/dubins_airplane.py: the 3D path. The horizontal path is the
+    ordinary Dubins path; the altitude changes at a constant flight-path angle
+    along it. If the climb (or descent) is too steep for that horizontal
+    path, whole helical turns are added on the start circle (medium/high
+    altitude cases) and the flight-path angle is reduced to end exactly at the
+    goal altitude.
+  - planners/path_manager.py, waypoint type 'dubins_airplane': flies the
+    start helix (counting the turns, so extra turns are never cut short), the
+    climbing line and the end turn; the orbit altitude slides along the helix.
+  - planners/rrt_dubins_airplane.py: RRT with 3D Dubins airplane edges; nodes
+    sample altitude too, so the tree climbs over low buildings and weaves
+    around tall ones. Works with the chapter 12 map (planner type
+    'rrt_dubins_airplane' in mavsim_chap12.py) and the detailed city.
+  - mavsim_chap12_dubins_airplane.py: a 3D tour through the detailed city
+    (take-off, tower inspection, low pass over a park, home), flown by the
+    full 6-DOF simulation with the EKF in wind and gusts.

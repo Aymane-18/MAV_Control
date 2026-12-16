@@ -2,6 +2,7 @@
 
 import numpy as np
 from planners.dubins_parameters import DubinsParameters
+from planners.dubins_airplane import DubinsAirplane
 from message_types.msg_state import MsgState
 from message_types.msg_path import MsgPath
 from message_types.msg_waypoints import MsgWaypoints
@@ -19,6 +20,12 @@ class PathManager:
         self.manager_requests_waypoints = True
         self.dubins_path = DubinsParameters()
         self._orbit_counter = 0  # orbit timeout counter
+        # Dubins airplane (3D) paths
+        self.dubins_airplane = DubinsAirplane()
+        self.altitude_lead_time = 0.0   # s: command the altitude this far ahead on climbs (the
+                                        # altitude hold integrator already tracks the ramp)
+        self._arc_done = 0.0
+        self._last_angle = 0.0
 
     def update(self, waypoints: MsgWaypoints, state: MsgState, radius: float) -> MsgPath:
         if waypoints.num_waypoints == 0:
@@ -35,6 +42,8 @@ class PathManager:
             self._fillet_manager(waypoints, radius, state)
         elif waypoints.type == 'dubins':
             self._dubins_manager(waypoints, radius, state)
+        elif waypoints.type == 'dubins_airplane':
+            self._dubins_airplane_manager(waypoints, radius, state)
         else:
             print('Error in Path Manager: Undefined waypoint type.')
         return self._path
@@ -128,6 +137,78 @@ class PathManager:
                 chie = waypoints.course.item(self._ptr_current)
                 self.dubins_path.update(ps, chis, pe, chie, radius)
                 self._manager_state = 1
+
+    def _dubins_airplane_manager(self, waypoints: MsgWaypoints, radius: float, state: MsgState):
+        """3D Dubins paths: start helix (with any extra climbing/descending turns),
+        climbing line, end turn; the altitude falls or rises at a constant
+        flight-path angle along the whole path"""
+        mav_pos = np.array([[state.north, state.east, -state.altitude]]).T
+        da = self.dubins_airplane
+        if waypoints.flag_waypoints_changed:
+            self._num_waypoints = waypoints.num_waypoints
+            self._initialize_pointers()
+            waypoints.flag_waypoints_changed = False
+            self._start_dubins_airplane_leg(waypoints, radius)
+        Va = waypoints.airspeed.item(self._ptr_current)
+        lead = max(state.Vg, 1.0) * self.altitude_lead_time   # horizontal lead distance
+        if self._manager_state == 1:        # start helix
+            self._track_arc(mav_pos, da.center_s, da.dir_s)
+            total = da.arc_s + 2 * np.pi * da.num_turns
+            self._helix_path(da.center_s, da.dir_s, da.altitude_at(radius * self._arc_done + lead), Va, radius)
+            self._halfspace_r, self._halfspace_n = da.r1, da.n1
+            if (self._arc_done >= total - 0.15 and self._inHalfSpace(mav_pos)) \
+                    or self._arc_done > total + np.pi / 2:
+                self._manager_state = 2
+        if self._manager_state == 2:        # climbing straight line
+            self._path.type = 'line'
+            self._path.airspeed = Va
+            origin = da.r1.copy()
+            origin[2, 0] -= lead * np.tan(da.gamma)
+            self._path.line_origin = origin.flatten()
+            self._path.line_direction = da.q1.flatten()
+            self._halfspace_r, self._halfspace_n = da.r2, da.n1
+            if self._inHalfSpace(mav_pos):
+                self._manager_state = 3
+                self._arc_done = 0.0
+                self._last_angle = self._angle(mav_pos, da.center_e)
+        if self._manager_state == 3:        # end turn
+            self._track_arc(mav_pos, da.center_e, da.dir_e)
+            self._helix_path(da.center_e, da.dir_e,
+                             da.altitude_at(da.s2 + radius * self._arc_done + lead), Va, radius)
+            self._halfspace_r, self._halfspace_n = da.r3, da.n3
+            if (self._arc_done >= da.arc_e - 0.15 and self._inHalfSpace(mav_pos)) \
+                    or self._arc_done > da.arc_e + np.pi / 2:
+                self._next_waypoint()
+                self._start_dubins_airplane_leg(waypoints, radius)
+
+    def _start_dubins_airplane_leg(self, waypoints, radius):
+        da = self.dubins_airplane
+        da.update(waypoints.ned[:, self._ptr_previous:self._ptr_previous + 1],
+                  waypoints.course.item(self._ptr_previous),
+                  waypoints.ned[:, self._ptr_current:self._ptr_current + 1],
+                  waypoints.course.item(self._ptr_current), radius)
+        self._manager_state = 1
+        self._arc_done = 0.0
+        self._last_angle = self._angle(da.p_s, da.center_s)
+
+    @staticmethod
+    def _angle(p, c):
+        return np.arctan2(p.item(1) - c.item(1), p.item(0) - c.item(0))
+
+    def _track_arc(self, mav_pos, center, direction):
+        # angle turned so far around the current circle (unwrapped, so that
+        # whole helix turns are counted)
+        a = self._angle(mav_pos, center)
+        step = (a - self._last_angle + np.pi) % (2 * np.pi) - np.pi
+        self._arc_done = max(self._arc_done + direction * step, -0.5)
+        self._last_angle = a
+
+    def _helix_path(self, center, direction, altitude, Va, radius):
+        self._path.type = 'orbit'
+        self._path.airspeed = Va
+        self._path.orbit_center = np.array([center.item(0), center.item(1), -altitude])
+        self._path.orbit_radius = radius
+        self._path.orbit_direction = direction
 
     def _initialize_pointers(self):
         if self._num_waypoints >= 3:

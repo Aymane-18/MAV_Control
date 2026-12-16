@@ -41,6 +41,7 @@ path_manager = PathManager()
 #planner_type = 'simple_dubins'  # return simple dubins waypoint path
 planner_type = 'rrt_straight'  # plan path through city using straight-line RRT
 #planner_type = 'rrt_dubins'  # plan path through city using dubins RRT
+#planner_type = 'rrt_dubins_airplane'  # 3D: dubins airplane RRT (climbs over / weaves around buildings)
 path_planner = PathPlanner(type=planner_type)
 viewers = ViewManager(animation=True, map=True,
                       planning=True, 

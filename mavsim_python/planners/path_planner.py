@@ -11,6 +11,7 @@ import numpy as np
 from message_types.msg_waypoints import MsgWaypoints
 from planners.rrt_straight_line import RRTStraightLine
 from planners.rrt_dubins import RRTDubins
+from planners.rrt_dubins_airplane import RRTDubinsAirplane
 
 
 class PathPlanner:
@@ -21,6 +22,10 @@ class PathPlanner:
             self.rrt_straight_line = RRTStraightLine()
         if type == 'rrt_dubins':
             self.rrt_dubins = RRTDubins()
+        if type == 'rrt_dubins_airplane':
+            self.rrt_dubins_airplane = RRTDubinsAirplane()
+        # goal altitudes for the 3D planner: alternate between the two corners
+        self.goal_altitudes = (220., 60.)
         self._type = type
 
     def update(self, world_map, state, radius):
@@ -82,6 +87,20 @@ class PathPlanner:
                 radius)
             self.waypoints_not_smooth = self.rrt_dubins.waypoints_not_smooth
             self.tree = self.rrt_dubins.tree
+        elif self._type == 'rrt_dubins_airplane':
+            # 3D: start at the current altitude, and plan to the far corner at
+            # a different altitude; nodes climb over or weave around buildings
+            desired_airspeed = 25
+            start_pose = np.array([[state.north], [state.east], [-state.altitude], [state.chi]])
+            if np.linalg.norm(start_pose[0:2]) < world_map.city_width / 2:
+                end_pose = np.array([[world_map.city_width], [world_map.city_width],
+                                     [-self.goal_altitudes[0]], [state.chi]])
+            else:
+                end_pose = np.array([[0], [0], [-self.goal_altitudes[1]], [state.chi]])
+            self.waypoints = self.rrt_dubins_airplane.update(
+                start_pose, end_pose, desired_airspeed, world_map, radius)
+            self.waypoints_not_smooth = self.rrt_dubins_airplane.waypoints_not_smooth
+            self.tree = self.rrt_dubins_airplane.tree
         else:
             print("Error in Path Planner: Undefined planner type.")
         self.waypoints.plot_updated = False

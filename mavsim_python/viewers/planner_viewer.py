@@ -11,6 +11,7 @@ import numpy as np
 from viewers.draw_waypoints import DrawWaypoints
 from viewers.draw_map import DrawMap
 from planners.dubins_parameters import DubinsParameters
+from planners.dubins_airplane import DubinsAirplane
 #import pyqtgraph as pg
 import pyqtgraph.opengl as gl
 
@@ -54,6 +55,8 @@ class PlannerViewer:
                                            and np.isfinite(tree.course[parent])):
                 # straight-line trees store course = inf: draw straight edges
                 points = self.get_straight_line_points(tree, i)
+            elif tree.type == 'dubins_airplane':
+                points = self.get_dubins_airplane_points(tree, i, radius)
             else:
                 points = self.get_dubins_points(tree,i,radius,dubins_path)
             tree_color = np.tile(green, (points.shape[0], 1))
@@ -79,6 +82,15 @@ class PlannerViewer:
         points = dubins_path.compute_points()
         points = points @ self.R.T
         return points
+
+    def get_dubins_airplane_points(self, tree, i, radius):
+        parent = int(tree.parent.item(i))
+        path = DubinsAirplane()
+        path.update(self.column(tree.ned, parent), tree.course[parent],
+                    self.column(tree.ned, i), tree.course[i], radius)
+        if not np.isfinite(path.length):
+            return self.get_straight_line_points(tree, i)
+        return path.compute_points(step=5.0) @ self.R.T
 
     def column(self, A, i):
         # extracts the ith column of A and return column vector

@@ -384,6 +384,51 @@ class CityWorldViewer:
             else:
                 self.smoke.setData(color=(0.3, 0.3, 0.3, 0.0))
 
+    def show_path_3d(self, points_ned, color=(0.2, 0.9, 1.0, 0.9), width=3):
+        '''a planned 3D path (N x 3, NED) and its drop lines to the ground'''
+        pts = np.column_stack((points_ned[:, 1], points_ned[:, 0], -points_ned[:, 2]))
+        if not hasattr(self, 'path3d'):
+            self.path3d = gl.GLLinePlotItem(pos=pts, width=width, color=color, antialias=True, mode='line_strip')
+            self.path3d.setGLOptions('translucent')
+            self.window.addItem(self.path3d)
+            self.curtain = gl.GLLinePlotItem(pos=np.zeros((2, 3)), width=1, mode='lines', antialias=True)
+            self.curtain.setGLOptions('translucent')
+            self.window.addItem(self.curtain)
+        self.path3d.setData(pos=pts, color=color)
+        # thin vertical lines down to the ground every ~60 m show the altitude profile
+        sel = pts[::15]
+        ground = np.array([self.city.height_at(p[1], p[0]) for p in sel])
+        seg = np.empty((2 * len(sel), 3))
+        seg[0::2] = sel
+        seg[1::2] = np.column_stack((sel[:, 0], sel[:, 1], ground + 0.5))
+        self.curtain.setData(pos=seg, color=(color[0], color[1], color[2], 0.25))
+
+    def show_tree_3d(self, segments_ned, color=(1.0, 1.0, 1.0, 0.35)):
+        '''RRT tree edges as line segments (2N x 3, NED)'''
+        pts = np.column_stack((segments_ned[:, 1], segments_ned[:, 0], -segments_ned[:, 2]))
+        if not hasattr(self, 'tree3d'):
+            self.tree3d = gl.GLLinePlotItem(pos=pts, width=1, mode='lines', color=color, antialias=True)
+            self.tree3d.setGLOptions('translucent')
+            self.window.addItem(self.tree3d)
+        self.tree3d.setData(pos=pts, color=color)
+
+    def show_goals_3d(self, goals):
+        '''pylons and labels at the tour goals: dict(ned=(3x1), label=str)'''
+        for g in goals:
+            n, e, h = g['ned'].item(0), g['ned'].item(1), -g['ned'].item(2)
+            base = self.city.height_at(n, e)
+            pole = gl.GLLinePlotItem(pos=np.array([(e, n, base), (e, n, h)]), width=2,
+                                     color=(1.0, 0.85, 0.2, 0.9), antialias=True)
+            pole.setGLOptions('translucent')
+            self.window.addItem(pole)
+            th = np.linspace(0, 2 * np.pi, 32)
+            ring = gl.GLLinePlotItem(pos=np.column_stack((e + 12 * np.cos(th), n + 12 * np.sin(th), np.full(32, h))),
+                                     width=3, color=(1.0, 0.85, 0.2, 0.95), antialias=True)
+            ring.setGLOptions('translucent')
+            self.window.addItem(ring)
+            lb = gl.GLTextItem(pos=(e, n, h + 14), text=f"{g['label']} ({h:.0f} m)", color=(255, 225, 90, 255))
+            self.window.addItem(lb)
+
     def show_reach(self, ring_ne, alpha=0.9):
         '''ground points (N x 2, north-east) of the area still reachable by gliding'''
         if ring_ne is None:
