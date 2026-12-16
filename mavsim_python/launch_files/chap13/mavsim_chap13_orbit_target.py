@@ -97,7 +97,7 @@ while sim_time < SIM.end_time:
     gimbal_cmd = gimbal.pointAtPosition(estimated_state, target.position())  # point gimbal at target position
 
     # -------path manager-------------
-    path = path_manager.update(target.position())
+    path = path_manager.update(target.position(), target.velocity())
     #path = path_manager.update(estimated_target_position)
 
     # -------path follower-------------

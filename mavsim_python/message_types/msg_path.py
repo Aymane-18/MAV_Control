@@ -21,9 +21,12 @@ class MsgPath:
                  plot_updated=False):
         self.type = type
         self.airspeed = airspeed
-        self.line_origin = line_origin
-        self.line_direction = line_direction
-        self.orbit_center = orbit_center
+        # copies, so that changing one path never changes the defaults of others
+        self.line_origin = np.array(line_origin, dtype=float)
+        self.line_direction = np.array(line_direction, dtype=float)
+        self.orbit_center = np.array(orbit_center, dtype=float)
+        # velocity of the orbit center (for orbiting a moving target); zero for a fixed orbit
+        self.orbit_velocity = np.zeros((3, 1))
         self.orbit_radius = orbit_radius
         self.orbit_direction = orbit_direction
         self.helix_climb_angle = helix_climb_angle

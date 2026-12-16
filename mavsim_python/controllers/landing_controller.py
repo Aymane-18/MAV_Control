@@ -18,16 +18,18 @@ from message_types.msg_autopilot import MsgAutopilot
 
 
 class LandingController:
-    def __init__(self, R_land=160.0, Va_approach=25.0, Va_final=20.0,
+    def __init__(self, R_land=400.0, Va_approach=25.0, Va_final=20.0,
                  glide_angle=np.radians(12), max_descent_rate=5.0,
                  h_max=200.0, capture_radius=5.0, Ts=0.01):
-        self.R_land = R_land                  # start landing within this horizontal range (m)
+        self.R_land = R_land                  # start landing within this horizontal range (m);
+                                              # the target orbit is about 350 m
         self.Va_approach = Va_approach        # airspeed while far away (m/s)
         self.Va_final = Va_final              # airspeed on short final (m/s)
         self.R_final = 300.0                  # short final starts at this distance to go (m)
         self.tan_glide = np.tan(glide_angle)  # glide slope to the intercept point
         self.tan_glide_max = np.tan(np.radians(15))  # steepest slope a pass may need
         self.h_go_around = 30.0               # altitude for re-attacking after a missed pass (m)
+        self.h_commit = 8.0                   # below this height the landing is committed (m)
         self.go_around = False
         self.max_descent_rate = max_descent_rate  # max rate the altitude command comes down (m/s)
         self.h_max = h_max                    # never command above this altitude (m)
@@ -80,11 +82,17 @@ class LandingController:
         bearing = np.arctan2(to_aim[1], to_aim[0]) - mav.chi
         target_ahead = np.cos(bearing) > 0.5
         low_enough = mav.altitude - h_ground <= distance_to_go * self.tan_glide_max + 3.0
-        self.go_around = not (target_ahead and low_enough)
+        # below the commit height a go-around can no longer stop the descent,
+        # so keep steering at the target instead
+        committed = mav.altitude - h_ground < self.h_commit
+        self.go_around = not (target_ahead and low_enough) and not committed
         h_next = self._h_cmd - self.max_descent_rate * self.Ts
         if self.go_around:
             # come down to (or climb back to) a safe altitude and re-attack
             self._h_cmd = max(h_next, h_ground + self.h_go_around)
+        elif committed:
+            # never climb once committed: finish the descent now
+            self._h_cmd = min(self._h_cmd, max(h_glide, h_next))
         else:
             self._h_cmd = max(h_glide, h_next)
         self._h_cmd = min(self._h_cmd, self.h_max)

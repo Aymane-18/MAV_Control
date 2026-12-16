@@ -98,7 +98,7 @@ while sim_time < end_time:
     delta_gimbal_el = gimbal_cmd.item(1)
 
     # ------- Path Management -------
-    path = path_manager.update(target.position())
+    path = path_manager.update(target.position(), target.velocity())
 
     # ------- Autopilot Command -------
     autopilot_commands = path_follower.update(path, estimated_state)

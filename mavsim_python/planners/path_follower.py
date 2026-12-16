@@ -61,6 +61,13 @@ class PathFollower:
         # Desired course angle (Eq. 10.13 textbook)
         chi_c = varphi + lam * (pi/2 + atan2(self.k_orbit * (d - rho), rho))
 
+        v_c = getattr(path, 'orbit_velocity', None)
+        if v_c is not None and np.hypot(v_c.item(0), v_c.item(1)) > 1e-3:
+            # moving orbit: the course above is the wanted direction of motion
+            # relative to the center; add the center's velocity so that the
+            # ground speed stays what the aircraft can fly
+            return self._follow_moving_orbit(path, state, chi_c, lam, d, rho, v_c)
+
         # Altitude command is simply orbit altitude
         altitude_c = -c.item(2)
 
@@ -73,6 +80,25 @@ class PathFollower:
         self.autopilot_commands.altitude_command = altitude_c
         self.autopilot_commands.phi_feedforward = phi_ff
 
+
+    def _follow_moving_orbit(self, path, state, chi_rel, lam, d, rho, v_c):
+        u = np.array([cos(chi_rel), sin(chi_rel)])       # wanted relative direction
+        vt = np.array([v_c.item(0), v_c.item(1)])          # center velocity
+        V = max(state.Vg, np.linalg.norm(vt) + 1.0)        # achievable ground speed
+        # relative speed s along u such that |vt + s u| = V
+        b = u @ vt
+        s_rel = -b + sqrt(max(b**2 - vt @ vt + V**2, 0.))
+        v_ground = vt + s_rel * u
+        chi_c = atan2(v_ground[1], v_ground[0])
+        # roll feedforward: circling at relative speed s_rel needs a turn of
+        # s_rel^2 / rho perpendicular to the ground track
+        a_perp = s_rel**2 / rho * cos(chi_rel - chi_c) if d > 0.5 * rho else 0.
+        phi_ff = lam * atan2(a_perp, self.gravity)
+
+        self.autopilot_commands.airspeed_command = path.airspeed
+        self.autopilot_commands.course_command = wrap(chi_c, state.chi)
+        self.autopilot_commands.altitude_command = -path.orbit_center.item(2)
+        self.autopilot_commands.phi_feedforward = phi_ff
 
     def _follow_helix(self, path: MsgPath, state: MsgState):
         c = path.orbit_center
