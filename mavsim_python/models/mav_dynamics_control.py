@@ -61,7 +61,8 @@ class MavDynamics(MavDynamicsForces):
         gust = wind[3:6]
 
         # Convert wind from world to body frame
-        wind_body = quaternion_to_rotation(self._state[6:10]).T @ steady_state
+        R = quaternion_to_rotation(self._state[6:10])  # body to inertial
+        wind_body = R.T @ steady_state
         wind_body += gust  # Add gust component
 
         # Compute velocity relative to airmass
@@ -78,8 +79,8 @@ class MavDynamics(MavDynamicsForces):
         # Compute sideslip angle β = arcsin(vr / Va)
         self._beta = np.arcsin(vr / self._Va)
 
-        # Update stored wind vector
-        self._wind = wind_body
+        # Update stored wind vector (total wind, inertial NED frame)
+        self._wind = R @ wind_body
 
 
     def _forces_moments(self, delta):

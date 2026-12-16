@@ -58,7 +58,7 @@ class MavDynamics(MavDynamicsNoSensors):
                                     + np.random.normal(0., SENSOR.abs_pres_sigma)
 
         self._sensors.diff_pressure = 0.5 * MAV.rho * self._Va**2 \
-                                    + SENSOR.diff_pres_bias + SENSOR.diff_pres_sigma
+                                    + SENSOR.diff_pres_bias + np.random.normal(0., SENSOR.diff_pres_sigma)
 
         # ---------- GPS (Eq. 7.18–7.20 and 7.25–7.26) ----------
         if self._t_gps >= SENSOR.ts_gps:
@@ -71,9 +71,11 @@ class MavDynamics(MavDynamicsNoSensors):
             self._sensors.gps_e = self._state.item(1) + self._gps_eta_e
             self._sensors.gps_h = -self._state.item(2) + self._gps_eta_h
 
-            # Ground speed and course
-            Vn = self._Va * np.cos(psi) + self._wind.item(0)
-            Ve = self._Va * np.sin(psi) + self._wind.item(1)
+            # Ground speed and course: GPS measures the inertial (ground) velocity,
+            # i.e. airspeed vector plus wind
+            v_ground = quaternion_to_rotation(self._state[6:10]) @ self._state[3:6]
+            Vn = v_ground.item(0)
+            Ve = v_ground.item(1)
             self._sensors.gps_Vg = np.sqrt(Vn**2 + Ve**2) + np.random.normal(0., SENSOR.gps_Vg_sigma)
             self._sensors.gps_course = np.arctan2(Ve, Vn) + np.random.normal(0., SENSOR.gps_course_sigma)
         else:

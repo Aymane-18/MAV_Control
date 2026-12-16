@@ -43,7 +43,8 @@ class Observer:
             f=self.f_smooth,
             Q=np.diag([0.1] * 7),
             P0=np.diag([1.0] * 7),
-            xhat0=np.zeros((7, 1)),
+            # start at the initial pose: [pn, pe, Vg, chi, wn, we, psi]
+            xhat0=np.array([[MAV.north0], [MAV.east0], [MAV.Va0], [MAV.psi0], [0.], [0.], [MAV.psi0]]),
             Qu=np.diag([0.1] * 5),
             Ts=ts,
             N=10
@@ -126,19 +127,9 @@ class Observer:
         self.estimated_state.wn = xhat_pos[4, 0]
         self.estimated_state.we = xhat_pos[5, 0]
 
-        # Fix: estimate psi from wind triangle
-        Vg = self.estimated_state.Vg
-        Va = self.estimated_state.Va
-        chi = self.estimated_state.chi
-        wn = self.estimated_state.wn
-        we = self.estimated_state.we
-        Vn = Vg * np.cos(chi)
-        Ve = Vg * np.sin(chi)
-        psi = np.arctan2(Ve , Vn )
-
-
-
-        self.estimated_state.psi = wrap(psi, chi)
+        # heading is an EKF state; it differs from the course by the wind
+        # correction (crab) angle
+        self.estimated_state.psi = wrap(xhat_pos[6, 0], self.estimated_state.chi)
 
         # Improved estimate of alpha and beta using body-frame acceleration
         ax = self.lpf_accel_x.update(measurement.accel_x)
@@ -181,12 +172,15 @@ class Observer:
     def f_smooth(self, x, u):
         pn, pe, Vg, chi, wn, we, psi = x.flatten()
         q, r, Va, phi, theta = u.flatten()
+        # Beard & McLain, chapter 8 (GPS smoothing): wind is modeled as constant
         Vg_safe = max(Vg, 0.1)
-        chi_dot = MAV.gravity / Vg_safe * np.tan(phi) * np.cos(theta)
+        psi_dot = q * np.sin(phi) / np.cos(theta) + r * np.cos(phi) / np.cos(theta)
+        Vg_dot = ((Va * np.cos(psi) + wn) * (-Va * psi_dot * np.sin(psi))
+                  + (Va * np.sin(psi) + we) * (Va * psi_dot * np.cos(psi))) / Vg_safe
+        chi_dot = MAV.gravity / Vg_safe * np.tan(phi) * np.cos(chi - psi)
         pn_dot = Vg * np.cos(chi)
         pe_dot = Vg * np.sin(chi)
-        psi_dot = r
-        return np.array([[pn_dot], [pe_dot], [0.], [chi_dot], [0.], [0.], [psi_dot]])
+        return np.array([[pn_dot], [pe_dot], [Vg_dot], [chi_dot], [0.], [0.], [psi_dot]])
 
     def h_pseudo(self, x, u):
         Vg = x[2, 0]
@@ -197,11 +191,10 @@ class Observer:
         Va = u[2, 0]
         phi = u[3, 0]
         theta = u[4, 0]
-        Vn = Va * np.cos(psi) + wn
-        Ve = Va * np.sin(psi) + we
-        Vg_calc = np.sqrt(Vn**2 + Ve**2)
-        chi_calc = np.arctan2(Ve, Vn)
-        return np.array([[Vg_calc], [chi_calc]])
+        # wind triangle pseudo-measurements (measured as zero): airspeed vector
+        # plus wind minus ground velocity
+        return np.array([[Va * np.cos(psi) + wn - Vg * np.cos(chi)],
+                         [Va * np.sin(psi) + we - Vg * np.sin(chi)]])
 
     def h_gps(self, x, u):
         return x[[0, 1, 2, 3], :]  # [pn, pe, Vg, chi]
