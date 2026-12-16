@@ -39,7 +39,9 @@ What the logs turned out to contain (found from the data, not assumed)
   - wind is the velocity of the air: airspeed = ground velocity - wind
   - servo 1 = elevator, servos 2 and 3 = flaperons (identical), servo 4 = rudder
   - no airspeed channel: airspeed here is derived (ground speed - INAV wind)
-  - the QGroundControl plan in the archive is NOT the mission these laps flew
+  - the QGroundControl plan in the archive is NOT the mission these laps flew:
+    it is the Pixhawk aircraft's 54-waypoint racetrack mission (paper, Fig. 6);
+    the SpeedyBee laps fly the 17-waypoint zigzag (~5.4 km per lap)
 
 Results (see the quality report)
   - 110 laps (1-111 without 68; laps 112-120 of the readme are not in the
@@ -49,9 +51,19 @@ Results (see the quality report)
     17-37 s. 30 laps have an INAV wind estimate that is missing or not usable,
     so their derived airspeed should not be trusted.
 
+Airframe (from the paper; flight_data/idfds.py AIRFRAME)
+  - Volantex Ranger 2400: span 2.40 m, wing area about 0.42-0.45 m^2, mean
+    chord about 0.18-0.20 m, Clark Y-like airfoil, pusher 1050 KV motor with a
+    10 in folding propeller
+  - take-off mass about 2.18 kg (1.59 kg + 0.59 kg battery); the paper's
+    battery section is not self-consistent (305 g / 5000 mAh for a 4S2P pack)
+  - cruise 14-17 m/s, stall about 9 m/s. Check: stall at 9 m/s with 2.18 kg
+    and 0.435 m^2 means CLmax about 1.0, reasonable for this airfoil
+  - the paper describes per-flight parameters.csv and mission.txt files; the
+    archive does not contain them (so no INAV mixer or servo settings)
+
 Still unknown, needed for chapter 19
-  - the airframe: mass, inertia, wing geometry, propeller (not in the archive;
-    the paper may give some of it)
+  - inertia and aerodynamic coefficients (not published)
   - servo PWM to surface-angle calibration
   - true airspeed (not logged); chapter 19 will have to work from ground
     speed and the wind estimate, or identify both

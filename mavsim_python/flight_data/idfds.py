@@ -101,10 +101,30 @@ def flown_waypoints(rec):
     return P[keep], numbers.astype(int)
 
 
+# from the paper (Garcia Gascon et al., Scientific Data 13:364, 2026, Methods),
+# with what each value rests on
+AIRFRAME = {
+    'model': 'Volantex Ranger 2400, high wing, conventional tail (dual ailerons, elevator, rudder)',
+    'wingspan_m': 2.40,
+    'fuselage_length_m': 1.10,
+    'wing_area_m2': (0.42, 0.45),          # paper: "approximate", 42-45 dm^2
+    'mean_chord_m': (0.18, 0.20),          # paper: "estimated"
+    'airfoil': 'Clark Y-like, 11-12 % thick, no washout',
+    'mass_without_battery_kg': 1.590,      # SpeedyBee configuration
+    'battery_kg': 0.590,                   # "4S 10000 mAh: 590 g". The paper's battery section
+                                           # also gives 305 g / 5000 mAh for a 4S2P pack of 5000 mAh
+                                           # cells, which is not self-consistent (2P doubles the capacity)
+    'takeoff_mass_kg': 2.18,               # 1.590 + 0.590
+    'cruise_speed_mps': (14, 17),
+    'stall_speed_mps': 9,                  # paper: "~9 m/s"
+    'motor': '4023-class outrunner, 1050 KV, rear-mounted (pusher), 10 in two-blade folding propeller, 4S',
+    'airspeed_sensor': 'none logged on the SpeedyBee aircraft (the Pixhawk aircraft has a DroneCAN Pitot)',
+}
+
 KNOWN_ISSUES = [
     ('info', 'airspeed is not logged in the SpeedyBee/INAV files; Va in state_at() is ground speed minus INAV wind estimate'),
-    ('info', 'the airframe (mass, wing geometry, inertia) is not documented in the archive'),
-    ('info', 'the QGroundControl plan in the archive is not the mission these laps flew; use flown_waypoints()'),
+    ('info', 'airframe from the paper: Volantex Ranger 2400 (see AIRFRAME); inertia and aerodynamic coefficients are not given'),
+    ('info', 'the QGroundControl plan in the archive is the Pixhawk (54-waypoint racetrack) mission, not these laps; use flown_waypoints()'),
     ('info', 'servo PWM is not calibrated to surface angles; the left and right flaperon servos log the same value'),
     ('info', 'INAV vertical wind estimate is not imported (not physically plausible)'),
 ]
