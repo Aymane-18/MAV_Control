@@ -1,0 +1,44 @@
+Chapter 22: where the released water lands
+
+The last physical question of the water chain: once released, where does the
+water end up on the ground, and how much per square foot? The plan asked for
+a simple transport model tested against independent measurements.
+
+Data (water_release/airtanker_drop_tests.json)
+  No ground-pattern measurements of small-UAV releases exist publicly. The
+  best open data are the USDA Forest Service airtanker drop tests: drops
+  over a grid of cups, the water in every cup weighed, coverage contours
+  drawn. Each "Ground Pattern Performance" report tabulates, for each
+  coverage level (gal per 100 sq ft), the longest line among the tested
+  drops, with the flow rate (or the drop height) of that drop; airspeed,
+  height and volume are otherwise given as tested ranges. Used: water drops
+  of six tankers with known flow rates (44 rows). Not used: the P2V-7 and
+  DC-4 tables, which are computer-simulated trail drops.
+
+Files
+  water_release/ground_pattern.py     line-source Gaussian model and a
+                                      uniform-strip baseline; predictions
+                                      take the longest line over the
+                                      report's conditions, as the tables do
+  water_release/chap22_comparison_plan.json   frozen before the model
+  tools/validate_ground_pattern.py    fit and test; writes the report
+  water_release/chap22_report.md, chap22_line_length.png
+  mavsim_chap22.py                    model pattern with sliders, and the
+                                      measured line lengths per tanker
+
+Results (pre-registered split: fit on the large tankers S-2T, Electra and
+Air Crane; test on the small Dromader (two gates) and Snow Air Tractor)
+  - development tankers: 86 % of rows within a factor of 2 (median 28 %)
+  - evaluation tankers: 50 % within a factor of 2, no better than a
+    uniform strip of fixed width: the model does NOT transfer
+  - how it fails: small tankers (and low-flow drops) lay long lines at
+    medium coverage where a smooth Gaussian cloud cannot reach that
+    coverage at all; real patterns are lumpy, and each table row is the
+    luckiest of several drops
+  - even fitting each tanker's own width (post hoc) leaves 60-86 % within
+    a factor of 2: the missing piece is the pattern's shape and scatter,
+    not one scale law
+
+What this supports: nothing about a small UAV's release (0.5 L against
+500-2,000 gallons). It shows what kind of data a UAV would need: its own
+cup-grid drops, several passes per condition, so the scatter can be seen.

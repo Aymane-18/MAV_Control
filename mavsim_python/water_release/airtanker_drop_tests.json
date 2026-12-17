@@ -64,7 +64,12 @@
      null,
      0
     ]
-   ]
+   ],
+   "height_range_ft": [
+    40,
+    120
+   ],
+   "height_range_note": "report: drop heights from 40 to 120 ft (used for rows without a height)"
   },
   "Dromader (Melex gate)": {
    "report": "0057-2834-MTDC",
@@ -121,7 +126,12 @@
      15
     ]
    ],
-   "note": "the table lists 6.0 twice (100 ft: 163 ft, 120 ft: 92 ft); the longest is kept and no 3.0 row is given"
+   "note": "the table lists 6.0 twice (100 ft: 163 ft, 120 ft: 92 ft); the longest is kept and no 3.0 row is given",
+   "height_range_ft": [
+    40,
+    120
+   ],
+   "height_range_note": "report: drop heights from 40 to 120 ft (used for rows without a height)"
   },
   "Snow Air Tractor AT-802F": {
    "report": "0057-2852-MTDC, September 2000",
