@@ -1,0 +1,29 @@
+{
+ "title": "Chapter 23: what the aircraft wake does to the cloud, and how much of a load reaches the ground",
+ "frozen_before": "either stage below was run on any drop",
+ "question": "chapter 22g predicts the shape of a drop well (RMS log 0.47, nothing fitted) but says 67-87 % of the load lands where 37-79 % was measured. Two candidate causes are tested in order, cheapest first.",
+ "stage_A": {
+  "name": "the grid only catches part of the pattern",
+  "physics": "none: documented geometry. The gum-study grid is 2,010 ft long and 225 ft wide (centre cells 15 x 15 ft, widening to 30 ft downrange; 2,280 cups). The recovered share is what the cups caught, so liquid landing outside the grid is counted as lost.",
+  "model": "predicted recovered share = volume landing inside a 2,010 x 225 ft rectangle centred on the flight line and on the pattern's own start, divided by the volume released",
+  "why_first": "the chapter 22g patterns are 230-675 ft wide, wider than the 225 ft grid, so this may account for much of the gap without any new physics"
+ },
+ "stage_B": {
+  "name": "the wing-tip vortices",
+  "physics": "classical lifting-line theory for an elliptically loaded wing (Prandtl; textbook, e.g. Anderson, Fundamentals of Aerodynamics). The same wake-vortex picture underlies the USDA AGDISP aerial-application model, which was not read for this work.",
+  "equations": {
+   "circulation": "Gamma0 = 4 W / (pi rho_a U b), W the weight carried at that moment (empty weight plus the liquid still on board)",
+   "spacing": "the rolled-up pair sits at y = +- b'/2 with b' = (pi/4) b",
+   "descent": "the pair descends under mutual induction at w0 = Gamma0 / (2 pi b')",
+   "field": "each vortex is a Lamb-Oseen core of radius r_c = 0.05 b; the induced velocity at distance r is (Gamma / (2 pi r)) (1 - exp(-1.256 r^2 / r_c^2))",
+   "age": "a drop at along-track position x sees the pair shed when the aircraft passed x, of age a = t - x/U; that pair has descended w0 a, and stops descending at z = b'/2 (ground effect)",
+   "decay": "none over the few seconds a drop is in the air (vortex lifetime is tens of seconds); treated as a sensitivity instead"
+  },
+  "aircraft": "CDF S-2T Turbo Tracker: span b = 22.12 m, empty weight 8,500 kg (published figures for the S-2 airframe; the sensitivity of the answer to +-20 % in weight is reported)",
+  "applied_to": "the intact mass and every drop, added to the wind"
+ },
+ "data": "the same 24 low-viscosity drops of the Gum-Thickener Study used in chapter 22g, with their measured recovered shares and line lengths",
+ "scores": "recovered share: RMS error in points, and the spread across drops; line lengths: RMS ln((pred+10)/(meas+10)) and within a factor of 2, on 5 ft and 15 ft cells as in 22g",
+ "success": "a stage counts as explaining the losses if the recovered-share RMS error falls below 10 points (from 17) while the line-length RMS log error stays at or below the 0.47 of chapter 22g",
+ "honesty_note": "no constant here is fitted to drop-test data: the grid is documented, the vortex model is classical, the aircraft figures are published specifications"
+}
