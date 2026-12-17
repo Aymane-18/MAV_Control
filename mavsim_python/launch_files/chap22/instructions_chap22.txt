@@ -82,3 +82,17 @@ Chapter 22c: patchiness, read from the per-drop maps
       python tools/patchiness_tables_chap22.py               (appends to the report)
   Files: water_release/drop_patterns.json, chap22c_patchiness_plan.json,
   chap22c_patchiness.json, chap22c_tables.json, chap22_patchiness.png
+
+Chapter 22d: cloud width and patchiness fitted together
+  - tools/joint_ground_pattern.py fits the 22b cloud and the 22c patchiness on
+    the 75 table rows and 21 maps at once (expected total length from a
+    precomputed exceedance table). Frozen: sigma 0.6, patches 20 ft x 4 ft.
+    In sample: 95 % / 84 % of rows within a factor of 2 (22b: 80 % / 52 %).
+  - Ten reserved reports state no flow rate, so a new test set was declared
+    before opening it; only the 2017 Gum-Thickener Study qualified (six S-2T
+    water drops, 12 rows). tools/test_joint_ground_pattern.py: the joint
+    model has the lowest error (RMS log 0.46 against 0.51-0.53), so the
+    pre-registered check is met, but the margin is small and the test weak
+    (one aircraft, one flow); the height effect at 1 gal/100 sq ft is missed.
+  Files: water_release/chap22d_joint_plan.json, chap22d_model.json,
+  airtanker_drop_tests_22d_test.json, chap22d_test.json

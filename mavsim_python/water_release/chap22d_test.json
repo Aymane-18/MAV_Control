@@ -1,0 +1,136 @@
+{
+ "rows": [
+  {
+   "drop": "S-2T drop 102",
+   "coverage": 0.5,
+   "measured": 1100,
+   "joint (22d)": 1245.280480634465,
+   "chapter 22b smooth": 1051.6104592742363,
+   "22b with 22c patchiness stacked": 1069.3643294022268,
+   "uniform strip": 1008.1829496047432
+  },
+  {
+   "drop": "S-2T drop 102",
+   "coverage": 1.0,
+   "measured": 919,
+   "joint (22d)": 865.6904425299319,
+   "chapter 22b smooth": 1025.8563748839438,
+   "22b with 22c patchiness stacked": 1048.2301534685935,
+   "uniform strip": 1008.1829496047432
+  },
+  {
+   "drop": "S-2T drop 128",
+   "coverage": 0.5,
+   "measured": 1131,
+   "joint (22d)": 1251.1608860904194,
+   "chapter 22b smooth": 1057.9931036122514,
+   "22b with 22c patchiness stacked": 1077.67012867678,
+   "uniform strip": 1014.0202371541502
+  },
+  {
+   "drop": "S-2T drop 128",
+   "coverage": 1.0,
+   "measured": 851,
+   "joint (22d)": 871.4280264029327,
+   "chapter 22b smooth": 1030.2101623106983,
+   "22b with 22c patchiness stacked": 1055.2847373223444,
+   "uniform strip": 1014.0202371541502
+  },
+  {
+   "drop": "S-2T drop 129",
+   "coverage": 0.5,
+   "measured": 1072,
+   "joint (22d)": 1252.808841460621,
+   "chapter 22b smooth": 1059.996933368821,
+   "22b with 22c patchiness stacked": 1081.0967733023172,
+   "uniform strip": 1015.6880335968378
+  },
+  {
+   "drop": "S-2T drop 129",
+   "coverage": 1.0,
+   "measured": 524,
+   "joint (22d)": 873.0242193215807,
+   "chapter 22b smooth": 1030.6260111102733,
+   "22b with 22c patchiness stacked": 1057.8498407504965,
+   "uniform strip": 1015.6880335968378
+  },
+  {
+   "drop": "S-2T drop 159",
+   "coverage": 0.5,
+   "measured": 1014,
+   "joint (22d)": 1243.615140948458,
+   "chapter 22b smooth": 1050.8426180141807,
+   "22b with 22c patchiness stacked": 1072.1264594365025,
+   "uniform strip": 1006.5151531620553
+  },
+  {
+   "drop": "S-2T drop 159",
+   "coverage": 1.0,
+   "measured": 193,
+   "joint (22d)": 864.1208468774087,
+   "chapter 22b smooth": 1021.3723983025512,
+   "22b with 22c patchiness stacked": 1048.6459172632656,
+   "uniform strip": 1006.5151531620553
+  },
+  {
+   "drop": "S-2T drop 165",
+   "coverage": 0.5,
+   "measured": 1114,
+   "joint (22d)": 1257.7036025491602,
+   "chapter 22b smooth": 1064.5297659250011,
+   "22b with 22c patchiness stacked": 1083.6339103372036,
+   "uniform strip": 1020.6914229249012
+  },
+  {
+   "drop": "S-2T drop 165",
+   "coverage": 1.0,
+   "measured": 955,
+   "joint (22d)": 877.7580137904364,
+   "chapter 22b smooth": 1037.2973567335114,
+   "22b with 22c patchiness stacked": 1061.5994243686075,
+   "uniform strip": 1020.6914229249012
+  },
+  {
+   "drop": "S-2T drop 184",
+   "coverage": 0.5,
+   "measured": 1083,
+   "joint (22d)": 1229.3102831637866,
+   "chapter 22b smooth": 1036.8466134980977,
+   "22b with 22c patchiness stacked": 1059.052486687901,
+   "uniform strip": 992.3388833992094
+  },
+  {
+   "drop": "S-2T drop 184",
+   "coverage": 1.0,
+   "measured": 797,
+   "joint (22d)": 850.3958906078223,
+   "chapter 22b smooth": 1006.322520157643,
+   "22b with 22c patchiness stacked": 1035.0316112491114,
+   "uniform strip": 992.3388833992094
+  }
+ ],
+ "scores": {
+  "joint (22d)": {
+   "within2": 0.9166666666666666,
+   "median_rel": 0.13053550605144043,
+   "rms_log": 0.45825139611983445
+  },
+  "chapter 22b smooth": {
+   "within2": 0.9166666666666666,
+   "median_rel": 0.07536299550316927,
+   "rms_log": 0.5169056045736206
+  },
+  "22b with 22c patchiness stacked": {
+   "within2": 0.9166666666666666,
+   "median_rel": 0.08447317919371103,
+   "rms_log": 0.528784567818815
+  },
+  "uniform strip": {
+   "within2": 0.9166666666666666,
+   "median_rel": 0.09040170712433294,
+   "rms_log": 0.5121856911287131
+  }
+ },
+ "best": "joint (22d)",
+ "success": true
+}

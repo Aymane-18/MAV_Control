@@ -1,0 +1,192 @@
+{
+ "source": "USDA Forest Service NTDP 1351-2802, Gum-Thickener Study: Drop Test for Firefighting Operations, Marana, AZ (October 2017), https://www.fs.usda.gov/rm/fire/wfcs/documents/1351-2802_GumThickener_10-17-17b_150dpi.pdf",
+ "observable": "line length (ft) at or above the coverage level for ONE drop (not the longest among drops), from the table given per 100 gallons times the drop volume",
+ "material": "water",
+ "note": "CDF S-2T Tanker 93, 1200-gal load; percent of the load recovered on the grid was 42-69 %; the model assumes all of it lands",
+ "dropped_from_amendment_1": {
+  "1751-2802P-NTDP": "gum-thickened retardant only, no water drops",
+  "0057-2816-MTDC": "no flow rate or discharge time stated"
+ },
+ "aircraft": {
+  "S-2T drop 102": {
+   "report": "1351-2802-NTDP (October 2017), Gum-Thickener Study, Table 2",
+   "volume_gal": 1209,
+   "flow_gps": 253.0,
+   "flow_note": "dial setting 2, stated as approximately 253 gal/s",
+   "airspeed_kn": 125.0,
+   "airspeed_note": "all drops at 125 knots (stated)",
+   "height_ft": 109,
+   "columns": [
+    "coverage",
+    "height_ft",
+    "length_ft"
+   ],
+   "rows": [
+    [
+     0.5,
+     109,
+     1100
+    ],
+    [
+     1.0,
+     109,
+     919
+    ]
+   ],
+   "per_100_gal": {
+    "0.5": 91,
+    "1.0": 76
+   }
+  },
+  "S-2T drop 128": {
+   "report": "1351-2802-NTDP (October 2017), Gum-Thickener Study, Table 2",
+   "volume_gal": 1216,
+   "flow_gps": 253.0,
+   "flow_note": "dial setting 2, stated as approximately 253 gal/s",
+   "airspeed_kn": 125.0,
+   "airspeed_note": "all drops at 125 knots (stated)",
+   "height_ft": 195,
+   "columns": [
+    "coverage",
+    "height_ft",
+    "length_ft"
+   ],
+   "rows": [
+    [
+     0.5,
+     195,
+     1131
+    ],
+    [
+     1.0,
+     195,
+     851
+    ]
+   ],
+   "per_100_gal": {
+    "0.5": 93,
+    "1.0": 70
+   }
+  },
+  "S-2T drop 129": {
+   "report": "1351-2802-NTDP (October 2017), Gum-Thickener Study, Table 2",
+   "volume_gal": 1218,
+   "flow_gps": 253.0,
+   "flow_note": "dial setting 2, stated as approximately 253 gal/s",
+   "airspeed_kn": 125.0,
+   "airspeed_note": "all drops at 125 knots (stated)",
+   "height_ft": 260,
+   "columns": [
+    "coverage",
+    "height_ft",
+    "length_ft"
+   ],
+   "rows": [
+    [
+     0.5,
+     260,
+     1072
+    ],
+    [
+     1.0,
+     260,
+     524
+    ]
+   ],
+   "per_100_gal": {
+    "0.5": 88,
+    "1.0": 43
+   }
+  },
+  "S-2T drop 159": {
+   "report": "1351-2802-NTDP (October 2017), Gum-Thickener Study, Table 2",
+   "volume_gal": 1207,
+   "flow_gps": 253.0,
+   "flow_note": "dial setting 2, stated as approximately 253 gal/s",
+   "airspeed_kn": 125.0,
+   "airspeed_note": "all drops at 125 knots (stated)",
+   "height_ft": 264,
+   "columns": [
+    "coverage",
+    "height_ft",
+    "length_ft"
+   ],
+   "rows": [
+    [
+     0.5,
+     264,
+     1014
+    ],
+    [
+     1.0,
+     264,
+     193
+    ]
+   ],
+   "per_100_gal": {
+    "0.5": 84,
+    "1.0": 16
+   }
+  },
+  "S-2T drop 165": {
+   "report": "1351-2802-NTDP (October 2017), Gum-Thickener Study, Table 2",
+   "volume_gal": 1224,
+   "flow_gps": 253.0,
+   "flow_note": "dial setting 2, stated as approximately 253 gal/s",
+   "airspeed_kn": 125.0,
+   "airspeed_note": "all drops at 125 knots (stated)",
+   "height_ft": 172,
+   "columns": [
+    "coverage",
+    "height_ft",
+    "length_ft"
+   ],
+   "rows": [
+    [
+     0.5,
+     172,
+     1114
+    ],
+    [
+     1.0,
+     172,
+     955
+    ]
+   ],
+   "per_100_gal": {
+    "0.5": 91,
+    "1.0": 78
+   }
+  },
+  "S-2T drop 184": {
+   "report": "1351-2802-NTDP (October 2017), Gum-Thickener Study, Table 2",
+   "volume_gal": 1190,
+   "flow_gps": 253.0,
+   "flow_note": "dial setting 2, stated as approximately 253 gal/s",
+   "airspeed_kn": 125.0,
+   "airspeed_note": "all drops at 125 knots (stated)",
+   "height_ft": 306,
+   "columns": [
+    "coverage",
+    "height_ft",
+    "length_ft"
+   ],
+   "rows": [
+    [
+     0.5,
+     306,
+     1083
+    ],
+    [
+     1.0,
+     306,
+     797
+    ]
+   ],
+   "per_100_gal": {
+    "0.5": 91,
+    "1.0": 67
+   }
+  }
+ }
+}

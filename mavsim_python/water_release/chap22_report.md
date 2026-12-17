@@ -217,3 +217,34 @@ In-sample fit (these rows were used to fit; this is not a test):
 
 **Test status: not run.** The plan reserved Table 2 of ten untouched reports (Marsh and Ayres Thrush, Bambi 324, Griffith 100, and six 2001 helibucket reports) and required each to state its flow rate or discharge time. None does: the Thrush reports give door openings only, the buckets give volumes only. By the plan's own rule all ten are dropped, so the joint model has no clean test yet. Changing the rule now (assuming a flow) would add a free choice after the fact; that is left as an explicit decision, not taken here.
 
+
+### Chapter 22d test: water drops of the 2017 Gum-Thickener Study
+
+Amendment 1 of the plan (commit 055f0f0) declared three new documents as test data before opening them. The AT-802 Hydromax guide has no water drops and 0057-2816 states no flow rate, so both are dropped. The Gum-Thickener Study (1351-2802-NTDP) gives six single water drops from a CDF S-2T at 125 kn, about 253 gal/s, 1190-1224 gal, from 109 to 306 ft, with the line length at 0.5 and 1 gal/100 sq ft: 12 rows. These are single drops, not the longest among several, and only 42-69 % of the water was recovered on the grid; the model assumes all of it lands. The S-2T type was in the fit data (the 0657-2848 guide), these drops were not.
+
+| predictor | within a factor of 2 | median relative error | RMS log error |
+|---|---|---|---|
+| joint (22d) | 92 % | 13 % | 0.46 |
+| chapter 22b smooth | 92 % | 8 % | 0.52 |
+| 22b with 22c patchiness stacked | 92 % | 8 % | 0.53 |
+| uniform strip | 92 % | 9 % | 0.51 |
+
+| drop | coverage | height (ft) | measured (ft) | joint (22d) | chapter 22b smooth | 22b with 22c patchiness stacked | uniform strip |
+|---|---|---|---|---|---|---|---|
+| S-2T drop 102 | 0.5 | 109 | 1100 | 1245 | 1052 | 1069 | 1008 |
+| S-2T drop 102 | 1 | 109 | 919 | 866 | 1026 | 1048 | 1008 |
+| S-2T drop 128 | 0.5 | 195 | 1131 | 1251 | 1058 | 1078 | 1014 |
+| S-2T drop 128 | 1 | 195 | 851 | 871 | 1030 | 1055 | 1014 |
+| S-2T drop 129 | 0.5 | 260 | 1072 | 1253 | 1060 | 1081 | 1016 |
+| S-2T drop 129 | 1 | 260 | 524 | 873 | 1031 | 1058 | 1016 |
+| S-2T drop 159 | 0.5 | 264 | 1014 | 1244 | 1051 | 1072 | 1007 |
+| S-2T drop 159 | 1 | 264 | 193 | 864 | 1021 | 1049 | 1007 |
+| S-2T drop 165 | 0.5 | 172 | 1114 | 1258 | 1065 | 1084 | 1021 |
+| S-2T drop 165 | 1 | 172 | 955 | 878 | 1037 | 1062 | 1021 |
+| S-2T drop 184 | 0.5 | 306 | 1083 | 1229 | 1037 | 1059 | 992 |
+| S-2T drop 184 | 1 | 306 | 797 | 850 | 1006 | 1035 | 992 |
+
+Pre-registered success (lowest RMS log error and within-factor-2 share at least that of the chapter 22b model): **met** (lowest RMS log error: joint (22d)).
+
+Read with care: the margin is small and the test is weak. All twelve rows come from one aircraft at one speed and one flow, so every predictor lands near 1000 ft and the one-parameter uniform strip does almost as well. The joint model is the only one that puts the 1 gal/100 sq ft line clearly below the 0.5 line, which is where its gain comes from. What none of them captures is the loss of the 1 gal/100 sq ft line from higher up (955 ft at 172 ft, 193 ft at 264 ft): the joint fit dropped the height term (b near 0), and drift (only 42-69 % of the water reached the grid) is not modelled. A test that separates the models needs drops spanning flow and speed with the flow stated; no further public report was found that has them.
+
