@@ -1,0 +1,25 @@
+{
+ "title": "Chapter 24: an aerial spray application against a field drift study",
+ "test_data": "Fritz et al. (2011), aerial treatments: a fine reference nozzle set and a coarse drift-reducing (DRT) set from an Air Tractor 402B, five replicates each (water_release/agri/fritz2011_aerial.json)",
+ "honesty_note": "the outcome tables were in the material supplied for this chapter, so they were seen before this plan was written. Every modelling choice below is taken from the paper or declared here before the model was run on these cases, and nothing is fitted to the outcomes.",
+ "model": {
+  "release": "water_release.spray_boom: nozzles evenly along the boom, jet speed sqrt(2 P / rho) straight down (the paper's 0 deg), total flow set by the paper's application rate: 6.5 L/ha x 20 m x 58 m/s",
+  "drop_flight": "water_release.cloud_model.fly, as tested in chapter 23: Clift-Gauvin drag, wet-bulb evaporation at each replicate's temperature and humidity, the wing wake of the aircraft",
+  "drop_sizes": "a Rosin-Rammler volume distribution, 1 - exp(-(d/X)^q), through the measured Dv10 and Dv90 of each treatment. Dv50 and the volume below 100 um are NOT used to build it; they check it (and it is checked the same way on the 12 spectra of Fritz & Hoffmann 2016)",
+  "wind": "each replicate's speed, uniform with height; crosswind = speed x cos(angle off ideal), along-track = speed x sin(angle off ideal)",
+  "aircraft_assumptions": "Air Tractor 402B: wingspan 15.57 m, flying mass 3,000 kg, boom 0.75 of the span (11.7 m). The paper gives none of these; all three are varied in the sensitivity runs",
+  "not_modelled": "the wind profile near the ground, turbulence, the crop (20 cm cotton), the adjuvant, the propeller wash"
+ },
+ "what_is_compared": {
+  "geometry": "as the paper integrates: a 100 m swath, collectors at mid-swath (a 20 m band along track); in-swath = ground deposit from -20 to 0 m; downwind = ground deposit from 0 to 20 m beyond the downwind edge; tower = liquid crossing the vertical plane 50 m downwind below 12.5 m height; each as a percentage of what was applied to that length of swath",
+  "primary": "the drift reduction of the DRT relative to the reference, (ref - DRT) / ref, for the downwind deposit and for the 50 m tower, on the replicates the authors keep (2, 3, 4), each pair run at its own weather",
+  "why_ratios": "the authors report poor dye recovery and account for only 15-62 % of the spray; they treat the absolute values as unreliable and base their conclusions on the reductions"
+ },
+ "pass_mark": "both modelled mean reductions fall inside the field mean +- 1 SD: downwind 56.8 +- 31.0 % (25.8 to 87.8), tower 76.1 +- 18.5 % (57.6 to 94.6)",
+ "also_reported": [
+  "the same reductions from AGDISP in the paper (74.9 % and 99.3 %), run at 1.3 m/s, 28.5 C, 81 % RH: our model is run at those conditions too, for a model-to-model comparison of the absolute downwind deposition (35.4 % and 8.9 %) and airborne drift (2.96 % and 0.02 %)",
+  "absolute in-swath, downwind and tower percentages against the field values, with the recovery caveat",
+  "sensitivity: no wake; boom 0.65 and 0.85 of span; mass 2,500 and 3,500 kg"
+ ],
+ "sampling": "200,000 simulated drops per run"
+}

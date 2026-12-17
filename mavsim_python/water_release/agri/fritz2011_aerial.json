@@ -1,0 +1,46 @@
+{
+ "source": "Fritz, B.K., Hoffmann, W.C., Bagley, W.E., Hewitt, A. (2011). Field Scale Evaluation of Spray Drift Reduction Technologies from Ground and Aerial Application Systems. Journal of ASTM International 8(5), Paper ID JAI103457.",
+ "transcribed_from": "the paper's Methods and Tables 4, 5, 6, 8 and 9 (aerial treatments only)",
+ "aircraft": "Air Tractor 402B",
+ "common": {"airspeed_m_s": 58.0, "release_height_m": 3.0, "swath_width_m": 20.0, "swath_width_used_for_normalising_m": 19.8,
+            "swath_length_m": 100.0, "application_rate_L_ha": 6.5, "orientation_deg": 0.0, "orientation_note": "0 deg = straight down",
+            "liquid": "water with 0.25 % v/v SilGuard 309 and fluorescent dye", "met_height_m": 2.5,
+            "ideal_wind_note": "swath heading 75 deg; ideal crosswind 165 deg; 'angle off ideal' is the absolute difference"},
+ "treatments": {
+  "reference": {"nozzle": "11003 flat fan", "nozzle_count": 40, "pressure_kPa": 303, "Dv10_um": 43.6, "Dv50_um": 108.7, "Dv90_um": 182.8, "volume_below_100um_percent": 43.9},
+  "DRT": {"nozzle": "CP11TT 4008", "nozzle_count": 15, "pressure_kPa": 276, "Dv10_um": 166.1, "Dv50_um": 335.3, "Dv90_um": 520.1, "volume_below_100um_percent": 3.0}
+ },
+ "collectors": {
+  "in_swath_m": [-20, -15, -10, -5, 0], "downwind_m": [1, 2, 5, 10, 20, 50, 100],
+  "note": "0 m is the downwind edge of the swath; two lines 10 m apart; mylar cards 10 x 10 cm on the ground",
+  "in_swath_integration_m": [-20, 0], "downwind_integration_m": [0, 20],
+  "downwind_note": "the 50 and 100 m cards are not in the downwind total: nothing was measured there",
+  "tower": {"downwind_m": 50, "line_length_m": 10, "heights_m": [1, 5, 10], "integration_height_m": [0, 12.5]}
+ },
+ "replicates_columns": ["treatment", "rep", "wind_m_s", "wind_dir_deg", "angle_off_ideal_deg", "temp_C", "RH_percent",
+                        "in_swath_pct", "downwind_pct", "tower_50m_pct", "accounted_pct", "unaccounted_pct"],
+ "replicates": [
+  ["reference", 1, 0.15, 53.1, 111.9, 25.7, 92.5, 42.7, 5.9, 9.1, 57.7, 42.3],
+  ["reference", 2, 1.43, 198.2, 33.2, 27.0, 87.3, 22.9, 18.2, 20.7, 61.8, 38.2],
+  ["reference", 3, 0.85, 157.4, 7.6, 28.2, 82.2, 16.4, 5.7, 8.9, 31.0, 69.0],
+  ["reference", 4, 1.61, 187.7, 22.7, 29.7, 76.3, 15.7, 4.2, 8.8, 28.7, 71.3],
+  ["reference", 5, 1.61, 199.2, 34.2, 30.6, 70.3, 10.3, 2.2, 2.8, 15.3, 84.7],
+  ["DRT", 1, 0.18, 319.4, 154.4, 27.4, 86.1, 27.5, 1.8, 1.3, 30.6, 69.4],
+  ["DRT", 2, 1.21, 172.1, 7.1, 27.4, 85.3, 34.8, 1.7, 0.8, 37.3, 62.7],
+  ["DRT", 3, 1.30, 183.7, 18.7, 29.0, 79.8, 29.0, 4.0, 3.6, 36.6, 63.4],
+  ["DRT", 4, 1.21, 184.4, 19.4, 29.7, 75.0, 31.1, 2.1, 2.4, 35.6, 64.4],
+  ["DRT", 5, 1.70, 213.1, 48.1, 30.6, 68.9, 24.3, 3.0, 2.2, 29.5, 70.5]
+ ],
+ "valid_replicates": [2, 3, 4],
+ "valid_note": "the authors drop replicates 1 and 5 (wind more than 30 deg off) and keep 2, 3 and 4",
+ "field_reduction_percent": {"downwind": {"2": 90.7, "3": 29.8, "4": 50.0, "mean": 56.8, "sd": 31.0},
+                             "tower_50m": {"2": 96.1, "3": 59.6, "4": 72.7, "mean": 76.1, "sd": 18.5}},
+ "agdisp": {"conditions": "wind 1.3 m/s perpendicular to the flight line, 28.5 C, 81 % RH, surface roughness 0.008 m, no canopy",
+            "downwind_deposition_pct": {"reference": 35.4, "DRT": 8.9, "reduction": 74.9},
+            "airborne_drift_pct": {"reference": 2.96, "DRT": 0.02, "reduction": 99.3}},
+ "limits_stated_by_the_authors": [
+  "dye recovery from the mylar cards was 26.7 % for the aerial runs (74 % for the monofilament); data were corrected for it, but the authors suspect the true recovery was lower still",
+  "only 15-62 % of the applied spray is accounted for; 'unaccounted' is not a measurement of evaporation or airborne loss",
+  "the field deposition is much lower than in the authors' usual studies"
+ ]
+}
