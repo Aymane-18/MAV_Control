@@ -1,0 +1,18 @@
+{
+ "created": "2026-12-17T09:45",
+ "why": "the first chapter 22 evaluation has been seen, so any improved model is chosen and fitted on all 44 known rows and then tested ONCE on drop-test reports whose tables were not opened before this plan",
+ "test_reports": {
+  "0057-2849-MTDC": "Aero Union SP-2H, constant flow tank, 2000 gal (fixed wing)",
+  "0057-2864-MTDC": "helicopter tank, 50-60 gal/s, up to 780 gal",
+  "0057-2865-MTDC": "helicopter tank, 140-160 gal/s, up to 1000 gal",
+  "0057-2866-MTDC": "Columbia BV-234 with modified 3000-gal Griffith helibucket, 100-300 gal/s"
+ },
+ "excluded_unseen": {
+  "0057-2835-MTDC Marsh Turbo Thrush": "no flow rate stated",
+  "0057-2836-MTDC Ayres Turbo Thrush": "no flow rate stated",
+  "helicopter bucket reports 0057-2802, 2816, 2829, 2863, 0157-2803 to 2808": "no flow rate stated"
+ },
+ "what_was_read_before_freezing": "title, tank volume, flow-rate range, airspeed and height ranges from the first page text only (needed to decide which reports qualify)",
+ "model_selection": "candidate model forms compared by leave-one-tanker-out cross-validation on the 44 known rows (fit on five tankers, predict the sixth); the best form is then fitted on all 44 rows, frozen and committed",
+ "metrics": "as before: median relative error, share of rows within a factor of 2, zero-length rows; compared with the original model and the uniform strip, both fitted on the same 44 rows"
+}
