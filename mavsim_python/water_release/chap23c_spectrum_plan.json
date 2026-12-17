@@ -1,0 +1,24 @@
+{
+ "title": "Chapter 23.3: what drop-size spectrum would fit the measurements, and is there one?",
+ "status": "a diagnostic sweep, NOT a test. It asks the inverse question: what would the breakup have to produce for the model to match the drop tests? The answer is read as evidence about the published spectra, not as a validated model.",
+ "why": {
+  "fact_1": "the chapter 23.1 model says 67-87 % of a load reaches the ground where 37-79 % was measured: too little is lost",
+  "fact_2": "counting only what lands on the 2,010 x 225 ft cup grid, the model says 15-80 % where 37-79 % was measured, a bias of -16 points: the patterns are too wide",
+  "the_tension": "finer spray loses more liquid (helps fact 1) but drifts further and widens the pattern (hurts fact 2); coarser spray does the opposite. A single-scale change cannot help both, so the sweep is designed to find out whether ANY spectrum can, and if not, what shape would be needed"
+ },
+ "baseline": "chapter 23.1 model, unchanged except for the drop-size spectrum; wake off (23.2 showed it changes little); the same 24 low-viscosity gum-study drops",
+ "families": {
+  "scaled": "the three Legendre modes with every mean radius multiplied by f, f in {0.5, 0.7, 1.0, 1.4, 2.0, 3.0}; shape parameters k unchanged",
+  "bimodal": "a volume fraction phi in a fine mist of mean radius 50 um (k = 4), the rest in the Legendre modes scaled by f; phi in {0.1, 0.2, 0.35, 0.5}, f in {1.0, 2.0}",
+  "note": "the fine mist stands for spray that leaves the cloud as a mist rather than as drops; it is the shape the chapter 22f fringe result and the Denner AG600 loss both point at"
+ },
+ "measured_against": {
+  "recovery_all": "share of the load reaching the ground anywhere, against the measured recovered share (the cups cannot see liquid that lands off the grid, so this is an upper bound on what should be matched)",
+  "recovery_grid": "share landing inside 2,010 x 225 ft, against the same measured share (a lower bound, since the kriging in the study extrapolates a little beyond the cups)",
+  "line_lengths": "RMS ln((pred+10)/(meas+10)) over every level given, on 5 ft and 15 ft cells"
+ },
+ "pass_mark": "a spectrum 'fits' if the measured recovered share lies between its grid and all-space predictions for at least 18 of the 24 drops, AND its line-length RMS log error on 5 ft cells is at or below 0.60",
+ "expected_outcome_stated_in_advance": "if no spectrum in either family passes, the conclusion is that the drop-size distribution is not the missing piece on its own, and the report says so",
+ "sampling": "20,000 simulated drops for the sweep (recovery and width converge quickly); the surviving candidates are rerun at 100,000 for line lengths, as chapter 23.1 required",
+ "honesty_note": "the spectra are swept against data already seen, so a good fit here is a hypothesis to test later on new drops, not a validated result"
+}
