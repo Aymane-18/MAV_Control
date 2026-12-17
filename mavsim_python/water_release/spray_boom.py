@@ -59,7 +59,7 @@ def sample_spectrum(n, rng, spec=None):
 def spray(U, height_m, n_nozzles=40, span_m=14.0, P_pa=2.0e5, orifice_m=1.9e-3, Cd=0.8,
           deflection_deg=0.0, pass_length_m=400.0, spectrum=None, rho_l=1000.0,
           wind=(0.0, 0.0), T_a=293.15, RH=0.5, n_drops=60000, dt=0.02, seed=1,
-          evaporate=True, wake=None, dt_release=0.05):
+          evaporate=True, wake=None, dt_release=0.05, record=None, y_offset=0.0):
     """one spray pass. The aircraft flies along +x at U, height_m above the crop.
 
     Returns the landed drops (x, y, mass share), the applied volume, and what
@@ -75,7 +75,7 @@ def spray(U, height_m, n_nozzles=40, span_m=14.0, P_pa=2.0e5, orifice_m=1.9e-3, 
     n = per_step * n_steps
     r, vshare = sample_spectrum(n, rng, spectrum)
     # nozzles evenly along the boom, the pass stepped along the track
-    y = (rng.integers(0, n_nozzles, n) + 0.5) / n_nozzles * span_m - span_m / 2
+    y = (rng.integers(0, n_nozzles, n) + 0.5) / n_nozzles * span_m - span_m / 2 + y_offset
     x = np.repeat(U * (np.arange(n_steps) + 0.5) * dt_release, per_step)
     pos = np.column_stack((x, y, np.full(n, height_m)))
     # the jet leaves backwards and down relative to the aircraft, then the air
@@ -86,13 +86,16 @@ def spray(U, height_m, n_nozzles=40, span_m=14.0, P_pa=2.0e5, orifice_m=1.9e-3, 
     for i in range(n_steps):
         s_ = slice(i * per_step, (i + 1) * per_step)
         w[s_] = vshare[s_] / vshare[s_].sum() * (volume / n_steps)
+    frames = [] if record else None
     pos, vel, r, w, keep, _ = fly(pos, vel, r, w, rho_l=rho_l, wind=wind, wake=wake,
-                                  height_m=height_m, dt=dt, evaporate=evaporate, T_a=T_a, RH=RH)
+                                  height_m=height_m, dt=dt, evaporate=evaporate, T_a=T_a, RH=RH,
+                                  record=record, frames=frames)
     return dict(x=pos[keep, 0], y=pos[keep, 1], w=w[keep], applied_m3=volume,
                 landed_m3=float(w[keep].sum()), on_ground=float(w[keep].sum() / volume),
                 flow_m3s=q_total, jet_speed=float(v_jet), pass_s=float(T),
                 rate_l_per_ha=float(1e3 * volume / (pass_length_m * span_m / HECTARE)),
-                spectrum=DEFAULT_SPECTRUM if spectrum is None else spectrum)
+                spectrum=DEFAULT_SPECTRUM if spectrum is None else spectrum, frames=frames,
+                span_m=span_m, height_m=height_m, U=U)
 
 
 def swath_profile(res, dy_m=1.0, trim_m=50.0):
