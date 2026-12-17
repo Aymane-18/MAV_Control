@@ -1,0 +1,176 @@
+{
+ "source": "Yamauchi et al. (2023) Development of a remotely controllable 4 m long aerial-hose-type firefighting robot. Front. Robot. AI 10:1273676, doi:10.3389/frobt.2023.1273676 (open access, CC BY 4.0)",
+ "what": "measurements read from the published Figure 4 (the raw data is available from the authors on request; not obtained)",
+ "digitised": "2026-12-17",
+ "method": "page 8 rendered at 400 dpi; axes calibrated from the tick-label centres (linear fit, max residual 1.7 px); markers located by colour and their pixel centroids converted with that calibration",
+ "uncertainty": {
+  "pressure_MPa": 0.003,
+  "force_N": 0.6,
+  "flow_L_per_min": 0.4,
+  "note": "reading uncertainty only (calibration residual and marker centroiding); the measurement uncertainty of the experiment itself is not reported in the paper"
+ },
+ "rig": {
+  "nozzle_outlet_diameter_m": 0.006,
+  "hose_length_m": 2.0,
+  "hose_inner_diameter_m": 0.025,
+  "table1": {
+   "lambda": 0.016,
+   "xi_c": 1.0224,
+   "xi_B": 0.0,
+   "xi_el": 1.547,
+   "xi_SW": 2.5635,
+   "xi_nzls": 0.1327,
+   "A_mm2": 490.87,
+   "Ac_mm2": 415.48,
+   "AB_mm2": 95.03,
+   "Ael_mm2": 95.03,
+   "ASW_mm2": 78.54,
+   "L_m": 2.0
+  },
+  "outlets_per_unit": "4: two roll (r) and two pitch (p) nozzles; each unit passes 2(Q_r + Q_p)"
+ },
+ "flow_test": {
+  "figure": "4B",
+  "configuration": "4 m robot: root -> 2 m hose -> middle unit (2) -> 2 m hose -> head unit (1); pressure P at the root",
+  "measurement": "water from each nozzle collected for 10 s, three trials per pressure; circles are means",
+  "unit": "L/min per outlet, P in MPa (relative)",
+  "points": {
+   "Q1r": [
+    [
+     0.6,
+     38.87
+    ],
+    [
+     0.7,
+     44.13
+    ],
+    [
+     0.8,
+     46.76
+    ]
+   ],
+   "Q1p": [
+    [
+     0.6,
+     39.34
+    ],
+    [
+     0.7,
+     43.35
+    ],
+    [
+     0.8,
+     47.42
+    ]
+   ],
+   "Q2r": [
+    [
+     0.6,
+     37.65
+    ],
+    [
+     0.7,
+     41.84
+    ],
+    [
+     0.8,
+     44.87
+    ]
+   ],
+   "Q2p": [
+    [
+     0.6,
+     38.36
+    ],
+    [
+     0.7,
+     41.68
+    ],
+    [
+     0.8,
+     44.39
+    ]
+   ]
+  },
+  "digitising_note": "Q2r at 0.7 MPa is split into two blobs by an overlapping circle (41.39, 42.29): mean used. Q2p rings at 43.69 (0.7) and 47.03 (0.8) were red/blue circle edges misclassified and are excluded; Q2p values at 47.8/51.6/55.2 lie on its simulated curve and are excluded."
+ },
+ "force_test": {
+  "figure": "4C",
+  "configuration": "2 m robot with only the head nozzle unit, fixed to a six-axis force sensor, all four nozzles vertically downward; root pressure P",
+  "measurement": "sum of the reaction forces of the unit",
+  "unit": "N, P in MPa (relative)",
+  "points": [
+   [
+    0.1147,
+    12.94
+   ],
+   [
+    0.224,
+    26.15
+   ],
+   [
+    0.314,
+    37.21
+   ],
+   [
+    0.4132,
+    49.89
+   ],
+   [
+    0.503,
+    62.19
+   ],
+   [
+    0.5927,
+    73.68
+   ],
+   [
+    0.6822,
+    84.75
+   ],
+   [
+    0.782,
+    99.07
+   ]
+  ]
+ },
+ "published_simulation": {
+  "force_line_N_per_MPa": 136.7,
+  "force_line_intercept_N": 8.57,
+  "flow_curves_L_per_min_at_0.4_to_0.8_MPa": {
+   "Q1r": [
+    31.31,
+    34.83,
+    38.12,
+    41.17,
+    43.98
+   ],
+   "Q1p": [
+    33.17,
+    36.9,
+    40.38,
+    43.61,
+    46.6
+   ],
+   "Q2r": [
+    36.5,
+    40.6,
+    44.43,
+    47.99,
+    51.28
+   ],
+   "Q2p": [
+    39.07,
+    43.28,
+    47.22,
+    50.89,
+    54.29
+   ]
+  }
+ },
+ "paper_statements": [
+  "head unit flow: simulation within about 10 %",
+  "middle unit flow: experiment lower, up to about 20 %",
+  "force: simulation about 20 % greater than measured"
+ ]
+}

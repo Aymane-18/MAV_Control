@@ -1,0 +1,7 @@
+{
+ "created": "2026-12-17T09:00",
+ "primary": "published model (Table 1 coefficients, equations 2-7 as printed, F = rho Q^2 / A_nzls), no parameter changed: predict the eight Figure 4C forces and the twelve Figure 4B flows",
+ "secondary": "one parameter, the jet contraction coefficient Cc (effective jet area Cc * A_nzls in the exit velocity head and in the momentum flux), fitted by least squares to the twelve Figure 4B flows only (4 m, two-unit robot), then used unchanged to predict the eight Figure 4C forces (2 m, single-unit rig: a different configuration and a different quantity)",
+ "metrics": "mean and maximum relative error of the force, RMS force error (N); flow errors per nozzle (L/min, %)",
+ "disclosure": "Figure 4C is printed in the paper, so the measured forces were seen before this plan was written; the split is about which data each version may use, not about blindness."
+}
