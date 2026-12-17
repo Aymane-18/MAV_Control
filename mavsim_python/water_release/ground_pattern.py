@@ -95,3 +95,46 @@ def rows_of(data, names):
             r = dict(zip(ac['columns'], row))
             out.append((nm, ac, row, r['coverage'], r['length_ft']))
     return out
+
+
+# ---------------------------------------------------------------- improved model family
+U_REF = 200.0          # ft/s
+
+
+def line_length_fast(c, U, V, q, h, p):
+    """vectorised line length (ft) over arrays U, V, q, h for parameter dict p:
+         a, b, beta, gamma : wide width sigma_w = (a + b h) (q/300)^beta (U/200)^gamma
+         f, r              : fraction f of the water in a core r times narrower
+         k                 : along-track spread = k sigma_w
+    centre-line coverage = P (Phi(x/sx) - Phi((x - l)/sx)), P the cross-track peak"""
+    U, V, q, h = np.broadcast_arrays(*(np.asarray(v, float) for v in (U, V, q, h)))
+    sw = np.maximum(p['a'] + p['b'] * h, 1.0) * (q / Q_REF) ** p['beta'] * (U / U_REF) ** p.get('gamma', 0.0)
+    f, r = p.get('f', 0.0), p.get('r', 1.0)
+    lam = q / U
+    P = 100.0 * lam / np.sqrt(2 * np.pi) * ((1 - f) / sw + f / (r * sw))
+    sx = p['k'] * sw
+    ell = U * V / q
+    cmax = P * (2 * ndtr(ell / (2 * sx)) - 1)
+    lo = -8 * sx; hi = ell / 2
+    for _ in range(50):                                   # C(x) rises on (-inf, l/2]
+        mid = 0.5 * (lo + hi)
+        up = P * (ndtr(mid / sx) - ndtr((mid - ell) / sx)) >= c
+        hi = np.where(up, mid, hi); lo = np.where(up, lo, mid)
+    return np.where(c < cmax, ell - 2 * hi, 0.0)
+
+
+def predict_row_fast(aircraft, row, p, n=5):
+    r = dict(zip(aircraft['columns'], row))
+    c = r['coverage']
+    q = r.get('flow_gps', aircraft.get('flow_gps'))
+    if r.get('height_ft') is not None:
+        hs = _grid(r['height_ft'])
+    elif isinstance(aircraft['height_ft'], list):
+        hs = _grid(aircraft['height_ft'], n)
+    else:
+        hs = _grid(aircraft['height_range_ft'], n)
+    Us = _grid(aircraft['airspeed_kn'], n) * KN
+    Vs = _grid(aircraft['volume_gal'], 3)
+    qs = _grid(q, 3)
+    U, V, H, Q = np.meshgrid(Us, Vs, hs, qs, indexing='ij')
+    return float(line_length_fast(c, U, V, Q, H, p).max())

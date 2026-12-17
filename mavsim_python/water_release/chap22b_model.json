@@ -1,0 +1,59 @@
+{
+ "chosen": "+ airspeed",
+ "rule": "lowest leave-one-tanker-out RMS log error",
+ "params": {
+  "a": 16.77212186363454,
+  "b": 0.010838491643714386,
+  "beta": 0.307194622600036,
+  "gamma": -0.18654772242112239,
+  "k": 1.3847670224957105
+ },
+ "cross_validation": {
+  "original (Gaussian)": {
+   "params": 4,
+   "within2": 0.7317073170731707,
+   "median_rel": 0.3118669891499892,
+   "rms_log": 0.8470487234517571,
+   "zero_ok": 1.0
+  },
+  "+ airspeed": {
+   "params": 5,
+   "within2": 0.7317073170731707,
+   "median_rel": 0.41779397610893687,
+   "rms_log": 0.8303438627587842,
+   "zero_ok": 1.0
+  },
+  "+ dense core": {
+   "params": 6,
+   "within2": 0.6829268292682927,
+   "median_rel": 0.48142834608951685,
+   "rms_log": 1.2899552183776073,
+   "zero_ok": 1.0
+  },
+  "+ core and airspeed": {
+   "params": 7,
+   "within2": 0.7073170731707317,
+   "median_rel": 0.44883239110623735,
+   "rms_log": 0.9459038548096085,
+   "zero_ok": 1.0
+  },
+  "uniform strip": {
+   "params": 1,
+   "within2": 0.7317073170731707,
+   "median_rel": 0.4689290068829891,
+   "rms_log": 0.8265433546879447,
+   "zero_ok": 1.0
+  }
+ },
+ "fitted_on": "all 44 known rows (water_release/airtanker_drop_tests.json)",
+ "comparison_predictors": {
+  "original_form_on_44": {
+   "a": 13.815215733321285,
+   "b": 0.052682831807140486,
+   "beta": 0.16653668944064753,
+   "k": 1.7449216162189676
+  },
+  "uniform_strip_W_ft": 42.16078092755871
+ },
+ "note": "frozen before the test reports were opened; cross-validation found no form better than the uniform strip"
+}
