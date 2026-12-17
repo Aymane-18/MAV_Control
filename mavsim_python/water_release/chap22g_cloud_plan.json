@@ -1,0 +1,46 @@
+{
+ "title": "Chapter 22g: predicting the cloud from first principles (release, deformation, breakup, drops, landing) with constants from the literature only",
+ "frozen_before": "the model was run on any drop-test data; no constant below is fitted to ground-pattern data",
+ "stages": {
+  "1_release": {
+   "what": "the load leaves at flow q (m3/s) for T = V/q, as a column moving with the aircraft (speed U, plus wind) and downward at the exit speed w_e",
+   "w_e": "steady Bernoulli exit speed sqrt(2 g h_L), tank head h_L = 1.0 m (Swanson et al., as used by Amorim 2011 Part I)",
+   "r0": "initial radius of the liquid mass = radius of the effective discharge area, r0 = sqrt(q / (pi w_e)) (Amorim 2011: initial jet diameter = effective discharge diameter)",
+   "slices": "the release is followed in slices of 0.05 s; each slice is one liquid mass of radius r0"
+  },
+  "2_intact_mass": {
+   "drag": "deceleration of the intact mass a = 3 C_D rho_a u_rel^2 R^2 / (8 rho_L r0^3) with C_D = 2.5 (Simpkins & Bales 1972) and R the current (flattened) radius",
+   "breakup_time": "t* = sqrt(rho_a/rho_L) t U / r0 = 65 B^(-1/4), B = (3/8) C_D We, We = rho_a U^2 r0 / sigma (Simpkins & Bales 1972, applied to retardant masses by Swanson 1973)",
+   "flattening": "R(t) = r0 (1 + 9 (t/t_b)^2): the mass widens about tenfold before breakup (Honeywell 1973, B-17 2000-gal drop photographs); its edge moves sideways at dR/dt"
+  },
+  "3_breakup": {
+   "drop_sizes": "gamma distributions of radius, P(x) = k^k/Gamma(k) x^(k-1) e^(-kx), x = r/r_mean: ligament (k 4.7, 339 um), bag rim (k 4, 669 um), bag film (k 11, 319 um) (Legendre 2024 via Denner 2026); no weights are published, so equal volume shares",
+   "positions": "drops start spread over the flattened disk of radius R(t_b) across the track, at the mass position",
+   "velocities": "the mass velocity at t_b, plus a sideways velocity (y / R_b) dR/dt|t_b for a drop at offset y",
+   "secondary_breakup": "not applied: the Legendre distributions are measured after breakup in full-scale releases"
+  },
+  "4_drop_flight": {
+   "drag": "C_D = C_D0 [1 + 2.632 (1 - r^2/r_max^2)], C_D0 = 24/Re (1 + 0.15 Re^0.687 + 0.0175 Re/(1 + 42500 Re^-1.16)) (Clift & Gauvin 1971), r_max = r (1 + 0.19 sqrt(We)), We = rho_a |u_rel|^2 2r / sigma (Liu et al. 1993, Hsiang & Faeth 1992; as in Denner 2026); Re = 2 r rho_a |u_rel| / mu_a",
+   "air": "still air plus a uniform wind (speed and direction from the drop record); no aircraft wake, no entrainment, no turbulence",
+   "evaporation": "dm/dt = -2 pi (2r) D_v Sh (rho_vs(T_wb) - RH rho_vs(T_a)), drop at the wet-bulb temperature T_wb (Stull 2011), Sh = 1.56 + 0.616 Re^0.5 Sc^(1/3) (2 + 0.316 Re Sc^(2/3) below 1.4) (Beard & Pruppacher 1971); D_v = 2.5e-5 m2/s, Sc = 0.6; isolated drops, so an upper bound (Denner: near saturation in the spray core)",
+   "ground": "drops land when they reach z = 0; mass summed on a 5 ft x 5 ft grid"
+  },
+  "5_patchiness": "the chapter 22c lognormal field fitted on the report maps only (sigma 0.8, Lx 40 ft, Ly 4 ft), applied as an expectation as in 22d",
+  "outputs": "line length at each coverage level (total length where the highest coverage across the track reaches it), recovered share, and the cloud history (shape, breakup time and height, drop sizes in flight)"
+ },
+ "liquids": "water: rho 1000 kg/m3, sigma 0.072 N/m; unthickened retardant: rho from the drop record, sigma 0.072; thickened retardants run as a secondary check only (no viscosity dependence of drop sizes is published)",
+ "evaluation": {
+  "primary": "the 24 low-viscosity drops of the Gum-Thickener Study (water and unthickened): every line length given, and the recovered share",
+  "secondary": [
+   "the 66 thickened-retardant drops of the same study",
+   "the 44 water table rows of chapter 22 (longest line over the stated condition ranges, no wind, 20 C, 30 % RH)"
+  ],
+  "compared_with": [
+   "chapter 22d (fitted on tables and maps)",
+   "uniform strip"
+  ],
+  "scores": "RMS ln((pred+10)/(meas+10)), within a factor of 2, bias by level band; recovered share error",
+  "success": "on the primary set, the first-principles model's RMS log error is no worse than 1.2 x that of the fitted 22d model, with no constant fitted"
+ },
+ "honesty_note": "the designer has seen these data in chapters 22d-22f; the constants above are taken from the cited papers and fixed in this commit before the model is first run on any drop"
+}
