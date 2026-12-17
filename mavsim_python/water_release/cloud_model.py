@@ -119,7 +119,8 @@ def wet_bulb(T_a, RH):
 
 def sherwood(Re):
     x = np.sqrt(np.maximum(Re, 0.0)) * SC ** (1 / 3)
-    return np.where(x < 1.4, 2 + 0.316 * Re * SC ** (2 / 3), 1.56 + 0.616 * x)
+    # Beard & Pruppacher (1971): Sh = 2 f_v, f_v = 1 + 0.108 x^2 (x < 1.4), 0.78 + 0.308 x above
+    return np.where(x < 1.4, 2 + 0.216 * x ** 2, 1.56 + 0.616 * x)
 
 
 class Wake:
@@ -226,7 +227,8 @@ def fly(pos, vel, r, w, rho_l=1000.0, wind=(0.0, 0.0), wake=None, height_m=0.0, 
                 j = idx[hit]
                 crossing['x'][j] = pos[j, 0]; crossing['z'][j] = pos[j, 2]; crossing['w'][j] = w[j]
         if evaporate:
-            dm = 2 * np.pi * (2 * r[idx]) * D_V * sherwood(Re) * (rho_vs(T_wb) - RH * rho_vs(T_a))
+            # dm/dt = pi d D Sh (rho_surface - rho_air), Sh on the diameter (2 in still air)
+            dm = np.pi * (2 * r[idx]) * D_V * sherwood(Re) * (rho_vs(T_wb) - RH * rho_vs(T_a))
             m = 4 / 3 * np.pi * r[idx] ** 3 * rho_l - np.maximum(dm, 0.0) * dt
             new_r = np.cbrt(np.maximum(m, 0.0) * 3 / (4 * np.pi * rho_l))
             if r_core is not None:
