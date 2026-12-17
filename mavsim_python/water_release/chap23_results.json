@@ -11,68 +11,68 @@
   },
   "line_lengths": {
     "nowake_5": {
-      "rms_log": 0.4020681912424824,
-      "within2": 0.9230769230769231
+      "rms_log": 0.4056648276430497,
+      "within2": 0.9190283400809717
     },
     "wake_5": {
-      "rms_log": 0.46678305572567785,
-      "within2": 0.8866396761133604
+      "rms_log": 0.44014452778551605,
+      "within2": 0.902834008097166
     },
     "nowake_15": {
-      "rms_log": 1.1505378249043157,
-      "within2": 0.8097165991902834
+      "rms_log": 0.9587385521779992,
+      "within2": 0.8421052631578947
     },
     "wake_15": {
-      "rms_log": 1.2793283152215535,
-      "within2": 0.8016194331983806
+      "rms_log": 1.1028799639297555,
+      "within2": 0.8097165991902834
     }
   },
   "recovery": {
     "nowake_all": {
-      "rms_points": 17.001574922048793,
-      "bias_points": 11.61483416492779
+      "rms_points": 26.160719466630873,
+      "bias_points": 23.485646530334545
     },
     "nowake_grid": {
-      "rms_points": 26.325088065564067,
-      "bias_points": -16.525033786923302
+      "rms_points": 26.193556715233537,
+      "bias_points": -11.35097441587328
     },
     "wake_all": {
-      "rms_points": 17.896058306124747,
-      "bias_points": 12.950090126141092
+      "rms_points": 26.839462262181577,
+      "bias_points": 24.268911485920427
     },
     "wake_grid": {
-      "rms_points": 25.056850392972986,
-      "bias_points": -16.242737681677042
+      "rms_points": 24.176345517006165,
+      "bias_points": -11.360380403280542
     }
   },
   "stage_A_success": false,
   "stage_B_success": false,
-  "best_recovery": "nowake_all",
+  "best_recovery": "wake_grid",
   "rows": [
     {
       "drop": 101,
       "level": 0.5,
       "measured": 825.0,
-      "nowake_5": 575.0,
+      "nowake_5": 585.0,
       "wake_5": 580.0,
-      "nowake_15": 540.0,
-      "wake_15": 510.0
+      "nowake_15": 555.0,
+      "wake_15": 525.0
     },
     {
       "drop": 101,
       "level": 1.0,
       "measured": 638.0,
-      "nowake_5": 535.0,
+      "nowake_5": 545.0,
       "wake_5": 535.0,
-      "nowake_15": 450.0,
-      "wake_15": 435.0
+      "nowake_15": 480.0,
+      "wake_15": 450.0
     },
     {
       "drop": 101,
       "level": 2.0,
       "measured": 315.0,
-      "nowake_5": 255.0,
-      "wake_5": 225.0,
+      "nowake_5": 360.0,
+      "wake_5": 275.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -80,8 +80,8 @@
       "drop": 101,
       "level": 3.0,
       "measured": 75.0,
-      "nowake_5": 20.0,
-      "wake_5": 5.0,
+      "nowake_5": 30.0,
+      "wake_5": 15.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -153,25 +153,25 @@
       "level": 0.5,
       "measured": 1095.0,
       "nowake_5": 940.0,
-      "wake_5": 935.0,
+      "wake_5": 940.0,
       "nowake_15": 900.0,
-      "wake_15": 900.0
+      "wake_15": 885.0
     },
     {
       "drop": 102,
       "level": 1.0,
       "measured": 923.0,
-      "nowake_5": 885.0,
-      "wake_5": 875.0,
-      "nowake_15": 690.0,
-      "wake_15": 240.0
+      "nowake_5": 890.0,
+      "wake_5": 880.0,
+      "nowake_15": 810.0,
+      "wake_15": 525.0
     },
     {
       "drop": 102,
       "level": 2.0,
       "measured": 195.0,
-      "nowake_5": 200.0,
-      "wake_5": 115.0,
+      "nowake_5": 270.0,
+      "wake_5": 120.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -180,7 +180,7 @@
       "level": 3.0,
       "measured": 38.0,
       "nowake_5": 5.0,
-      "wake_5": 5.0,
+      "wake_5": 0.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -251,35 +251,35 @@
       "drop": 103,
       "level": 0.5,
       "measured": 863.0,
-      "nowake_5": 600.0,
-      "wake_5": 600.0,
-      "nowake_15": 570.0,
-      "wake_15": 540.0
+      "nowake_5": 610.0,
+      "wake_5": 610.0,
+      "nowake_15": 585.0,
+      "wake_15": 570.0
     },
     {
       "drop": 103,
       "level": 1.0,
       "measured": 578.0,
-      "nowake_5": 560.0,
-      "wake_5": 555.0,
-      "nowake_15": 480.0,
-      "wake_15": 465.0
+      "nowake_5": 580.0,
+      "wake_5": 575.0,
+      "nowake_15": 510.0,
+      "wake_15": 495.0
     },
     {
       "drop": 103,
       "level": 2.0,
       "measured": 278.0,
-      "nowake_5": 420.0,
-      "wake_5": 355.0,
-      "nowake_15": 0.0,
-      "wake_15": 0.0
+      "nowake_5": 505.0,
+      "wake_5": 425.0,
+      "nowake_15": 210.0,
+      "wake_15": 30.0
     },
     {
       "drop": 103,
       "level": 3.0,
       "measured": 75.0,
-      "nowake_5": 60.0,
-      "wake_5": 45.0,
+      "nowake_5": 155.0,
+      "wake_5": 40.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -287,7 +287,7 @@
       "drop": 103,
       "level": 4.0,
       "measured": 0.0,
-      "nowake_5": 0.0,
+      "nowake_5": 5.0,
       "wake_5": 5.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
@@ -351,25 +351,25 @@
       "level": 0.5,
       "measured": 1133.0,
       "nowake_5": 860.0,
-      "wake_5": 855.0,
+      "wake_5": 865.0,
       "nowake_15": 840.0,
-      "wake_15": 855.0
+      "wake_15": 840.0
     },
     {
       "drop": 128,
       "level": 1.0,
       "measured": 855.0,
       "nowake_5": 845.0,
-      "wake_5": 780.0,
-      "nowake_15": 240.0,
-      "wake_15": 30.0
+      "wake_5": 820.0,
+      "nowake_15": 570.0,
+      "wake_15": 195.0
     },
     {
       "drop": 128,
       "level": 2.0,
       "measured": 323.0,
-      "nowake_5": 165.0,
-      "wake_5": 120.0,
+      "nowake_5": 190.0,
+      "wake_5": 165.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -377,8 +377,8 @@
       "drop": 128,
       "level": 3.0,
       "measured": 15.0,
-      "nowake_5": 5.0,
-      "wake_5": 10.0,
+      "nowake_5": 10.0,
+      "wake_5": 20.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -387,7 +387,7 @@
       "level": 4.0,
       "measured": 0.0,
       "nowake_5": 0.0,
-      "wake_5": 0.0,
+      "wake_5": 5.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -449,26 +449,26 @@
       "drop": 129,
       "level": 0.5,
       "measured": 1073.0,
-      "nowake_5": 990.0,
-      "wake_5": 970.0,
-      "nowake_15": 840.0,
-      "wake_15": 810.0
+      "nowake_5": 1020.0,
+      "wake_5": 995.0,
+      "nowake_15": 870.0,
+      "wake_15": 840.0
     },
     {
       "drop": 129,
       "level": 1.0,
       "measured": 525.0,
-      "nowake_5": 715.0,
-      "wake_5": 685.0,
-      "nowake_15": 0.0,
-      "wake_15": 0.0
+      "nowake_5": 820.0,
+      "wake_5": 740.0,
+      "nowake_15": 15.0,
+      "wake_15": 15.0
     },
     {
       "drop": 129,
       "level": 2.0,
       "measured": 0.0,
-      "nowake_5": 50.0,
-      "wake_5": 30.0,
+      "nowake_5": 75.0,
+      "wake_5": 70.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -476,8 +476,8 @@
       "drop": 129,
       "level": 3.0,
       "measured": 0.0,
-      "nowake_5": 0.0,
-      "wake_5": 15.0,
+      "nowake_5": 10.0,
+      "wake_5": 5.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -548,26 +548,26 @@
       "drop": 130,
       "level": 0.5,
       "measured": 1185.0,
-      "nowake_5": 935.0,
-      "wake_5": 955.0,
-      "nowake_15": 735.0,
-      "wake_15": 675.0
+      "nowake_5": 1000.0,
+      "wake_5": 980.0,
+      "nowake_15": 810.0,
+      "wake_15": 765.0
     },
     {
       "drop": 130,
       "level": 1.0,
       "measured": 713.0,
-      "nowake_5": 645.0,
-      "wake_5": 585.0,
+      "nowake_5": 740.0,
+      "wake_5": 695.0,
       "nowake_15": 0.0,
-      "wake_15": 0.0
+      "wake_15": 15.0
     },
     {
       "drop": 130,
       "level": 2.0,
       "measured": 0.0,
-      "nowake_5": 40.0,
-      "wake_5": 20.0,
+      "nowake_5": 30.0,
+      "wake_5": 45.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -647,26 +647,26 @@
       "drop": 131,
       "level": 0.5,
       "measured": 780.0,
-      "nowake_5": 655.0,
-      "wake_5": 655.0,
-      "nowake_15": 555.0,
-      "wake_15": 510.0
+      "nowake_5": 700.0,
+      "wake_5": 690.0,
+      "nowake_15": 615.0,
+      "wake_15": 585.0
     },
     {
       "drop": 131,
       "level": 1.0,
       "measured": 525.0,
-      "nowake_5": 530.0,
-      "wake_5": 520.0,
-      "nowake_15": 150.0,
-      "wake_15": 120.0
+      "nowake_5": 575.0,
+      "wake_5": 550.0,
+      "nowake_15": 330.0,
+      "wake_15": 240.0
     },
     {
       "drop": 131,
       "level": 2.0,
       "measured": 210.0,
-      "nowake_5": 120.0,
-      "wake_5": 90.0,
+      "nowake_5": 105.0,
+      "wake_5": 95.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -746,8 +746,8 @@
       "drop": 132,
       "level": 0.5,
       "measured": 788.0,
-      "nowake_5": 580.0,
-      "wake_5": 570.0,
+      "nowake_5": 590.0,
+      "wake_5": 580.0,
       "nowake_15": 540.0,
       "wake_15": 540.0
     },
@@ -755,26 +755,26 @@
       "drop": 132,
       "level": 1.0,
       "measured": 653.0,
-      "nowake_5": 535.0,
-      "wake_5": 540.0,
-      "nowake_15": 495.0,
-      "wake_15": 480.0
+      "nowake_5": 555.0,
+      "wake_5": 550.0,
+      "nowake_15": 510.0,
+      "wake_15": 495.0
     },
     {
       "drop": 132,
       "level": 2.0,
       "measured": 443.0,
-      "nowake_5": 360.0,
-      "wake_5": 255.0,
-      "nowake_15": 0.0,
+      "nowake_5": 450.0,
+      "wake_5": 350.0,
+      "nowake_15": 30.0,
       "wake_15": 0.0
     },
     {
       "drop": 132,
       "level": 3.0,
       "measured": 173.0,
-      "nowake_5": 25.0,
-      "wake_5": 20.0,
+      "nowake_5": 55.0,
+      "wake_5": 15.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -845,26 +845,26 @@
       "drop": 133,
       "level": 0.5,
       "measured": 1067.0,
-      "nowake_5": 1025.0,
-      "wake_5": 1015.0,
-      "nowake_15": 915.0,
-      "wake_15": 855.0
+      "nowake_5": 1030.0,
+      "wake_5": 1020.0,
+      "nowake_15": 930.0,
+      "wake_15": 900.0
     },
     {
       "drop": 133,
       "level": 1.0,
       "measured": 837.0,
-      "nowake_5": 850.0,
-      "wake_5": 790.0,
-      "nowake_15": 30.0,
-      "wake_15": 0.0
+      "nowake_5": 890.0,
+      "wake_5": 875.0,
+      "nowake_15": 180.0,
+      "wake_15": 30.0
     },
     {
       "drop": 133,
       "level": 2.0,
       "measured": 279.0,
-      "nowake_5": 50.0,
-      "wake_5": 30.0,
+      "nowake_5": 85.0,
+      "wake_5": 75.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -881,35 +881,35 @@
       "drop": 134,
       "level": 0.5,
       "measured": 840.0,
-      "nowake_5": 620.0,
-      "wake_5": 610.0,
-      "nowake_15": 555.0,
-      "wake_15": 555.0
+      "nowake_5": 630.0,
+      "wake_5": 625.0,
+      "nowake_15": 570.0,
+      "wake_15": 570.0
     },
     {
       "drop": 159,
       "level": 0.5,
       "measured": 1013.0,
-      "nowake_5": 905.0,
-      "wake_5": 905.0,
+      "nowake_5": 910.0,
+      "wake_5": 910.0,
       "nowake_15": 885.0,
-      "wake_15": 825.0
+      "wake_15": 885.0
     },
     {
       "drop": 159,
       "level": 1.0,
       "measured": 188.0,
-      "nowake_5": 830.0,
-      "wake_5": 730.0,
+      "nowake_5": 875.0,
+      "wake_5": 810.0,
       "nowake_15": 30.0,
-      "wake_15": 0.0
+      "wake_15": 30.0
     },
     {
       "drop": 159,
       "level": 2.0,
       "measured": 0.0,
-      "nowake_5": 50.0,
-      "wake_5": 70.0,
+      "nowake_5": 85.0,
+      "wake_5": 90.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -917,8 +917,8 @@
       "drop": 159,
       "level": 3.0,
       "measured": 0.0,
-      "nowake_5": 5.0,
-      "wake_5": 10.0,
+      "nowake_5": 10.0,
+      "wake_5": 15.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -989,9 +989,9 @@
       "drop": 161,
       "level": 0.5,
       "measured": 735.0,
-      "nowake_5": 540.0,
-      "wake_5": 540.0,
-      "nowake_15": 525.0,
+      "nowake_5": 545.0,
+      "wake_5": 545.0,
+      "nowake_15": 540.0,
       "wake_15": 525.0
     },
     {
@@ -999,25 +999,25 @@
       "level": 1.0,
       "measured": 585.0,
       "nowake_5": 520.0,
-      "wake_5": 510.0,
+      "wake_5": 530.0,
       "nowake_15": 495.0,
-      "wake_15": 405.0
+      "wake_15": 495.0
     },
     {
       "drop": 161,
       "level": 2.0,
       "measured": 270.0,
-      "nowake_5": 300.0,
-      "wake_5": 255.0,
-      "nowake_15": 0.0,
+      "nowake_5": 400.0,
+      "wake_5": 330.0,
+      "nowake_15": 15.0,
       "wake_15": 0.0
     },
     {
       "drop": 161,
       "level": 3.0,
       "measured": 83.0,
-      "nowake_5": 20.0,
-      "wake_5": 30.0,
+      "nowake_5": 55.0,
+      "wake_5": 45.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -1026,7 +1026,7 @@
       "level": 4.0,
       "measured": 8.0,
       "nowake_5": 0.0,
-      "wake_5": 5.0,
+      "wake_5": 10.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -1090,24 +1090,24 @@
       "measured": 1028.0,
       "nowake_5": 890.0,
       "wake_5": 890.0,
-      "nowake_15": 840.0,
+      "nowake_15": 855.0,
       "wake_15": 840.0
     },
     {
       "drop": 162,
       "level": 1.0,
       "measured": 600.0,
-      "nowake_5": 840.0,
-      "wake_5": 830.0,
-      "nowake_15": 30.0,
+      "nowake_5": 870.0,
+      "wake_5": 855.0,
+      "nowake_15": 45.0,
       "wake_15": 15.0
     },
     {
       "drop": 162,
       "level": 2.0,
       "measured": 143.0,
-      "nowake_5": 50.0,
-      "wake_5": 30.0,
+      "nowake_5": 75.0,
+      "wake_5": 65.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -1115,7 +1115,7 @@
       "drop": 162,
       "level": 3.0,
       "measured": 23.0,
-      "nowake_5": 5.0,
+      "nowake_5": 0.0,
       "wake_5": 0.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
@@ -1187,35 +1187,35 @@
       "drop": 163,
       "level": 0.5,
       "measured": 825.0,
-      "nowake_5": 575.0,
+      "nowake_5": 580.0,
       "wake_5": 585.0,
       "nowake_15": 540.0,
-      "wake_15": 540.0
+      "wake_15": 555.0
     },
     {
       "drop": 163,
       "level": 1.0,
       "measured": 638.0,
       "nowake_5": 545.0,
-      "wake_5": 550.0,
-      "nowake_15": 495.0,
-      "wake_15": 480.0
+      "wake_5": 545.0,
+      "nowake_15": 510.0,
+      "wake_15": 495.0
     },
     {
       "drop": 163,
       "level": 2.0,
       "measured": 398.0,
-      "nowake_5": 460.0,
-      "wake_5": 465.0,
-      "nowake_15": 45.0,
-      "wake_15": 30.0
+      "nowake_5": 470.0,
+      "wake_5": 490.0,
+      "nowake_15": 315.0,
+      "wake_15": 75.0
     },
     {
       "drop": 163,
       "level": 3.0,
       "measured": 248.0,
-      "nowake_5": 50.0,
-      "wake_5": 95.0,
+      "nowake_5": 145.0,
+      "wake_5": 180.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -1223,8 +1223,8 @@
       "drop": 163,
       "level": 4.0,
       "measured": 98.0,
-      "nowake_5": 5.0,
-      "wake_5": 0.0,
+      "nowake_5": 10.0,
+      "wake_5": 20.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -1233,7 +1233,7 @@
       "level": 5.0,
       "measured": 15.0,
       "nowake_5": 0.0,
-      "wake_5": 0.0,
+      "wake_5": 5.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -1286,26 +1286,26 @@
       "drop": 164,
       "level": 0.5,
       "measured": 893.0,
-      "nowake_5": 980.0,
-      "wake_5": 960.0,
-      "nowake_15": 840.0,
+      "nowake_5": 990.0,
+      "wake_5": 980.0,
+      "nowake_15": 900.0,
       "wake_15": 840.0
     },
     {
       "drop": 164,
       "level": 1.0,
       "measured": 495.0,
-      "nowake_5": 865.0,
-      "wake_5": 790.0,
-      "nowake_15": 150.0,
-      "wake_15": 15.0
+      "nowake_5": 885.0,
+      "wake_5": 855.0,
+      "nowake_15": 435.0,
+      "wake_15": 120.0
     },
     {
       "drop": 164,
       "level": 2.0,
       "measured": 60.0,
-      "nowake_5": 70.0,
-      "wake_5": 70.0,
+      "nowake_5": 125.0,
+      "wake_5": 80.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -1313,8 +1313,8 @@
       "drop": 164,
       "level": 3.0,
       "measured": 0.0,
-      "nowake_5": 0.0,
-      "wake_5": 0.0,
+      "nowake_5": 5.0,
+      "wake_5": 10.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -1323,7 +1323,7 @@
       "level": 4.0,
       "measured": 0.0,
       "nowake_5": 0.0,
-      "wake_5": 0.0,
+      "wake_5": 5.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -1385,26 +1385,26 @@
       "drop": 165,
       "level": 0.5,
       "measured": 1110.0,
-      "nowake_5": 1010.0,
+      "nowake_5": 1015.0,
       "wake_5": 1005.0,
-      "nowake_15": 930.0,
-      "wake_15": 915.0
+      "nowake_15": 945.0,
+      "wake_15": 930.0
     },
     {
       "drop": 165,
       "level": 1.0,
       "measured": 953.0,
-      "nowake_5": 940.0,
-      "wake_5": 830.0,
-      "nowake_15": 330.0,
-      "wake_15": 30.0
+      "nowake_5": 945.0,
+      "wake_5": 915.0,
+      "nowake_15": 660.0,
+      "wake_15": 90.0
     },
     {
       "drop": 165,
       "level": 2.0,
       "measured": 248.0,
-      "nowake_5": 95.0,
-      "wake_5": 75.0,
+      "nowake_5": 155.0,
+      "wake_5": 100.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -1412,7 +1412,7 @@
       "drop": 165,
       "level": 3.0,
       "measured": 15.0,
-      "nowake_5": 5.0,
+      "nowake_5": 0.0,
       "wake_5": 0.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
@@ -1485,9 +1485,9 @@
       "level": 0.5,
       "measured": 758.0,
       "nowake_5": 600.0,
-      "wake_5": 595.0,
-      "nowake_15": 570.0,
-      "wake_15": 555.0
+      "wake_5": 600.0,
+      "nowake_15": 585.0,
+      "wake_15": 570.0
     },
     {
       "drop": 166,
@@ -1495,24 +1495,24 @@
       "measured": 585.0,
       "nowake_5": 560.0,
       "wake_5": 550.0,
-      "nowake_15": 480.0,
-      "wake_15": 465.0
+      "nowake_15": 495.0,
+      "wake_15": 480.0
     },
     {
       "drop": 166,
       "level": 2.0,
       "measured": 278.0,
-      "nowake_5": 320.0,
-      "wake_5": 225.0,
-      "nowake_15": 0.0,
+      "nowake_5": 425.0,
+      "wake_5": 295.0,
+      "nowake_15": 30.0,
       "wake_15": 0.0
     },
     {
       "drop": 166,
       "level": 3.0,
       "measured": 0.0,
-      "nowake_5": 5.0,
-      "wake_5": 5.0,
+      "nowake_5": 45.0,
+      "wake_5": 15.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -1583,35 +1583,35 @@
       "drop": 183,
       "level": 0.5,
       "measured": 810.0,
-      "nowake_5": 580.0,
-      "wake_5": 570.0,
-      "nowake_15": 540.0,
-      "wake_15": 525.0
+      "nowake_5": 605.0,
+      "wake_5": 595.0,
+      "nowake_15": 555.0,
+      "wake_15": 540.0
     },
     {
       "drop": 183,
       "level": 1.0,
       "measured": 608.0,
-      "nowake_5": 535.0,
-      "wake_5": 510.0,
-      "nowake_15": 450.0,
-      "wake_15": 450.0
+      "nowake_5": 550.0,
+      "wake_5": 530.0,
+      "nowake_15": 465.0,
+      "wake_15": 465.0
     },
     {
       "drop": 183,
       "level": 2.0,
       "measured": 398.0,
-      "nowake_5": 320.0,
-      "wake_5": 265.0,
-      "nowake_15": 0.0,
+      "nowake_5": 435.0,
+      "wake_5": 335.0,
+      "nowake_15": 105.0,
       "wake_15": 0.0
     },
     {
       "drop": 183,
       "level": 3.0,
       "measured": 105.0,
-      "nowake_5": 25.0,
-      "wake_5": 15.0,
+      "nowake_5": 80.0,
+      "wake_5": 30.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -1682,26 +1682,26 @@
       "drop": 184,
       "level": 0.5,
       "measured": 1080.0,
-      "nowake_5": 900.0,
-      "wake_5": 895.0,
-      "nowake_15": 855.0,
-      "wake_15": 855.0
+      "nowake_5": 905.0,
+      "wake_5": 905.0,
+      "nowake_15": 885.0,
+      "wake_15": 870.0
     },
     {
       "drop": 184,
       "level": 1.0,
       "measured": 803.0,
-      "nowake_5": 795.0,
-      "wake_5": 705.0,
-      "nowake_15": 30.0,
-      "wake_15": 0.0
+      "nowake_5": 870.0,
+      "wake_5": 855.0,
+      "nowake_15": 285.0,
+      "wake_15": 15.0
     },
     {
       "drop": 184,
       "level": 2.0,
       "measured": 38.0,
-      "nowake_5": 80.0,
-      "wake_5": 55.0,
+      "nowake_5": 105.0,
+      "wake_5": 95.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -1781,26 +1781,26 @@
       "drop": 185,
       "level": 0.5,
       "measured": 1155.0,
-      "nowake_5": 915.0,
-      "wake_5": 910.0,
-      "nowake_15": 855.0,
-      "wake_15": 855.0
+      "nowake_5": 920.0,
+      "wake_5": 925.0,
+      "nowake_15": 870.0,
+      "wake_15": 870.0
     },
     {
       "drop": 185,
       "level": 1.0,
       "measured": 863.0,
-      "nowake_5": 825.0,
-      "wake_5": 765.0,
-      "nowake_15": 30.0,
-      "wake_15": 0.0
+      "nowake_5": 880.0,
+      "wake_5": 865.0,
+      "nowake_15": 615.0,
+      "wake_15": 180.0
     },
     {
       "drop": 185,
       "level": 2.0,
       "measured": 68.0,
-      "nowake_5": 95.0,
-      "wake_5": 50.0,
+      "nowake_5": 135.0,
+      "wake_5": 95.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -1808,7 +1808,7 @@
       "drop": 185,
       "level": 3.0,
       "measured": 0.0,
-      "nowake_5": 0.0,
+      "nowake_5": 5.0,
       "wake_5": 0.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
@@ -1880,35 +1880,35 @@
       "drop": 186,
       "level": 0.5,
       "measured": 878.0,
-      "nowake_5": 575.0,
-      "wake_5": 575.0,
-      "nowake_15": 525.0,
-      "wake_15": 525.0
+      "nowake_5": 585.0,
+      "wake_5": 580.0,
+      "nowake_15": 555.0,
+      "wake_15": 555.0
     },
     {
       "drop": 186,
       "level": 1.0,
       "measured": 675.0,
-      "nowake_5": 535.0,
-      "wake_5": 520.0,
-      "nowake_15": 465.0,
-      "wake_15": 465.0
+      "nowake_5": 545.0,
+      "wake_5": 530.0,
+      "nowake_15": 480.0,
+      "wake_15": 450.0
     },
     {
       "drop": 186,
       "level": 2.0,
       "measured": 300.0,
-      "nowake_5": 340.0,
-      "wake_5": 310.0,
-      "nowake_15": 0.0,
-      "wake_15": 15.0
+      "nowake_5": 455.0,
+      "wake_5": 410.0,
+      "nowake_15": 135.0,
+      "wake_15": 30.0
     },
     {
       "drop": 186,
       "level": 3.0,
       "measured": 38.0,
-      "nowake_5": 35.0,
-      "wake_5": 30.0,
+      "nowake_5": 120.0,
+      "wake_5": 50.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -1917,7 +1917,7 @@
       "level": 4.0,
       "measured": 8.0,
       "nowake_5": 0.0,
-      "wake_5": 5.0,
+      "wake_5": 0.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -1979,26 +1979,26 @@
       "drop": 187,
       "level": 0.5,
       "measured": 735.0,
-      "nowake_5": 560.0,
-      "wake_5": 560.0,
+      "nowake_5": 570.0,
+      "wake_5": 570.0,
       "nowake_15": 525.0,
-      "wake_15": 510.0
+      "wake_15": 525.0
     },
     {
       "drop": 187,
       "level": 1.0,
       "measured": 593.0,
-      "nowake_5": 525.0,
-      "wake_5": 530.0,
-      "nowake_15": 330.0,
-      "wake_15": 255.0
+      "nowake_5": 535.0,
+      "wake_5": 545.0,
+      "nowake_15": 450.0,
+      "wake_15": 390.0
     },
     {
       "drop": 187,
       "level": 2.0,
       "measured": 203.0,
-      "nowake_5": 115.0,
-      "wake_5": 90.0,
+      "nowake_5": 160.0,
+      "wake_5": 145.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -2078,26 +2078,26 @@
       "drop": 188,
       "level": 0.5,
       "measured": 1200.0,
-      "nowake_5": 870.0,
-      "wake_5": 870.0,
-      "nowake_15": 855.0,
+      "nowake_5": 875.0,
+      "wake_5": 875.0,
+      "nowake_15": 870.0,
       "wake_15": 855.0
     },
     {
       "drop": 188,
       "level": 1.0,
       "measured": 930.0,
-      "nowake_5": 840.0,
-      "wake_5": 835.0,
-      "nowake_15": 675.0,
-      "wake_15": 735.0
+      "nowake_5": 850.0,
+      "wake_5": 845.0,
+      "nowake_15": 795.0,
+      "wake_15": 795.0
     },
     {
       "drop": 188,
       "level": 2.0,
       "measured": 128.0,
-      "nowake_5": 140.0,
-      "wake_5": 280.0,
+      "nowake_5": 285.0,
+      "wake_5": 385.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -2105,7 +2105,7 @@
       "drop": 188,
       "level": 3.0,
       "measured": 0.0,
-      "nowake_5": 0.0,
+      "nowake_5": 10.0,
       "wake_5": 40.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
@@ -2177,35 +2177,35 @@
       "drop": 190,
       "level": 0.5,
       "measured": 720.0,
-      "nowake_5": 595.0,
-      "wake_5": 585.0,
-      "nowake_15": 555.0,
+      "nowake_5": 605.0,
+      "wake_5": 590.0,
+      "nowake_15": 570.0,
       "wake_15": 555.0
     },
     {
       "drop": 190,
       "level": 1.0,
       "measured": 578.0,
-      "nowake_5": 545.0,
+      "nowake_5": 550.0,
       "wake_5": 525.0,
-      "nowake_15": 465.0,
-      "wake_15": 450.0
+      "nowake_15": 480.0,
+      "wake_15": 465.0
     },
     {
       "drop": 190,
       "level": 2.0,
       "measured": 480.0,
-      "nowake_5": 425.0,
-      "wake_5": 360.0,
-      "nowake_15": 120.0,
-      "wake_15": 0.0
+      "nowake_5": 435.0,
+      "wake_5": 410.0,
+      "nowake_15": 330.0,
+      "wake_15": 90.0
     },
     {
       "drop": 190,
       "level": 3.0,
       "measured": 203.0,
-      "nowake_5": 90.0,
-      "wake_5": 40.0,
+      "nowake_5": 155.0,
+      "wake_5": 100.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
     },
@@ -2213,7 +2213,7 @@
       "drop": 190,
       "level": 4.0,
       "measured": 23.0,
-      "nowake_5": 5.0,
+      "nowake_5": 15.0,
       "wake_5": 0.0,
       "nowake_15": 0.0,
       "wake_15": 0.0
@@ -2277,242 +2277,242 @@
     {
       "drop": 101,
       "measured": 37.0,
-      "nowake_all": 80.63973018495275,
-      "nowake_grid": 25.63930218048185,
-      "wake_all": 81.73568822094435,
-      "wake_grid": 29.517174841708144,
-      "width_nowake": 690.84706281487,
-      "width_wake": 736.3535861168899
+      "nowake_all": 89.81639804493142,
+      "nowake_grid": 26.673699897405932,
+      "wake_all": 90.4186539520769,
+      "wake_grid": 30.834510722934482,
+      "width_nowake": 909.4053139458823,
+      "width_wake": 952.1142286663227
     },
     {
       "drop": 102,
       "measured": 58.0,
-      "nowake_all": 86.96336116453703,
-      "nowake_grid": 80.90239837833818,
-      "wake_all": 88.34774560024147,
-      "wake_grid": 75.28202025768152,
-      "width_nowake": 398.797156726689,
-      "width_wake": 444.85236310233216
+      "nowake_all": 93.28646205322636,
+      "nowake_grid": 86.40812609335184,
+      "wake_all": 94.01263692483455,
+      "wake_grid": 79.39659188328734,
+      "width_nowake": 493.7073547683894,
+      "width_wake": 556.8516922231602
     },
     {
       "drop": 103,
       "measured": 66.0,
-      "nowake_all": 72.73661926483291,
-      "nowake_grid": 72.47488241578002,
-      "wake_all": 74.52594075283027,
-      "wake_grid": 71.70833592349112,
-      "width_nowake": 255.4981244425544,
-      "width_wake": 302.60353181241504
+      "nowake_all": 85.18840722939419,
+      "nowake_grid": 84.70212520573932,
+      "wake_all": 86.26917686130214,
+      "wake_grid": 82.05725517319091,
+      "width_nowake": 301.8892624273628,
+      "width_wake": 355.6763692927369
     },
     {
       "drop": 128,
       "measured": 67.0,
-      "nowake_all": 77.2274039931031,
-      "nowake_grid": 40.99048734332137,
-      "wake_all": 78.48714671993486,
-      "wake_grid": 43.065899924644704,
-      "width_nowake": 532.7181613920279,
-      "width_wake": 568.2237220094883
+      "nowake_all": 87.86720220213319,
+      "nowake_grid": 44.28336336413283,
+      "wake_all": 88.57805032151394,
+      "wake_grid": 46.9018350110724,
+      "width_nowake": 673.3332600448284,
+      "width_wake": 730.8409776017155
     },
     {
       "drop": 129,
       "measured": 43.0,
-      "nowake_all": 71.0037883896053,
-      "nowake_grid": 18.348388806005158,
-      "wake_all": 72.14991613562849,
-      "wake_grid": 21.384040458896425,
-      "width_nowake": 653.7202427101042,
-      "width_wake": 705.9982997361652
+      "nowake_all": 84.11994807764364,
+      "nowake_grid": 19.31667324301215,
+      "wake_all": 84.80730139173544,
+      "wake_grid": 22.71049481909016,
+      "width_nowake": 870.758813190514,
+      "width_wake": 923.7681481919415
     },
     {
       "drop": 130,
       "measured": 63.0,
-      "nowake_all": 68.19746490685458,
-      "nowake_grid": 15.179953548123509,
-      "wake_all": 69.27993412313805,
-      "wake_grid": 17.714010926020165,
-      "width_nowake": 701.0282996528535,
-      "width_wake": 747.219309503919
+      "nowake_all": 82.34022109786041,
+      "nowake_grid": 15.909827907795188,
+      "wake_all": 83.00882945065497,
+      "wake_grid": 18.702326570964612,
+      "width_nowake": 930.8302494444038,
+      "width_wake": 966.283610098048
     },
     {
       "drop": 131,
       "measured": 68.0,
-      "nowake_all": 67.20050808159958,
-      "nowake_grid": 13.83696574776071,
-      "wake_all": 68.21647808844364,
-      "wake_grid": 15.76101776645626,
-      "width_nowake": 727.6965942612514,
-      "width_wake": 756.1106677345443
+      "nowake_all": 81.68968627040476,
+      "nowake_grid": 14.439659342417318,
+      "wake_all": 82.32970557746178,
+      "wake_grid": 16.54990808401944,
+      "width_nowake": 948.2256552799989,
+      "width_wake": 994.5698585200995
     },
     {
       "drop": 132,
       "measured": 79.0,
-      "nowake_all": 75.72184778346683,
-      "nowake_grid": 43.0425288080312,
-      "wake_all": 77.09815526834208,
-      "wake_grid": 44.13620814759558,
-      "width_nowake": 484.33371652806034,
-      "width_wake": 521.3833654061546
+      "nowake_all": 86.98243152344631,
+      "nowake_grid": 46.761906568942166,
+      "wake_all": 87.77798407301823,
+      "wake_grid": 48.20139946250327,
+      "width_nowake": 619.2628808479392,
+      "width_wake": 659.8288255318095
     },
     {
       "drop": 133,
       "measured": 64.0,
-      "nowake_all": 75.10439278893396,
-      "nowake_grid": 37.397651718738466,
-      "wake_all": 76.31846753580362,
-      "wake_grid": 39.81784824983255,
-      "width_nowake": 513.4180184474538,
-      "width_wake": 551.8946193775573
+      "nowake_all": 86.61906139260562,
+      "nowake_grid": 40.577912690310754,
+      "wake_all": 87.31484979477521,
+      "wake_grid": 43.609322057538776,
+      "width_nowake": 656.240978886142,
+      "width_wake": 710.7301069403482
     },
     {
       "drop": 134,
       "measured": 73.0,
-      "nowake_all": 77.3015491093557,
-      "nowake_grid": 53.453727155671196,
-      "wake_all": 78.77906198437994,
-      "wake_grid": 52.386831173043134,
-      "width_nowake": 433.0300607622128,
-      "width_wake": 476.68447153399353
+      "nowake_all": 87.90808495607685,
+      "nowake_grid": 58.58360870808554,
+      "wake_all": 88.75134903589476,
+      "wake_grid": 57.30405063534075,
+      "width_nowake": 551.0193953924061,
+      "width_wake": 603.6629712235348
     },
     {
       "drop": 159,
       "measured": 42.0,
-      "nowake_all": 70.33782610470428,
-      "nowake_grid": 21.6018540321133,
-      "wake_all": 71.3624581843537,
-      "wake_grid": 24.44811096594017,
-      "width_nowake": 622.0456730364914,
-      "width_wake": 663.8873065605432
+      "nowake_all": 83.70698208382238,
+      "nowake_grid": 22.95772157465467,
+      "wake_all": 84.32563617608069,
+      "wake_grid": 26.34130084322086,
+      "width_nowake": 796.7305911635325,
+      "width_wake": 861.0222505130414
     },
     {
       "drop": 161,
       "measured": 67.0,
-      "nowake_all": 69.50754432020601,
-      "nowake_grid": 31.37755310609556,
-      "wake_all": 70.69977228144575,
-      "wake_grid": 33.37331190933571,
-      "width_nowake": 526.1223953091364,
-      "width_wake": 564.3512430580095
+      "nowake_all": 83.17930145159788,
+      "nowake_grid": 34.06394511356884,
+      "wake_all": 83.91998518514765,
+      "wake_grid": 36.808186043615386,
+      "width_nowake": 672.3192553210831,
+      "width_wake": 717.0450967867397
     },
     {
       "drop": 162,
       "measured": 58.0,
-      "nowake_all": 76.26611069174622,
-      "nowake_grid": 24.460505376841734,
-      "wake_all": 77.33987172491689,
-      "wake_grid": 28.211582956530634,
-      "width_nowake": 652.5784300017966,
-      "width_wake": 701.2648232886397
+      "nowake_all": 87.3055602014948,
+      "nowake_grid": 25.651128385160888,
+      "wake_all": 87.91646453753249,
+      "wake_grid": 30.046480365230003,
+      "width_nowake": 858.8801563956398,
+      "width_wake": 910.3490076954954
     },
     {
       "drop": 163,
       "measured": 74.0,
-      "nowake_all": 78.72551129737774,
-      "nowake_grid": 78.68554386056566,
-      "wake_all": 80.51716640441141,
-      "wake_grid": 80.47117030829075,
-      "width_nowake": 223.06455263415052,
-      "width_wake": 240.1373316007584
+      "nowake_all": 88.7302309092545,
+      "nowake_grid": 88.69010009762668,
+      "wake_all": 89.71761463213723,
+      "wake_grid": 89.64497192150587,
+      "width_nowake": 223.09067064553918,
+      "width_wake": 258.18155224837415
     },
     {
       "drop": 164,
       "measured": 49.0,
-      "nowake_all": 76.55868207627303,
-      "nowake_grid": 39.771336988699105,
-      "wake_all": 77.79736267076703,
-      "wake_grid": 41.85586244356458,
-      "width_nowake": 523.754951998143,
-      "width_wake": 563.6097615659315
+      "nowake_all": 87.47739641436603,
+      "nowake_grid": 42.99187276284747,
+      "wake_all": 88.17870121391115,
+      "wake_grid": 45.587922788466734,
+      "width_nowake": 671.2988533918871,
+      "width_wake": 721.7181033095504
     },
     {
       "drop": 165,
       "measured": 65.0,
-      "nowake_all": 79.55252523081553,
-      "nowake_grid": 59.39315874287557,
-      "wake_all": 80.85184774967189,
-      "wake_grid": 55.76473239866962,
-      "width_nowake": 434.4704810405244,
-      "width_wake": 479.39386704445656
+      "nowake_all": 89.20510173415214,
+      "nowake_grid": 65.11822651828724,
+      "wake_all": 89.91951856443724,
+      "wake_grid": 60.70698170146483,
+      "width_nowake": 536.6909280622809,
+      "width_wake": 601.8952417811323
     },
     {
       "drop": 166,
       "measured": 57.0,
-      "nowake_all": 74.28888126074992,
-      "nowake_grid": 43.223523428009116,
-      "wake_all": 75.61699378865647,
-      "wake_grid": 44.040780132624185,
-      "width_nowake": 475.07109358092833,
-      "width_wake": 520.9653327463377
+      "nowake_all": 86.13000949163929,
+      "nowake_grid": 47.31440696956872,
+      "wake_all": 86.91172902013346,
+      "wake_grid": 48.4893132909249,
+      "width_nowake": 612.4496344454284,
+      "width_wake": 649.1929659381299
     },
     {
       "drop": 183,
       "measured": 77.0,
-      "nowake_all": 68.73694745032422,
-      "nowake_grid": 55.14756390859732,
-      "wake_all": 70.30749137911593,
-      "wake_grid": 51.83094398758762,
-      "width_nowake": 378.6558992375249,
-      "width_wake": 421.78449170716493
+      "nowake_all": 82.6839316345084,
+      "nowake_grid": 63.60574428195582,
+      "wake_all": 83.68651625321498,
+      "wake_grid": 59.5378781231128,
+      "width_nowake": 461.875009403448,
+      "width_wake": 514.7687019598808
     },
     {
       "drop": 184,
       "measured": 69.0,
-      "nowake_all": 66.67966138768077,
-      "nowake_grid": 42.469419598659314,
-      "wake_all": 67.93233269021746,
-      "wake_grid": 41.67562775123195,
-      "width_nowake": 424.77630103518544,
-      "width_wake": 464.57815798853176
+      "nowake_all": 81.35327272919635,
+      "nowake_grid": 48.46766368484607,
+      "wake_all": 82.1506867328948,
+      "wake_grid": 48.14431336272987,
+      "width_nowake": 522.9309730287783,
+      "width_wake": 576.4986788800396
     },
     {
       "drop": 185,
       "measured": 68.0,
-      "nowake_all": 67.57538089097099,
-      "nowake_grid": 64.37016760619133,
-      "wake_all": 69.00302123947722,
-      "wake_grid": 58.24925284178936,
-      "width_nowake": 309.9138003322521,
-      "width_wake": 358.392227487531
+      "nowake_all": 81.93927673002592,
+      "nowake_grid": 76.94973339621498,
+      "wake_all": 82.83957293409165,
+      "wake_grid": 68.2639864524129,
+      "width_nowake": 364.7585435271119,
+      "width_wake": 427.81779953758195
     },
     {
       "drop": 186,
       "measured": 51.0,
-      "nowake_all": 68.89887642434903,
-      "nowake_grid": 68.21485713903502,
-      "wake_all": 70.54813202202375,
-      "wake_grid": 66.26650325945245,
-      "width_nowake": 268.0930674435978,
-      "width_wake": 313.57558243077415
+      "nowake_all": 82.78963092777344,
+      "nowake_grid": 81.4949920368636,
+      "wake_all": 83.84814953241072,
+      "wake_grid": 77.43217260863335,
+      "width_nowake": 317.57220314726555,
+      "width_wake": 376.2449729675184
     },
     {
       "drop": 187,
       "measured": 65.0,
-      "nowake_all": 68.65200285416012,
-      "nowake_grid": 17.72336633379637,
-      "wake_all": 69.6726176293772,
-      "wake_grid": 19.986617981103965,
-      "width_nowake": 671.196816187449,
-      "width_wake": 705.3808359600163
+      "nowake_all": 82.63242386980227,
+      "nowake_grid": 18.70442546262334,
+      "wake_all": 83.26556202279501,
+      "wake_grid": 21.208846765079937,
+      "width_nowake": 874.6730259874101,
+      "width_wake": 915.4976084498577
     },
     {
       "drop": 188,
       "measured": 66.0,
-      "nowake_all": 79.48856451521984,
-      "nowake_grid": 79.41555085487059,
-      "wake_all": 81.10726472475487,
-      "wake_grid": 81.03423494311954,
-      "width_nowake": 225.0726366971657,
-      "width_wake": 234.27120485128452
+      "nowake_all": 89.1669843573922,
+      "nowake_grid": 89.0936579351738,
+      "wake_all": 89.99795088252378,
+      "wake_grid": 89.9246163807235,
+      "width_nowake": 225.11011095077697,
+      "width_wake": 234.3081441534375
     },
     {
       "drop": 190,
       "measured": 71.0,
-      "nowake_all": 78.3908397864475,
-      "nowake_grid": 73.27850203523914,
-      "wake_all": 80.10729610850986,
-      "wake_grid": 69.19217609114087,
-      "width_nowake": 340.0485803887166,
-      "width_wake": 383.0485739391406
+      "nowake_all": 88.53751134528069,
+      "nowake_grid": 81.81609277845617,
+      "wake_all": 89.50725059151142,
+      "wake_grid": 75.94620525420393,
+      "width_nowake": 419.2093782298409,
+      "width_wake": 476.4114999327793
     }
   ]
 }
