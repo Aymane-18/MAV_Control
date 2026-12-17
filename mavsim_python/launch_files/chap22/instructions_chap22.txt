@@ -42,3 +42,20 @@ Air Crane; test on the small Dromader (two gates) and Snow Air Tractor)
 What this supports: nothing about a small UAV's release (0.5 L against
 500-2,000 gallons). It shows what kind of data a UAV would need: its own
 cup-grid drops, several passes per condition, so the scatter can be seen.
+
+Improvement attempt (after the first evaluation)
+  - Four drop-test reports not opened before were declared as a new test
+    set first (SP-2H and three helicopter buckets, 31 rows). Candidate
+    forms (width depending on airspeed; a dense core) were compared by
+    leave-one-tanker-out cross-validation on the 44 known rows, the chosen
+    form frozen, and only then the test tables read.
+  - Result: no form beat the uniform strip in cross-validation, and on the
+    unseen reports every predictor got about half the rows within a factor
+    of 2 (52-61 %). The improvement did not improve prediction.
+  - The shared failure: measured line length falls gradually with coverage
+    level; smooth-cloud models hit a ceiling and drop to zero. Patchiness
+    along the track (and from drop to drop) is the missing physics, and it
+    needs per-drop data, which is not online.
+  Files: tools/select_ground_pattern.py, tools/test_ground_pattern_unseen.py,
+  water_release/chap22b_test_plan.json, chap22b_model.json,
+  airtanker_drop_tests_unseen.json, chap22_unseen.png

@@ -74,16 +74,18 @@ def predict_row(aircraft, row, params=None, W=None):
         hs = _grid(aircraft['height_ft'])
     else:
         hs = _grid(aircraft['height_range_ft'])
-    Us = _grid(aircraft['airspeed_kn']) * KN
+    Us = _grid(r['airspeed_kn'] if r.get('airspeed_kn') is not None else aircraft['airspeed_kn']) * KN
     Vs = _grid(aircraft['volume_gal'], 3)
+    qs = _grid(q, 3)
     best = 0.0
     for U in Us:
         for V in Vs:
-            if W is not None:
-                best = max(best, uniform_strip_length(c, U, V, q, W))
-                continue
-            for h in hs:
-                best = max(best, line_length(c, U, V, q, h, params))
+            for qq in qs:
+                if W is not None:
+                    best = max(best, uniform_strip_length(c, U, V, qq, W))
+                    continue
+                for h in hs:
+                    best = max(best, line_length(c, U, V, qq, h, params))
     return best
 
 
@@ -133,7 +135,7 @@ def predict_row_fast(aircraft, row, p, n=5):
         hs = _grid(aircraft['height_ft'], n)
     else:
         hs = _grid(aircraft['height_range_ft'], n)
-    Us = _grid(aircraft['airspeed_kn'], n) * KN
+    Us = _grid(r['airspeed_kn'] if r.get('airspeed_kn') is not None else aircraft['airspeed_kn'], n) * KN
     Vs = _grid(aircraft['volume_gal'], 3)
     qs = _grid(q, 3)
     U, V, H, Q = np.meshgrid(Us, Vs, hs, qs, indexing='ij')
