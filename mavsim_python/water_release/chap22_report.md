@@ -248,3 +248,51 @@ Pre-registered success (lowest RMS log error and within-factor-2 share at least 
 
 Read with care: the margin is small and the test is weak. All twelve rows come from one aircraft at one speed and one flow, so every predictor lands near 1000 ft and the one-parameter uniform strip does almost as well. The joint model is the only one that puts the 1 gal/100 sq ft line clearly below the 0.5 line, which is where its gain comes from. What none of them captures is the loss of the 1 gal/100 sq ft line from higher up (955 ft at 172 ft, 193 ft at 264 ft): the joint fit dropped the height term (b near 0), and drift (only 42-69 % of the water reached the grid) is not modelled. A test that separates the models needs drops spanning flow and speed with the flow stated; no further public report was found that has them.
 
+
+## Chapter 22e: drift and drop height
+
+Plan: water_release/chap22e_drift_plan.json (commit 46b02ac; amendment f473f1c). Data: the per-drop appendix of the 2017 Gum-Thickener Study (tools/extract_gum_study.py -> gum_study_drops.json): a CDF S-2T, each drop with its measured flow, volume, speed, height, wind speed and direction, the share of the liquid recovered on the grid, and line lengths at every coverage level. Fit: 18 low-viscosity drops (water at dial 2, unthickened retardant at both dials). Test: the water drops at dial 2 x2 flow (dial 4), read only after the fit was committed (a1152d6). Drop 190, one of them, was shown on screen while the appendix layout was inspected; it was taken out of the test beforehand and is reported apart.
+
+Added to the frozen chapter 22d model: the landed volume f V with f = exp(-(m0 + m1 w) h / 100), and an across-track drift spread kappa w_cross h / 100 added in quadrature to the cloud width.
+
+Fitted: m0 = 0.130, m1 = 0.0122 per mph (about 12 % lost per 100 ft of height in still air), kappa = 0.49 (a few feet of extra width: drift spread is negligible against a 60-90 ft cloud). Recovery fit error 11 points RMS; line-length mean squared log error on the fit drops 0.46 (22d) -> 0.27.
+
+| test (5 water drops, 17 rows at 0.5-10 gal/100 sq ft) | RMS log error | within a factor of 2 |
+|---|---|---|
+| chapter 22d (no losses) | 0.66 | 82 % |
+| chapter 22e (losses and drift) | 0.41 | 89 % |
+
+| drop | recovered, measured | predicted |
+|---|---|---|
+| 101 | 37 % | 65 % |
+| 103 | 66 % | 67 % |
+| 134 | 73 % | 67 % |
+| 166 | 57 % | 65 % |
+| 183 | 77 % | 60 % |
+
+Pre-registered success needed a lower line-length error and the recovery within 15 points for at least 4 of 5 drops. The line-length error falls, but the recovery is within 15 points for only 3 of 5: **the test fails on its second criterion.** Recovery varies from drop to drop (37 % to 77 % here) far more than height and wind explain.
+
+| drop | height (ft) | wind (mph, deg off nose) | coverage | measured (ft) | 22d | 22e |
+|---|---|---|---|---|---|---|
+| 101 | 170 | 10, 60 | 0.5 | 825 | 930 | 756 |
+| 101 | 170 | 10, 60 | 1 | 638 | 726 | 535 |
+| 101 | 170 | 10, 60 | 2 | 315 | 397 | 171 |
+| 101 | 170 | 10, 60 | 3 | 75 | 151 | 41 |
+| 103 | 245 | 3, 30 | 0.5 | 863 | 968 | 789 |
+| 103 | 245 | 3, 30 | 1 | 578 | 744 | 546 |
+| 103 | 245 | 3, 30 | 2 | 278 | 370 | 156 |
+| 103 | 245 | 3, 30 | 3 | 75 | 124 | 34 |
+| 134 | 199 | 6, 45 | 0.5 | 840 | 975 | 796 |
+| 166 | 227 | 5, 60 | 0.5 | 758 | 993 | 796 |
+| 166 | 227 | 5, 60 | 1 | 585 | 734 | 497 |
+| 166 | 227 | 5, 60 | 2 | 278 | 292 | 90 |
+| 166 | 227 | 5, 60 | 3 | 0 | 77 | 14 |
+| 183 | 289 | 4, 40 | 0.5 | 810 | 947 | 740 |
+| 183 | 289 | 4, 40 | 1 | 608 | 731 | 490 |
+| 183 | 289 | 4, 40 | 2 | 398 | 375 | 116 |
+| 183 | 289 | 4, 40 | 3 | 105 | 130 | 23 |
+
+What the rows show: taking the lost share off the whole load fixes the long 0.5 and 1 gal/100 sq ft lines but cuts the 2-3 gal/100 sq ft lines by up to a factor of 3 (drop 183 at 2: 398 ft measured, 116 predicted, 375 without losses). Drop 101 lost 63 % of its water and still laid a long dense line. The missing liquid is not a uniform share of the cloud: it is mostly fine spray from the thin edges, which the grid misses or which drifts off, while the dense core lands. A loss that thins the fringe rather than the whole pattern is the next form to try; it needs a fresh test set.
+
+Drop 190 (seen, not in the test): RMS log error 22d 0.40, 22e 0.57; recovery 71 % measured, 68 % predicted.
+

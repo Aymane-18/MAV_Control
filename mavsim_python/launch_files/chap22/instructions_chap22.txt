@@ -96,3 +96,18 @@ Chapter 22d: cloud width and patchiness fitted together
     (one aircraft, one flow); the height effect at 1 gal/100 sq ft is missed.
   Files: water_release/chap22d_joint_plan.json, chap22d_model.json,
   airtanker_drop_tests_22d_test.json, chap22d_test.json
+
+Chapter 22e: drift and drop height
+  - tools/extract_gum_study.py reads the per-drop appendix of the 2017
+    Gum-Thickener Study (wind, height, recovered share, line lengths at every
+    level). tools/drift_ground_pattern.py adds a height- and wind-dependent
+    loss of liquid and a drift spread to the frozen 22d model.
+  - Fit on 18 low-viscosity drops: about 12 % of the load lost per 100 ft of
+    height; drift spread negligible. Test on 5 unseen water drops at double
+    flow: line-length error falls (RMS log 0.66 -> 0.41), but the recovered
+    share is predicted within 15 points for only 3 of 5 drops, so the
+    pre-registered check fails. Removing the loss from the whole load cuts the
+    dense core too much: the lost liquid is fringe spray, not a uniform share.
+  Run: python tools/drift_ground_pattern.py --fit / --test / --report
+  Files: water_release/chap22e_drift_plan.json, gum_study_drops.json,
+  chap22e_model.json, chap22e_test.json

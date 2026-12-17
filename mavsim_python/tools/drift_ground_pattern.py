@@ -7,6 +7,7 @@ drift_ground_pattern
     usage:
       python tools/drift_ground_pattern.py --fit     fit m0, m1, kappa on the fit drops; writes chap22e_model.json
       python tools/drift_ground_pattern.py --test    the one test on the test drops (after the fit is committed)
+      python tools/drift_ground_pattern.py --report  append the chapter 22e section to chap22_report.md
 """
 import sys, json
 from pathlib import Path
@@ -75,6 +76,8 @@ def main():
                             msle_22e=float(k.fun), msle_22d=float(np.mean(logerr(base, meas) ** 2)), msle_recovery_only=loss(0.0)))
         json.dump(out, open(WR / 'chap22e_model.json', 'w'), indent=1)
         print(json.dumps(out, indent=1))
+    elif '--report' in sys.argv:
+        report()
     elif '--test' in sys.argv:
         mdl = json.load(open(WR / 'chap22e_model.json'))
         test = [d for d in data if d['set'] == 'test']
@@ -101,6 +104,46 @@ def main():
         for name, r in res.items():
             print(name, r['scores'], [(x['drop'], x['measured'], round(x['predicted'])) for x in r['recovery']])
         print('recovery within 15 points:', n_ok, 'of', len(t['recovery']), ' success:', t['success'])
+
+
+
+def report():
+    mdl = json.load(open(WR / 'chap22e_model.json'))
+    res = json.load(open(WR / 'chap22e_test.json'))
+    t = res['test']; sn = res['drop 190 (seen, reported apart)']
+    L = ['', '## Chapter 22e: drift and drop height', '',
+         'Plan: water_release/chap22e_drift_plan.json (commit 46b02ac; amendment f473f1c). Data: the per-drop appendix of the 2017 '
+         'Gum-Thickener Study (tools/extract_gum_study.py -> gum_study_drops.json): a CDF S-2T, each drop with its measured flow, '
+         'volume, speed, height, wind speed and direction, the share of the liquid recovered on the grid, and line lengths at '
+         'every coverage level. Fit: 18 low-viscosity drops (water at dial 2, unthickened retardant at both dials). Test: the '
+         'water drops at dial 2 x2 flow (dial 4), read only after the fit was committed (a1152d6). Drop 190, one of them, was '
+         'shown on screen while the appendix layout was inspected; it was taken out of the test beforehand and is reported apart.', '',
+         'Added to the frozen chapter 22d model: the landed volume f V with f = exp(-(m0 + m1 w) h / 100), and an across-track '
+         'drift spread kappa w_cross h / 100 added in quadrature to the cloud width.', '',
+         f"Fitted: m0 = {mdl['m0']:.3f}, m1 = {mdl['m1']:.4f} per mph (about {100 * (1 - np.exp(-mdl['m0'])):.0f} % lost per 100 ft "
+         f"of height in still air), kappa = {mdl['kappa']:.2f} (a few feet of extra width: drift spread is negligible against a "
+         f"60-90 ft cloud). Recovery fit error {mdl['fit']['recovery_rms_points']:.0f} points RMS; line-length mean squared log "
+         f"error on the fit drops {mdl['fit']['msle_22d']:.2f} (22d) -> {mdl['fit']['msle_22e']:.2f}.", '',
+         '| test (5 water drops, 17 rows at 0.5-10 gal/100 sq ft) | RMS log error | within a factor of 2 |', '|---|---|---|',
+         f"| chapter 22d (no losses) | {t['scores']['22d']['rms_log']:.2f} | {100 * t['scores']['22d']['within2']:.0f} % |",
+         f"| chapter 22e (losses and drift) | {t['scores']['22e']['rms_log']:.2f} | {100 * t['scores']['22e']['within2']:.0f} % |", '',
+         '| drop | recovered, measured | predicted |', '|---|---|---|']
+    L += [f"| {r['drop']} | {r['measured']:.0f} % | {r['predicted']:.0f} % |" for r in t['recovery']]
+    L += ['', f"Pre-registered success needed a lower line-length error and the recovery within 15 points for at least 4 of 5 drops. "
+          f"The line-length error falls, but the recovery is within 15 points for only {t['recovery_within_15']} of 5: "
+          f"**the test fails on its second criterion.** Recovery varies from drop to drop (37 % to 77 % here) far more than height "
+          'and wind explain.', '',
+          '| drop | height (ft) | wind (mph, deg off nose) | coverage | measured (ft) | 22d | 22e |', '|---|---|---|---|---|---|---|']
+    L += [f"| {r['drop']} | {r['height']:.0f} | {r['wind']:.0f}, {r['dir']:.0f} | {r['coverage']:g} | {r['measured']:.0f} | {r['pred_22d']:.0f} | {r['pred_22e']:.0f} |"
+          for r in t['rows'] if r['coverage'] <= 3]
+    L += ['', 'What the rows show: taking the lost share off the whole load fixes the long 0.5 and 1 gal/100 sq ft lines but cuts the '
+          '2-3 gal/100 sq ft lines by up to a factor of 3 (drop 183 at 2: 398 ft measured, 116 predicted, 375 without losses). '
+          'Drop 101 lost 63 % of its water and still laid a long dense line. The missing liquid is not a uniform share of the '
+          'cloud: it is mostly fine spray from the thin edges, which the grid misses or which drifts off, while the dense core '
+          'lands. A loss that thins the fringe rather than the whole pattern is the next form to try; it needs a fresh test set.', '',
+          f"Drop 190 (seen, not in the test): RMS log error 22d {sn['scores']['22d']['rms_log']:.2f}, 22e {sn['scores']['22e']['rms_log']:.2f}; "
+          f"recovery {sn['recovery'][0]['measured']:.0f} % measured, {sn['recovery'][0]['predicted']:.0f} % predicted.", '']
+    open(WR / 'chap22_report.md', 'a').write('\n'.join(L) + '\n')
 
 
 if __name__ == '__main__':
