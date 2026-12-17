@@ -159,14 +159,28 @@ class Wake:
 
 def fly(pos, vel, r, w, rho_l=1000.0, wind=(0.0, 0.0), wake=None, height_m=0.0, dt=0.02,
         evaporate=True, T_a=293.15, RH=0.3, t0=0.0, max_steps=20000, record=None, frames=None,
-        x_rel=None, record_points=2500, crossing=None, solids=0.0, dt_late=None, y_stop=None):
+        x_rel=None, record_points=2500, crossing=None, solids=0.0, dt_late=None, y_stop=None, abl=None):
     """fly drops to the ground: drag, wind, an optional wake, and evaporation.
 
     Shared by the airtanker release (run) and the spray boom (spray_boom), so
     both use exactly the same drop physics. Arrays are modified in place.
+    abl (optional) switches on the atmospheric surface layer: a dict with
+    z_ref (height the wind was measured at, m) and z0 (roughness length, m).
+    The wind then follows a log profile and each drop feels turbulence
+    (chap24c_plan.json). Without it the wind is uniform and steady.
     Returns pos, vel, r, w, a mask of the drops that landed, and the clock."""
     n = len(r)
     wind3 = np.array([wind[0], wind[1], 0.0])
+    w_ref = float(np.hypot(wind[0], wind[1]))
+    turb = abl is not None and w_ref > 1e-6
+    if turb:
+        z0, z_ref = abl['z0'], abl['z_ref']
+        ln_ref = np.log((z_ref + z0) / z0)
+        u_star = 0.4 * w_ref / ln_ref
+        e_a = wind3 / w_ref; e_c = np.array([-e_a[1], e_a[0], 0.0])
+        sig = u_star * np.array(abl.get('sigma_over_ustar', (2.4, 1.9, 1.25)))
+        rng_t = np.random.default_rng(abl.get('seed', 7))
+        fl = rng_t.standard_normal((n, 3)) * sig          # fluctuation along wind, across, vertical
     T_wb = wet_bulb(T_a, RH)
     if crossing is not None:
         # where and with how much liquid each drop first passes the plane
@@ -184,7 +198,17 @@ def fly(pos, vel, r, w, rho_l=1000.0, wind=(0.0, 0.0), wake=None, height_m=0.0, 
         if dt_late is not None and t_fly - t0 > 5.0:
             dt = dt_late
         idx = np.flatnonzero(alive)
-        air = np.broadcast_to(wind3, (len(idx), 3))
+        if turb:
+            zz = np.maximum(pos[idx, 2], 0.0)
+            air = wind3[None, :] * (np.log((zz + z0) / z0) / ln_ref)[:, None]
+            slip = np.linalg.norm(vel[idx] - air, axis=1)
+            TL = 0.5 * np.maximum(zz, 0.1) / sig[2] / np.sqrt(1 + (1.5 * slip / sig[2]) ** 2)
+            a_ = np.exp(-dt / TL)[:, None]
+            fl[idx] = a_ * fl[idx] + np.sqrt(1 - a_ ** 2) * sig * rng_t.standard_normal((len(idx), 3))
+            air = air + fl[idx, 0:1] * e_a + fl[idx, 1:2] * e_c
+            air[:, 2] += fl[idx, 2]
+        else:
+            air = np.broadcast_to(wind3, (len(idx), 3))
         if wake is not None:
             air = air + wake.velocity(pos[idx, 0], pos[idx, 1], pos[idx, 2], t_fly, height_m,
                                       None if x_rel is None else x_rel[idx])
@@ -225,7 +249,7 @@ def fly(pos, vel, r, w, rho_l=1000.0, wind=(0.0, 0.0), wake=None, height_m=0.0, 
 def run(volume_m3, q_m3s, U, height_m, rho_l=1000.0, sigma=0.072, wind=(0.0, 0.0),
         T_a=293.15, RH=0.3, n_drops=4000, slice_s=0.05, dt=0.02, seed=1, evaporate=True,
         head_m=TANK_HEAD_M, history=False, mass='slice', wake=None, record=None, modes=None,
-        record_points=2500):
+        record_points=2500, abl=None):
     """one drop, from the tank to the ground.
 
     The aircraft flies along +x at U (m/s); wind is (x, y) m/s; height is the
@@ -288,7 +312,7 @@ def run(volume_m3, q_m3s, U, height_m, rho_l=1000.0, sigma=0.072, wind=(0.0, 0.0
     pos = np.column_stack((p[0] + x_off, p[1] + y, np.full(n, p[2])))
     vel = np.tile(v, (n, 1)); vel[:, 1] += (y / R_b) * dRdt
     # --- stage 4: flight
-    pos, vel, r, w, keep, t_fly = fly(pos, vel, r, w, rho_l=rho_l, wind=wind, wake=wake, height_m=height_m,
+    pos, vel, r, w, keep, t_fly = fly(pos, vel, r, w, rho_l=rho_l, wind=wind, wake=wake, height_m=height_m, abl=abl,
                                       dt=dt, evaporate=evaporate, T_a=T_a, RH=RH, t0=float(t),
                                       record=record, frames=frames, x_rel=x_off,
                                       record_points=record_points)

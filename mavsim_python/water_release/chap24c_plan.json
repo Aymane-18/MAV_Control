@@ -1,0 +1,26 @@
+{
+ "title": "Chapter 24c: a wind profile and turbulence in the drop flight, and a re-test of chapters 23 and 24",
+ "honesty_note": "Every dataset used here has already been looked at, and the failures of 24b are what prompted this change. So this is not a blind test. To keep it meaningful: the formulation and every constant below are standard surface-layer results fixed here before any run with them; nothing is adjusted afterwards; the pass marks are the original ones, unchanged; and all results are reported whether better or worse, including any earlier pass that turns into a fail.",
+ "formulation": {
+  "mean_wind": "logarithmic profile, U(z) = U_ref ln((z + z0)/z0) / ln((z_ref + z0)/z0); the stated wind speed is taken at the height it was measured",
+  "friction_velocity": "u* = 0.4 U_ref / ln((z_ref + z0)/z0)",
+  "turbulence": "neutral surface layer: velocity standard deviations 2.4 u* along the wind, 1.9 u* across it, 1.25 u* vertical (Panofsky & Dutton 1984), constant with height",
+  "time_scale": "Lagrangian time scale T_L = 0.5 z / sigma_w, with z not below 0.1 m",
+  "heavy_drops": "a drop falling through the eddies sees them for a shorter time (Csanady 1963): T_L is divided by sqrt(1 + (1.5 s / sigma_w)^2), s the drop's speed relative to the air",
+  "how": "each drop carries its own air-velocity fluctuation, an Ornstein-Uhlenbeck process updated exactly over each time step and started from its stationary distribution; the drop feels it through the same drag law as before. With sigma constant in height no drift correction is needed",
+  "not_included": "atmospheric stability (all cases treated as neutral), turbulence made by the aircraft itself beyond the existing vortex pair, the canopy"
+ },
+ "inputs_declared": {
+  "fritz2011": "wind taken at 2 m (the paper's height is not in the transcription; assumption); z0 = 0.03 m (20 cm cotton)",
+  "sdtf": "wind at 3 m (Hewitt et al. 2002); z0 = 0.015 m (mown grass, 10-15 cm)",
+  "martin_latheef2024": "wind at 2 m (stated); z0 = 0.03 m (cotton field)",
+  "usfs_drop_tests_chapter23": "wind taken at 2 m (not stated in the transcribed tables; assumption); z0 = 0.01 m (open ground)",
+  "sensitivity": "z0 three times larger and three times smaller, for every study; for chapter 23 also the wind taken at 6 m"
+ },
+ "re_tests": [
+  "24a (tools/test_spray_field.py --abl): the two reductions against the same bands",
+  "24b (tools/test_spray_field_b.py --abl): the same five pass marks",
+  "23.1 (tools/test_cloud_model.py with the profile and turbulence): RMS log error and share within a factor 2 on 5 ft cells, and recovery, against the values without them (0.402, 92 %, 17.0 points)"
+ ],
+ "reading": "If the 24b failures shrink without 24a or 23.1 getting worse, the hypothesis in the report is supported. If they do not shrink, it is wrong and something else is missing."
+}

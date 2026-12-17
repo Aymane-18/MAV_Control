@@ -26,13 +26,13 @@ logerr = D.logerr
 NDROPS = 3000 if '--quick' in sys.argv else 100000   # converged: see the convergence check in chap23_cloud_results.json
 
 
-def predict(d, seed=1, n=NDROPS, mass='slice'):
+def predict(d, seed=1, n=NDROPS, mass='slice', abl=None):
     """the cloud model for one gum-study drop record"""
     w = d['wind_mph'] * 0.44704
     th = np.radians(d['wind_dir_deg'])                  # degrees clockwise off the nose, blowing from
     wind = (-w * np.cos(th), -w * np.sin(th))
     return run(d['volume_gal'] * GAL, d['flow_gps'] * GAL, d['speed_kn'] * KNOT, d['height_ft'] * FT,
-               rho_l=1000.0, sigma=0.072, wind=wind, T_a=293.15, RH=0.3, n_drops=n, seed=seed, history=True, mass=mass)
+               rho_l=1000.0, sigma=0.072, wind=wind, T_a=293.15, RH=0.3, n_drops=n, seed=seed, history=True, mass=mass, abl=abl)
 
 
 def main():

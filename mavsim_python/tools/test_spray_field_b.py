@@ -29,11 +29,11 @@ YE = np.arange(-420.0, 40.0001, 0.5)             # across-track bins; downwind i
 YM = 0.5 * (YE[:-1] + YE[1:])
 
 
-def one(U, height, span, mass, boom, n_noz, P_kPa, defl, flow, spec, wind, temp_C, RH_pct, solids, wake=True, seed=1):
+def one(U, height, span, mass, boom, n_noz, P_kPa, defl, flow, spec, wind, temp_C, RH_pct, solids, wake=True, seed=1, abl=None):
     """one pass on y = 0; returns the landing density across track, 1/m of the applied tracer"""
     r = spray(U=U, height_m=height, n_nozzles=n_noz, span_m=boom * span, P_pa=P_kPa * 1e3, deflection_deg=defl,
               pass_length_m=LEN, spectrum=spec, wind=(0.0, -wind), T_a=273.15 + temp_C, RH=RH_pct / 100.0, n_drops=N,
-              wake=Wake(span, mass, U) if wake else None, flow_m3s=flow, seed=seed, solids=solids, dt_late=0.1, y_stop=-400.0)
+              wake=Wake(span, mass, U) if wake else None, flow_m3s=flow, seed=seed, solids=solids, dt_late=0.1, y_stop=-400.0, abl=abl)
     applied = flow / U * (BAND[1] - BAND[0])
     band = (r['x'] >= BAND[0]) & (r['x'] < BAND[1])
     h, _ = np.histogram(r['y'][band], YE, weights=r['w_tracer'][band])
