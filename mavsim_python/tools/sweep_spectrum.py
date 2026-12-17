@@ -87,6 +87,8 @@ def main():
         modes = spectra()[label]
         out = evaluate(drops, modes, N_FINAL)
         res.setdefault('final', {})[label] = out
+        res['passes'] = sorted({k for k, v in res.get('final', {}).items() if v['rms_log_5'] <= 0.60}
+                               & set(res.get('shortlist', [])))
         json.dump(res, open(WR / 'chap23c_spectrum.json', 'w'), indent=1)
         print(label, 'at', N_FINAL, {k: round(v, 3) for k, v in out.items() if k != 'recoveries'})
         return
@@ -97,11 +99,14 @@ def main():
         print(f"{label:26s} bracketed {s['bracketed']:2d}/24  width {s['mean_width_ft']:4.0f} ft  "
               f"bias all {s['recovery_all_bias']:+5.1f} grid {s['recovery_grid_bias']:+5.1f}  "
               f"rms log 5ft {s['rms_log_5']:.2f} 15ft {s['rms_log_15']:.2f}", flush=True)
-    passes = [k for k, s in res.items() if s['bracketed'] >= 18 and s['rms_log_5'] <= 0.60]
+    # the sweep's own 5 ft line lengths are under-sampled (the plan reruns
+    # survivors at 100 000 before judging them), so shortlist on bracketing
+    # only and apply the line-length half of the pass mark in --final
+    shortlist = [k for k, s in res.items() if s['bracketed'] >= 18]
     json.dump(dict(plan='water_release/chap23c_spectrum_plan.json', n_simulated=N,
-                   pass_mark='bracketed >= 18/24 and RMS log (5 ft) <= 0.60',
-                   passes=passes, sweep=res), open(WR / 'chap23c_spectrum.json', 'w'), indent=1)
-    print('\npass the mark:', passes if passes else 'none')
+                   pass_mark='bracketed >= 18/24 (here) and RMS log (5 ft) <= 0.60 at 100 000 drops (--final)',
+                   shortlist=shortlist, passes=[], sweep=res), open(WR / 'chap23c_spectrum.json', 'w'), indent=1)
+    print('\nshortlist (bracketing):', shortlist if shortlist else 'none')
 
 
 if __name__ == '__main__':
