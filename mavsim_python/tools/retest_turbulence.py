@@ -17,7 +17,7 @@ sys.path.insert(0, os.fspath(ROOT)); sys.path.insert(0, os.fspath(ROOT / 'tools'
 argv = list(sys.argv)
 ONLY = argv[argv.index('--only') + 1].split(',') if '--only' in argv else ['24a', '24b', '23']
 QUICK = '--quick' in argv
-sys.argv = [argv[0]] + (['--quick'] if QUICK else []) + ['--report']      # the imported tests read sys.argv
+sys.argv = [argv[0]] + (['--quick'] if QUICK else [])      # the imported tests read sys.argv
 import test_spray_field as TA
 import test_spray_field_b as TB
 import test_cloud_model as TC
@@ -42,8 +42,8 @@ def job_c(kw):
 TC_LEV = [0.5, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
 
-def any_job(j):
-    return dict(a=job_a, b=job_b, c=job_c)[j['kind']](j['kw'])
+def any_job(kind, kw):
+    return dict(a=job_a, b=job_b, c=job_c)[kind](kw)
 
 
 def main():
