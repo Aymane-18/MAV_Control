@@ -1,0 +1,63 @@
+MAV_Control: how the later chapters fit together
+================================================
+Chapters 2-17 follow Beard & McLain. Chapters 18 onward are built on real
+data, and each one is tested against measurements that were set aside before
+the model was fitted or frozen. This file says what each later chapter does
+and why it comes where it does.
+
+Done
+----
+18  Flight data: importing and replaying a real fixed-wing log (IDF_DS).
+19  System identification: a Ranger 2400 model and a rebuilt INAV autopilot,
+    identified on some laps and validated on withheld ones.
+20  Spray nozzles: flow and reaction force of a nozzle, against the digitised
+    Yamauchi (2023) rig measurements.
+21  Coupled release: the tank, the nozzle and the airframe together, in the
+    closed loop, as a simulation study.
+22  Where the water lands (empirical): models of the airtanker ground pattern
+    fitted to USDA Forest Service drop-test tables and the per-drop contour
+    maps read out of those reports. Includes patchiness (22c), a joint fit of
+    cloud width and patchiness (22d), and the loss of liquid with height and
+    wind (22e, 22f).
+    Result: a fitted model that reaches 90 % of rows within a factor of 2,
+    and a clear statement of what fitting alone cannot do.
+23  Predicting the cloud (physics): the same patterns predicted from
+    published physics, with nothing fitted to drop tests.
+      23.1 release, breakup, drop flight, landing. Beats the fitted model.
+      23.2 the wake and the finite test grid: both too small to explain how
+           much of a load goes missing.
+      23.3 what drop-size spectrum would be needed, as a diagnostic.
+    Depends on chapter 22 only for its test data and its baseline.
+
+Next
+----
+24  Agricultural application (planned).
+    Why here: chapters 22 and 23 leave one thing unresolved, the fine-droplet
+    fraction, and agriculture is where that fraction is actually measured.
+    Spray drift is regulated, so droplet-spectra standards and field drift
+    datasets exist in a way they do not for firefighting drops.
+    What changes: only the release stage. The drop flight, evaporation, drag
+    and wake of chapter 23 carry over unchanged; the cascading load is
+    replaced by a boom of nozzles, which chapter 20 already modelled.
+    What it should answer: swath width and uniformity, how much lands off
+    target, and whether a spectrum that fits agricultural drift data also
+    fits the firefighting drops of chapters 22 and 23. If one spectrum fits
+    both, that is a strong result; if not, that is worth knowing too.
+    The aircraft are already shared: the Thrush and Dromader in the chapter
+    22 reports are agricultural sprayers converted for fire work.
+
+Held over
+---------
+25  Multi-aircraft firefighting mission: several aircraft coordinating drops
+    on a spreading fire. It was considered for chapter 23 and moved back
+    deliberately: it is a planning and coordination chapter that needs a
+    trustworthy single-drop model underneath it, which is what 22, 23 and 24
+    are for. Doing it earlier would have meant coordinating drops whose
+    footprint we could not predict.
+
+How these chapters are kept honest
+----------------------------------
+Each one freezes its plan in a commit before the data it will be judged on is
+opened, and reports the pre-registered pass mark whether it is met or not.
+Several of these chapters record a failure (22b, 22e, 23.2) or a correction
+to an earlier claim (23.1); those are part of the result, not footnotes.

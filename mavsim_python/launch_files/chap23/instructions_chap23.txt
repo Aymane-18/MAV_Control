@@ -49,8 +49,11 @@ baseline to beat.
   Run: python tools/test_wake.py [--quick] ; then --report
   Files: water_release/chap23_wake_plan.json, chap23_results.json
 
-Later chapters
-  - A multi-aircraft firefighting mission (several aircraft coordinating
-    drops on a spreading fire) was considered for this chapter and is held
-    over: it needs the drop model of chapters 22 and 23 as its building
-    block, which is what these two chapters have just built and tested.
+Later chapters: see launch_files/ROADMAP.txt
+  - Chapter 24 (next): agricultural application. Only the release stage
+    changes (a spray boom instead of a cascading load); the drop flight of
+    this chapter carries over. It is the natural next step because the one
+    thing 23.2 and 23.3 cannot pin down, the fine-droplet fraction, is
+    exactly what agricultural drift testing measures.
+  - Chapter 25 (held over): a multi-aircraft firefighting mission. It needs a
+    trustworthy single-drop model underneath it, which is what 22-24 build.

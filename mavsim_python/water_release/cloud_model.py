@@ -64,13 +64,24 @@ def breakup_time(U, r0, sigma, rho_l):
     return t_star * r0 / (U * np.sqrt(RHO_A / rho_l)), We, B
 
 
-def sample_radii(n, rng):
-    """drop radii (m): equal volume shares of the three Legendre modes"""
-    out = []
-    for i, (_, k, r_mean) in enumerate(MODES):
-        m = n // len(MODES) + (1 if i < n % len(MODES) else 0)
-        out.append(rng.gamma(k, r_mean / k, m))
-    return np.concatenate(out)
+def sample_radii(n, rng, modes=None):
+    """drop radii (m) and the share of VOLUME each drop carries.
+
+    modes is a sequence of (name, k, mean radius in m) or
+    (name, k, mean radius, volume fraction). Without fractions the modes split
+    the volume equally, as in chapter 23.1; chapter 23.3 sweeps both."""
+    modes = MODES if modes is None else modes
+    fr = np.array([(m[3] if len(m) > 3 else 1.0 / len(modes)) for m in modes], float)
+    fr = fr / fr.sum()
+    radii, weight = [], []
+    for i, m in enumerate(modes):
+        k, r_mean = m[1], m[2]
+        cnt = max(1, n // len(modes) + (1 if i < n % len(modes) else 0))
+        r = rng.gamma(k, r_mean / k, cnt)
+        radii.append(r)
+        w = r ** 3                                  # within a mode, volume goes as r^3
+        weight.append(fr[i] * w / w.sum())          # between modes, as the given fractions
+    return np.concatenate(radii), np.concatenate(weight)
 
 
 def drag_coeff(Re):
@@ -139,7 +150,7 @@ class Wake:
 
 def run(volume_m3, q_m3s, U, height_m, rho_l=1000.0, sigma=0.072, wind=(0.0, 0.0),
         T_a=293.15, RH=0.3, n_drops=4000, slice_s=0.05, dt=0.02, seed=1, evaporate=True,
-        head_m=TANK_HEAD_M, history=False, mass='slice', wake=None, record=None):
+        head_m=TANK_HEAD_M, history=False, mass='slice', wake=None, record=None, modes=None):
     """one drop, from the tank to the ground.
 
     The aircraft flies along +x at U (m/s); wind is (x, y) m/s; height is the
@@ -192,13 +203,13 @@ def run(volume_m3, q_m3s, U, height_m, rho_l=1000.0, sigma=0.072, wind=(0.0, 0.0
                     release_s=float(T), history=hist, frames=frames)
     # --- stage 3: drops, all slices at once
     n = per_slice * n_slices
-    r = sample_radii(n, rng)
+    r, vshare = sample_radii(n, rng, modes)
     y = (rng.random(n) * 2 - 1) * R_b
     x_off = np.repeat(U * (np.arange(n_slices) + 0.5) * T / n_slices, per_slice)
     w = np.empty(n)
     for i in range(n_slices):
         s_ = slice(i * per_slice, (i + 1) * per_slice)
-        w[s_] = r[s_] ** 3 / np.sum(r[s_] ** 3) * vol_slice
+        w[s_] = vshare[s_] / vshare[s_].sum() * vol_slice
     pos = np.column_stack((p[0] + x_off, p[1] + y, np.full(n, p[2])))
     vel = np.tile(v, (n, 1)); vel[:, 1] += (y / R_b) * dRdt
     # --- stage 4: flight
