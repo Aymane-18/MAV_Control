@@ -21,5 +21,16 @@
   "absolute in-swath, downwind and tower percentages against the field values, with the recovery caveat",
   "sensitivity: no wake; boom 0.65 and 0.85 of span; mass 2,500 and 3,500 kg"
  ],
- "sampling": "200,000 simulated drops per run"
+ "sampling": "200,000 simulated drops per run",
+ "amendment_1": {
+  "when": "after a first low-resolution run (20,000 drops) and before the full run. That run was seen with the outcomes in view, so this is declared as a correction of a mismatch between model and measurement, not as part of the frozen plan.",
+  "what_the_quick_run_showed": "the model caught nothing on the 50 m tower in any run: its fine drops evaporated completely within about 15 m",
+  "the_mismatch": "the study measures a fluorescent dye, not water, and the spray held 0.25 % v/v of a non-volatile adjuvant. A real drop shrinks to a residue that keeps drifting and still carries all of its dye; the model was removing the drop and its share of the liquid",
+  "correction": [
+   "evaporation stops at the non-volatile core: radius r0 x (0.0025)^(1/3), from the tank mix stated in the paper",
+   "deposits and the tower catch count the dye each drop started with (its initial volume), not the water left in it"
+  ],
+  "numerical": "so that residues can be followed downwind at reasonable cost: time step 0.02 s for the first 5 s of each drop, 0.1 s after; drops are dropped from the calculation 300 m downwind",
+  "unchanged": "the pass mark, the drop-size distribution, the aircraft assumptions and the sensitivity runs"
+ }
 }

@@ -159,7 +159,7 @@ class Wake:
 
 def fly(pos, vel, r, w, rho_l=1000.0, wind=(0.0, 0.0), wake=None, height_m=0.0, dt=0.02,
         evaporate=True, T_a=293.15, RH=0.3, t0=0.0, max_steps=20000, record=None, frames=None,
-        x_rel=None, record_points=2500):
+        x_rel=None, record_points=2500, crossing=None, solids=0.0, dt_late=None, y_stop=None):
     """fly drops to the ground: drag, wind, an optional wake, and evaporation.
 
     Shared by the airtanker release (run) and the spray boom (spray_boom), so
@@ -168,10 +168,21 @@ def fly(pos, vel, r, w, rho_l=1000.0, wind=(0.0, 0.0), wake=None, height_m=0.0, 
     n = len(r)
     wind3 = np.array([wind[0], wind[1], 0.0])
     T_wb = wet_bulb(T_a, RH)
+    if crossing is not None:
+        # where and with how much liquid each drop first passes the plane
+        # y = crossing['y'] (going towards -y): what a drift tower would catch
+        crossing['x'] = np.full(n, np.nan); crossing['z'] = np.full(n, np.nan); crossing['w'] = np.zeros(n)
     alive = np.ones(n, bool)
     steps = 0
     t_fly = float(t0)
+    dt0 = dt
+    # a drop carrying a non-volatile fraction (solids, by volume) cannot shrink
+    # below its residue; such drops are never removed for being small
+    r_core = r * solids ** (1.0 / 3.0) if solids > 0 else None
+    r_dead = 0.0 if solids > 0 else 2e-5
     while alive.any() and steps < max_steps:
+        if dt_late is not None and t_fly - t0 > 5.0:
+            dt = dt_late
         idx = np.flatnonzero(alive)
         air = np.broadcast_to(wind3, (len(idx), 3))
         if wake is not None:
@@ -182,21 +193,33 @@ def fly(pos, vel, r, w, rho_l=1000.0, wind=(0.0, 0.0), wake=None, height_m=0.0, 
         Re = 2 * r[idx] * RHO_A * sp / MU_A
         kk = 3 * drag_coeff(Re) * RHO_A * sp / (8 * rho_l * r[idx])
         vel[idx] = (vel[idx] - np.array([0, 0, G]) * dt + (kk * dt)[:, None] * air) / (1 + kk * dt)[:, None]
+        y_before = pos[idx, 1].copy()
         pos[idx] += vel[idx] * dt
         t_fly += dt
+        if crossing is not None:
+            hit = (y_before > crossing['y']) & (pos[idx, 1] <= crossing['y']) & (pos[idx, 2] > 0)
+            if hit.any():
+                j = idx[hit]
+                crossing['x'][j] = pos[j, 0]; crossing['z'][j] = pos[j, 2]; crossing['w'][j] = w[j]
         if evaporate:
             dm = 2 * np.pi * (2 * r[idx]) * D_V * sherwood(Re) * (rho_vs(T_wb) - RH * rho_vs(T_a))
             m = 4 / 3 * np.pi * r[idx] ** 3 * rho_l - np.maximum(dm, 0.0) * dt
             new_r = np.cbrt(np.maximum(m, 0.0) * 3 / (4 * np.pi * rho_l))
+            if r_core is not None:
+                new_r = np.maximum(new_r, r_core[idx])
             w[idx] *= (new_r / np.maximum(r[idx], 1e-12)) ** 3
             r[idx] = new_r
-        alive[idx[(pos[idx, 2] <= 0) | (r[idx] < 2e-5)]] = False
+        gone = (pos[idx, 2] <= 0) | (r[idx] < r_dead)
+        if y_stop is not None:
+            gone |= pos[idx, 1] < y_stop
+        alive[idx[gone]] = False
         steps += 1
         if record and frames is not None and steps % record == 0 and len(frames) < 2000:
             sub = np.arange(0, n, max(1, n // record_points))
             frames.append(dict(t=float(t_fly), phase='drops', pos=pos[sub].copy(),
                                r=r[sub].copy(), alive=alive[sub].copy(), index=sub))
-    return pos, vel, r, w, (r >= 2e-5) & (pos[:, 2] <= 0), t_fly
+    dt = dt0
+    return pos, vel, r, w, (r >= r_dead) & (pos[:, 2] <= 0), t_fly
 
 
 def run(volume_m3, q_m3s, U, height_m, rho_l=1000.0, sigma=0.072, wind=(0.0, 0.0),

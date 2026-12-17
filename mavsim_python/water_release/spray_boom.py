@@ -46,11 +46,28 @@ def orifice_flow(P_pa, area_m2, Cd=0.8, rho_l=1000.0):
     return Cd * area_m2 * v, v
 
 
+def rosin_rammler(Dv10, Dv90):
+    """the Rosin-Rammler volume distribution through two measured percentiles (diameters, m)"""
+    q = np.log(np.log(1 / 0.1) / np.log(1 / 0.9)) / np.log(Dv90 / Dv10)
+    X = Dv90 / np.log(10.0) ** (1 / q)
+    return dict(kind='rosin_rammler', X=float(X), q=float(q),
+                Dv50=float(X * np.log(2.0) ** (1 / q)), Dv10=float(Dv10), Dv90=float(Dv90))
+
+
+def rr_volume_below(spec, d):
+    return float(1 - np.exp(-(d / spec['X']) ** spec['q']))
+
+
 def sample_spectrum(n, rng, spec=None):
     """drop radii (m) and the share of volume each carries"""
     spec = DEFAULT_SPECTRUM if spec is None else spec
+    if spec.get('kind', 'gamma') == 'rosin_rammler':
+        # diameters drawn from the VOLUME distribution 1 - exp(-(d/X)^q), so every
+        # simulated drop carries the same share of the liquid (no heavy-tail noise)
+        d = spec['X'] * (-np.log(1.0 - rng.random(n))) ** (1.0 / spec['q'])
+        return np.maximum(d, 5e-6) / 2, np.full(n, 1.0 / n)
     if spec.get('kind', 'gamma') != 'gamma':
-        raise ValueError('only gamma spectra are implemented; supply k and r_mean')
+        raise ValueError('spectrum kind must be gamma or rosin_rammler')
     r = rng.gamma(spec['k'], spec['r_mean'] / spec['k'], n)
     w = r ** 3
     return r, w / w.sum()
@@ -60,7 +77,7 @@ def spray(U, height_m, n_nozzles=40, span_m=14.0, P_pa=2.0e5, orifice_m=1.9e-3, 
           deflection_deg=0.0, pass_length_m=400.0, spectrum=None, rho_l=1000.0,
           wind=(0.0, 0.0), T_a=293.15, RH=0.5, n_drops=60000, dt=0.02, seed=1,
           evaporate=True, wake=None, dt_release=0.05, record=None, y_offset=0.0,
-          record_points=2500):
+          record_points=2500, flow_m3s=None, crossing_y=None, solids=0.0, dt_late=None, y_stop=None):
     """one spray pass. The aircraft flies along +x at U, height_m above the crop.
 
     Returns the landed drops (x, y, mass share), the applied volume, and what
@@ -68,7 +85,7 @@ def spray(U, height_m, n_nozzles=40, span_m=14.0, P_pa=2.0e5, orifice_m=1.9e-3, 
     rng = np.random.default_rng(seed)
     A = np.pi * orifice_m ** 2 / 4
     q1, v_jet = orifice_flow(P_pa, A, Cd, rho_l)
-    q_total = q1 * n_nozzles                       # m3/s off the whole boom
+    q_total = q1 * n_nozzles if flow_m3s is None else flow_m3s   # m3/s off the whole boom
     T = pass_length_m / U
     volume = q_total * T
     n_steps = max(1, int(round(T / dt_release)))
@@ -91,11 +108,13 @@ def spray(U, height_m, n_nozzles=40, span_m=14.0, P_pa=2.0e5, orifice_m=1.9e-3, 
     for i in range(n_steps):
         s_ = slice(i * per_step, (i + 1) * per_step)
         w[s_] = vshare[s_] / vshare[s_].sum() * (volume / n_steps)
+    w_start = w.copy()                             # what each drop carried at the nozzle (the tracer)
     frames = [] if record else None
-    pos, vel, r, w, keep, _ = fly(pos, vel, r, w, rho_l=rho_l, wind=wind, wake=wake,
+    crossing = dict(y=crossing_y) if crossing_y is not None else None
+    pos, vel, r, w, keep, _ = fly(pos, vel, r, w, rho_l=rho_l, wind=wind, wake=wake, crossing=crossing,
                                   height_m=height_m, dt=dt, evaporate=evaporate, T_a=T_a, RH=RH,
                                   record=record, frames=frames, x_rel=x.copy(),
-                                  record_points=record_points)
+                                  record_points=record_points, solids=solids, dt_late=dt_late, y_stop=y_stop)
     pos[:, 1] += y_offset
     if frames:
         for f in frames:
@@ -106,7 +125,8 @@ def spray(U, height_m, n_nozzles=40, span_m=14.0, P_pa=2.0e5, orifice_m=1.9e-3, 
                 rate_l_per_ha=float(1e3 * volume / (pass_length_m * span_m / HECTARE)),
                 spectrum=DEFAULT_SPECTRUM if spectrum is None else spectrum, frames=frames,
                 span_m=span_m, height_m=height_m, U=U, n_total=n, per_step=per_step,
-                dt_release=dt_release, t_release=t_rel)
+                dt_release=dt_release, t_release=t_rel, crossing=crossing,
+                w_tracer=w_start[keep], w_start=w_start)
 
 
 def swath_profile(res, dy_m=1.0, trim_m=50.0):
