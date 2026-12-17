@@ -1,0 +1,94 @@
+{
+ "table_definition": {
+  "cases": [
+   {
+    "report": "0057-2850-MTDC",
+    "page": 4,
+    "coverage": 0.5,
+    "table": 2455,
+    "T": 2255.0,
+    "R": 1605.0,
+    "why": "Air Crane water map at 75 gal/s; the 0.5 and 1.0 rows are at 75 gal/s"
+   },
+   {
+    "report": "0057-2850-MTDC",
+    "page": 4,
+    "coverage": 1.0,
+    "table": 2112,
+    "T": 680.0,
+    "R": 265.0,
+    "why": "Air Crane water map at 75 gal/s; the 0.5 and 1.0 rows are at 75 gal/s"
+   },
+   {
+    "report": "0057-2834-MTDC",
+    "page": 4,
+    "coverage": 0.5,
+    "table": 366,
+    "T": 335.0,
+    "R": 335.0,
+    "why": "Dromader Melex map at 80 ft; these rows are at 80 ft"
+   },
+   {
+    "report": "0057-2834-MTDC",
+    "page": 4,
+    "coverage": 2.0,
+    "table": 266,
+    "T": 200.0,
+    "R": 95.0,
+    "why": "Dromader Melex map at 80 ft; these rows are at 80 ft"
+   },
+   {
+    "report": "0057-2834-MTDC",
+    "page": 4,
+    "coverage": 4.0,
+    "table": 223,
+    "T": 0.0,
+    "R": 0.0,
+    "why": "Dromader Melex map at 80 ft; these rows are at 80 ft"
+   },
+   {
+    "report": "0057-2852-MTDC",
+    "page": 3,
+    "coverage": 0.5,
+    "table": 1604,
+    "T": 1715.0,
+    "R": 1715.0,
+    "why": "Snow map at setting 0.5; these rows are at the lowest flow (77 gal/s), assumed to be setting 0.5"
+   },
+   {
+    "report": "0057-2852-MTDC",
+    "page": 3,
+    "coverage": 1.0,
+    "table": 1075,
+    "T": 355.0,
+    "R": 85.0,
+    "why": "Snow map at setting 0.5; these rows are at the lowest flow (77 gal/s), assumed to be setting 0.5"
+   }
+  ],
+  "median_abs_ln_T": 0.2732933349996813,
+  "median_abs_ln_R": 0.9664405155596265,
+  "use": "T"
+ },
+ "table_rows": {
+  "chapter 22 rows (44) smooth": {
+   "median_rel": 0.3510965567986667,
+   "within2": 0.7804878048780488,
+   "rms_log": 0.6399563515761683
+  },
+  "chapter 22 rows (44) patchy": {
+   "median_rel": 0.43758644536652835,
+   "within2": 0.6829268292682927,
+   "rms_log": 1.1145155809203162
+  },
+  "unseen rows (31) smooth": {
+   "median_rel": 1.0,
+   "within2": 0.5161290322580645,
+   "rms_log": 2.188253991869329
+  },
+  "unseen rows (31) patchy": {
+   "median_rel": 0.5310871183916605,
+   "within2": 0.8064516129032258,
+   "rms_log": 1.0643546586588122
+  }
+ }
+}

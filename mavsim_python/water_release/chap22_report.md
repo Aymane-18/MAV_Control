@@ -140,3 +140,62 @@ Test: 31 rows from Aero Union SP-2H (0057-2849-MTDC), Siller S-61N, 1000-gal Gri
   identify it. The Forest Service "drop-test data books" hold the per-drop data but are not online.
 - Status: the chapter 22 transport model is a documented baseline with known limits, not a validated predictor of where
   water lands, for airtankers or for a small UAV.
+
+## Chapter 22c: patchiness, measured on the per-drop maps
+
+The tables give one number per coverage level, so they cannot show whether a drop lands as one cloud or as patches. Every report also prints per-drop contour maps. Those were read out of the PDFs (tools/extract_drop_patterns.py: axes calibrated from their tick labels, contour lines drawn from their vector paths, label gaps closed, nesting depth counted), giving 63 maps from 17 reports. The plan (water_release/chap22c_patchiness_plan.json, frozen in commit 98c50d3 before any statistic was computed) keeps measured maps whose contours read as closed (36 of 56; 20 failed the enclosure check, mostly coarse helicopter-bucket maps with open contours) and holds out the four chap22b test reports.
+
+### What the maps show
+
+| coverage level | maps reaching it | median pieces N | share broken into pieces | median longest piece / total (F) |
+|---|---|---|---|---|
+| 0.5 | 35 | 1 | 9 % | 1.00 |
+| 1 | 34 | 2 | 71 % | 0.91 |
+| 2 | 28 | 4 | 86 % | 0.46 |
+| 3 | 19 | 4 | 95 % | 0.50 |
+| 4 | 6 | 3 | 100 % | 0.61 |
+
+The outer 0.5 contour is nearly always one piece; from 1 gal/100 sq ft up most drops are broken along the track, and at 2-3 gal/100 sq ft the longest unbroken piece is typically about half the total. This is the physics the smooth cloud lacks: the liquid lands in clumps, so the higher levels are reached in patches well beyond what a smooth cloud of the same volume reaches, and the line length falls off gradually with level instead of hitting a ceiling.
+
+Extraction repeatability: the Snow report prints one image twice (Figures 5 and 6); the two readings give the same N, T at 0.5 and 1, but differ by up to 2 pieces and 40 ft at 2-4 gal/100 sq ft, where contours crowd together. Counts at the high levels carry that uncertainty.
+
+### Patchiness model, fitted on 25 maps and tested on 10
+
+Coverage = smooth envelope x exp(sigma xi - sigma^2/2), xi a Gaussian random field (volume kept). Fitted by grid search on the fit maps: sigma = 0.8, along-track correlation Lx = 40 ft, across Ly = 4 ft (fit loss 0.44; smooth cloud 3.10).
+
+| on the 10 test maps | loss (lower is better) |
+|---|---|
+| smooth cloud | 5.62 |
+| smooth + patchiness | 0.52 |
+
+Pre-registered success needed both a lower loss and the measured piece count N inside the model's 80% range in at least 70% of cases. The loss drops tenfold, but N falls inside the range in only 49 % of the 37 cases: **the test fails on its second criterion.** The misses are mostly on the high side: the test maps are about three times as broken up as the fit maps (median N at 1 gal/100 sq ft: 7.5 against 2), even against the fit set's own helicopter and retardant maps. Three of the four test reports are Griffith helibucket reports; whether the extra break-up is the bucket or the way those reports drew their maps cannot be told apart here. Either way, one patchiness setting for all drops is not enough. Patchiness is real and large; its strength depends on the delivery system, which this model does not yet predict.
+
+### What the tables measure
+
+For maps whose conditions match a table row, the table length against the map's total length T and its longest piece R:
+
+| report | coverage | table (ft) | T (ft) | R (ft) | match |
+|---|---|---|---|---|---|
+| 0057-2850-MTDC | 0.5 | 2455 | 2255 | 1605 | Air Crane water map at 75 gal/s; the 0.5 and 1.0 rows are at 75 gal/s |
+| 0057-2850-MTDC | 1 | 2112 | 680 | 265 | Air Crane water map at 75 gal/s; the 0.5 and 1.0 rows are at 75 gal/s |
+| 0057-2834-MTDC | 0.5 | 366 | 335 | 335 | Dromader Melex map at 80 ft; these rows are at 80 ft |
+| 0057-2834-MTDC | 2 | 266 | 200 | 95 | Dromader Melex map at 80 ft; these rows are at 80 ft |
+| 0057-2834-MTDC | 4 | 223 | 0 | 0 | Dromader Melex map at 80 ft; these rows are at 80 ft |
+| 0057-2852-MTDC | 0.5 | 1604 | 1715 | 1715 | Snow map at setting 0.5; these rows are at the lowest flow (77 gal/s), assumed to be setting 0.5 |
+| 0057-2852-MTDC | 1 | 1075 | 355 | 85 | Snow map at setting 0.5; these rows are at the lowest flow (77 gal/s), assumed to be setting 0.5 |
+
+Median |ln ratio|: T 0.27, R 0.97. The tables are closer to the total length covered (the sum of the pieces) than to the longest piece. Where a map falls far short of its row (Air Crane and Snow at 1 gal/100 sq ft), the row presumably came from another drop: the tables keep the longest line among several drops.
+
+### Second look at the table rows (already used before, so not a clean test)
+
+| rows | predictor | median relative error | within a factor of 2 | RMS log error |
+|---|---|---|---|---|
+| chapter 22 rows (44) | smooth (chap22b) | 35 % | 78 % | 0.64 |
+| chapter 22 rows (44) | smooth + patchiness | 44 % | 68 % | 1.11 |
+| unseen rows (31) | smooth (chap22b) | 100 % | 52 % | 2.19 |
+| unseen rows (31) | smooth + patchiness | 53 % | 81 % | 1.06 |
+
+Both row sets were seen before (the 44 to build chap22/22b, the 31 for its one test); this only shows the direction patchiness moves the table predictions, with sigma, Lx and Ly taken from the maps, not from the tables. Patchiness removes the smooth model's zero predictions on the unseen rows (the smooth cloud never reaches their higher levels), but on the 44 rows it over-predicts the short lines at high coverage: the chap22b cloud widths were fitted without patchiness, so adding it on top double-counts. Fitting the cloud and the patchiness together is the next step.
+
+![patchiness](chap22_patchiness.png)
+

@@ -55,7 +55,30 @@ Improvement attempt (after the first evaluation)
   - The shared failure: measured line length falls gradually with coverage
     level; smooth-cloud models hit a ceiling and drop to zero. Patchiness
     along the track (and from drop to drop) is the missing physics, and it
-    needs per-drop data, which is not online.
+    needs per-drop data: no dataset is online, but the reports print
+    per-drop contour maps (see 22c).
   Files: tools/select_ground_pattern.py, tools/test_ground_pattern_unseen.py,
   water_release/chap22b_test_plan.json, chap22b_model.json,
   airtanker_drop_tests_unseen.json, chap22_unseen.png
+
+Chapter 22c: patchiness, read from the per-drop maps
+  - tools/extract_drop_patterns.py reads the contour maps out of the report
+    PDFs (axes from tick labels, contour paths drawn on a fine raster, gaps
+    at the level labels closed, nesting depth = coverage level). 63 maps
+    from 17 reports; 36 pass the enclosure check.
+  - Measured: the 0.5 contour is nearly always one piece, but from 1 gal/100
+    sq ft up most drops land in pieces (86 % broken at 2 gal/100 sq ft, the
+    longest piece about half the total).
+  - Model: smooth cloud x lognormal random field (sigma 0.8, correlation
+    40 ft along, 4 ft across), fitted on 25 maps. On 10 held-out maps it
+    cuts the loss tenfold against a smooth cloud, but the pre-registered
+    interval check fails (49 % against 70 %): the held-out maps are about
+    three times as broken up. Patchiness is real; its strength varies.
+  - The table "line length" matches the total length covered (sum of the
+    pieces), not the longest piece.
+  Run in order:
+      python tools/extract_drop_patterns.py <report pdfs>   (optional: data committed)
+      python tools/patchiness_chap22.py
+      python tools/patchiness_tables_chap22.py               (appends to the report)
+  Files: water_release/drop_patterns.json, chap22c_patchiness_plan.json,
+  chap22c_patchiness.json, chap22c_tables.json, chap22_patchiness.png

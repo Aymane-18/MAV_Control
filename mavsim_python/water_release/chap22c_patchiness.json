@@ -1,0 +1,2065 @@
+{
+ "plan": "water_release/chap22c_patchiness_plan.json",
+ "maps": {
+  "fit": 25,
+  "test": 10
+ },
+ "repeatability": {
+  "0.5": {
+   "figure5": {
+    "T": 445.0,
+    "R": 445.0,
+    "N": 1,
+    "F": 1.0
+   },
+   "figure6": {
+    "T": 445.0,
+    "R": 445.0,
+    "N": 1,
+    "F": 1.0
+   }
+  },
+  "1": {
+   "figure5": {
+    "T": 375.0,
+    "R": 350.0,
+    "N": 3,
+    "F": 0.9333333333333333
+   },
+   "figure6": {
+    "T": 375.0,
+    "R": 350.0,
+    "N": 3,
+    "F": 0.9333333333333333
+   }
+  },
+  "2": {
+   "figure5": {
+    "T": 270.0,
+    "R": 240.0,
+    "N": 2,
+    "F": 0.8888888888888888
+   },
+   "figure6": {
+    "T": 235.0,
+    "R": 190.0,
+    "N": 4,
+    "F": 0.8085106382978723
+   }
+  },
+  "3": {
+   "figure5": {
+    "T": 110.0,
+    "R": 65.0,
+    "N": 3,
+    "F": 0.5909090909090909
+   },
+   "figure6": {
+    "T": 70.0,
+    "R": 25.0,
+    "N": 5,
+    "F": 0.35714285714285715
+   }
+  },
+  "4": {
+   "figure5": {
+    "T": 45.0,
+    "R": 40.0,
+    "N": 2,
+    "F": 0.8888888888888888
+   },
+   "figure6": {
+    "T": 15.0,
+    "R": 15.0,
+    "N": 1,
+    "F": 1.0
+   }
+  }
+ },
+ "grid": [
+  {
+   "loss": 0.44137199703131186,
+   "sigma": 0.8,
+   "Lx_ft": 40,
+   "Ly_ft": 4
+  },
+  {
+   "loss": 0.4659845538674566,
+   "sigma": 0.6,
+   "Lx_ft": 20,
+   "Ly_ft": 4
+  },
+  {
+   "loss": 0.4737842434566951,
+   "sigma": 1.0,
+   "Lx_ft": 40,
+   "Ly_ft": 4
+  },
+  {
+   "loss": 0.49174913208957627,
+   "sigma": 1.0,
+   "Lx_ft": 40,
+   "Ly_ft": 8
+  },
+  {
+   "loss": 0.5066031999716475,
+   "sigma": 0.6,
+   "Lx_ft": 40,
+   "Ly_ft": 4
+  },
+  {
+   "loss": 0.5180085498280886,
+   "sigma": 0.8,
+   "Lx_ft": 40,
+   "Ly_ft": 8
+  },
+  {
+   "loss": 0.5184634651018005,
+   "sigma": 1.2,
+   "Lx_ft": 40,
+   "Ly_ft": 8
+  },
+  {
+   "loss": 0.5261957120796875,
+   "sigma": 1.2,
+   "Lx_ft": 40,
+   "Ly_ft": 4
+  },
+  {
+   "loss": 0.526341348317081,
+   "sigma": 0.8,
+   "Lx_ft": 20,
+   "Ly_ft": 4
+  },
+  {
+   "loss": 0.6525589062211261,
+   "sigma": 1.2,
+   "Lx_ft": 80,
+   "Ly_ft": 8
+  },
+  {
+   "loss": 0.6533653595131843,
+   "sigma": 1.0,
+   "Lx_ft": 20,
+   "Ly_ft": 4
+  },
+  {
+   "loss": 0.6670860270369412,
+   "sigma": 0.8,
+   "Lx_ft": 80,
+   "Ly_ft": 4
+  },
+  {
+   "loss": 0.676033273896013,
+   "sigma": 0.8,
+   "Lx_ft": 20,
+   "Ly_ft": 8
+  },
+  {
+   "loss": 0.6797807070042031,
+   "sigma": 1.0,
+   "Lx_ft": 80,
+   "Ly_ft": 8
+  },
+  {
+   "loss": 0.6815104631511327,
+   "sigma": 1.2,
+   "Lx_ft": 80,
+   "Ly_ft": 4
+  },
+  {
+   "loss": 0.6875114151408801,
+   "sigma": 1.0,
+   "Lx_ft": 80,
+   "Ly_ft": 4
+  },
+  {
+   "loss": 0.6902956411223957,
+   "sigma": 0.6,
+   "Lx_ft": 80,
+   "Ly_ft": 4
+  },
+  {
+   "loss": 0.7031540744416633,
+   "sigma": 0.6,
+   "Lx_ft": 40,
+   "Ly_ft": 8
+  },
+  {
+   "loss": 0.7297077448473986,
+   "sigma": 0.6,
+   "Lx_ft": 20,
+   "Ly_ft": 8
+  },
+  {
+   "loss": 0.7443061628224732,
+   "sigma": 1.0,
+   "Lx_ft": 20,
+   "Ly_ft": 8
+  },
+  {
+   "loss": 0.7555865179753848,
+   "sigma": 0.8,
+   "Lx_ft": 80,
+   "Ly_ft": 8
+  },
+  {
+   "loss": 0.7598644520426512,
+   "sigma": 0.4,
+   "Lx_ft": 20,
+   "Ly_ft": 4
+  },
+  {
+   "loss": 0.7751080153909259,
+   "sigma": 1.2,
+   "Lx_ft": 40,
+   "Ly_ft": 16
+  },
+  {
+   "loss": 0.7954395331145102,
+   "sigma": 1.2,
+   "Lx_ft": 20,
+   "Ly_ft": 4
+  },
+  {
+   "loss": 0.8063768882478299,
+   "sigma": 1.2,
+   "Lx_ft": 160,
+   "Ly_ft": 8
+  },
+  {
+   "loss": 0.8153055696795264,
+   "sigma": 0.6,
+   "Lx_ft": 10,
+   "Ly_ft": 4
+  },
+  {
+   "loss": 0.8154828455394032,
+   "sigma": 1.0,
+   "Lx_ft": 40,
+   "Ly_ft": 16
+  },
+  {
+   "loss": 0.8444299270954349,
+   "sigma": 1.0,
+   "Lx_ft": 160,
+   "Ly_ft": 4
+  },
+  {
+   "loss": 0.8478385971580507,
+   "sigma": 1.0,
+   "Lx_ft": 160,
+   "Ly_ft": 8
+  },
+  {
+   "loss": 0.8509202535329938,
+   "sigma": 1.2,
+   "Lx_ft": 80,
+   "Ly_ft": 16
+  },
+  {
+   "loss": 0.8513829940371156,
+   "sigma": 0.8,
+   "Lx_ft": 160,
+   "Ly_ft": 4
+  },
+  {
+   "loss": 0.8631240182351325,
+   "sigma": 1.2,
+   "Lx_ft": 20,
+   "Ly_ft": 8
+  },
+  {
+   "loss": 0.8702251891648671,
+   "sigma": 0.4,
+   "Lx_ft": 10,
+   "Ly_ft": 4
+  },
+  {
+   "loss": 0.8708585667501373,
+   "sigma": 1.2,
+   "Lx_ft": 160,
+   "Ly_ft": 4
+  },
+  {
+   "loss": 0.8845322657410231,
+   "sigma": 0.4,
+   "Lx_ft": 40,
+   "Ly_ft": 4
+  },
+  {
+   "loss": 0.8863269363044203,
+   "sigma": 1.0,
+   "Lx_ft": 80,
+   "Ly_ft": 16
+  },
+  {
+   "loss": 0.8888716170705971,
+   "sigma": 0.8,
+   "Lx_ft": 20,
+   "Ly_ft": 16
+  },
+  {
+   "loss": 0.8904010846643506,
+   "sigma": 0.6,
+   "Lx_ft": 80,
+   "Ly_ft": 8
+  },
+  {
+   "loss": 0.8949096039988649,
+   "sigma": 0.8,
+   "Lx_ft": 40,
+   "Ly_ft": 16
+  },
+  {
+   "loss": 0.905636966237307,
+   "sigma": 0.6,
+   "Lx_ft": 160,
+   "Ly_ft": 4
+  },
+  {
+   "loss": 0.912326160621862,
+   "sigma": 1.0,
+   "Lx_ft": 20,
+   "Ly_ft": 16
+  },
+  {
+   "loss": 0.9454647673781614,
+   "sigma": 0.8,
+   "Lx_ft": 160,
+   "Ly_ft": 8
+  },
+  {
+   "loss": 0.949988261910519,
+   "sigma": 1.2,
+   "Lx_ft": 20,
+   "Ly_ft": 16
+  },
+  {
+   "loss": 0.9633301932914301,
+   "sigma": 0.8,
+   "Lx_ft": 80,
+   "Ly_ft": 16
+  },
+  {
+   "loss": 0.9819045693294768,
+   "sigma": 0.4,
+   "Lx_ft": 80,
+   "Ly_ft": 4
+  },
+  {
+   "loss": 1.0093487457753572,
+   "sigma": 0.6,
+   "Lx_ft": 20,
+   "Ly_ft": 16
+  },
+  {
+   "loss": 1.0164952502172904,
+   "sigma": 0.8,
+   "Lx_ft": 10,
+   "Ly_ft": 4
+  },
+  {
+   "loss": 1.0320945144897995,
+   "sigma": 1.2,
+   "Lx_ft": 160,
+   "Ly_ft": 16
+  },
+  {
+   "loss": 1.0563664105649173,
+   "sigma": 0.6,
+   "Lx_ft": 10,
+   "Ly_ft": 8
+  },
+  {
+   "loss": 1.058274378890345,
+   "sigma": 1.0,
+   "Lx_ft": 160,
+   "Ly_ft": 16
+  },
+  {
+   "loss": 1.068227825509303,
+   "sigma": 0.4,
+   "Lx_ft": 20,
+   "Ly_ft": 8
+  },
+  {
+   "loss": 1.1185305326850017,
+   "sigma": 0.6,
+   "Lx_ft": 40,
+   "Ly_ft": 16
+  },
+  {
+   "loss": 1.1211329570494286,
+   "sigma": 0.4,
+   "Lx_ft": 40,
+   "Ly_ft": 8
+  },
+  {
+   "loss": 1.140007923898641,
+   "sigma": 0.8,
+   "Lx_ft": 160,
+   "Ly_ft": 16
+  },
+  {
+   "loss": 1.1408436620711013,
+   "sigma": 0.6,
+   "Lx_ft": 160,
+   "Ly_ft": 8
+  },
+  {
+   "loss": 1.1474132567844777,
+   "sigma": 0.6,
+   "Lx_ft": 80,
+   "Ly_ft": 16
+  },
+  {
+   "loss": 1.2176204338860257,
+   "sigma": 0.4,
+   "Lx_ft": 10,
+   "Ly_ft": 8
+  },
+  {
+   "loss": 1.2219114062952137,
+   "sigma": 0.4,
+   "Lx_ft": 160,
+   "Ly_ft": 4
+  },
+  {
+   "loss": 1.2375469011221985,
+   "sigma": 0.8,
+   "Lx_ft": 10,
+   "Ly_ft": 8
+  },
+  {
+   "loss": 1.2887172136725729,
+   "sigma": 1.0,
+   "Lx_ft": 10,
+   "Ly_ft": 4
+  },
+  {
+   "loss": 1.3641934967536355,
+   "sigma": 0.6,
+   "Lx_ft": 160,
+   "Ly_ft": 16
+  },
+  {
+   "loss": 1.3750795200923296,
+   "sigma": 0.6,
+   "Lx_ft": 10,
+   "Ly_ft": 16
+  },
+  {
+   "loss": 1.395326181288099,
+   "sigma": 0.4,
+   "Lx_ft": 20,
+   "Ly_ft": 16
+  },
+  {
+   "loss": 1.4011259124421682,
+   "sigma": 0.4,
+   "Lx_ft": 80,
+   "Ly_ft": 8
+  },
+  {
+   "loss": 1.4677745758282412,
+   "sigma": 0.8,
+   "Lx_ft": 10,
+   "Ly_ft": 16
+  },
+  {
+   "loss": 1.477069854824116,
+   "sigma": 1.0,
+   "Lx_ft": 10,
+   "Ly_ft": 8
+  },
+  {
+   "loss": 1.5118540973890968,
+   "sigma": 0.4,
+   "Lx_ft": 40,
+   "Ly_ft": 16
+  },
+  {
+   "loss": 1.5391655618721158,
+   "sigma": 0.4,
+   "Lx_ft": 10,
+   "Ly_ft": 16
+  },
+  {
+   "loss": 1.546397058221503,
+   "sigma": 0.4,
+   "Lx_ft": 80,
+   "Ly_ft": 16
+  },
+  {
+   "loss": 1.5553745584066503,
+   "sigma": 1.2,
+   "Lx_ft": 10,
+   "Ly_ft": 4
+  },
+  {
+   "loss": 1.6050572279383315,
+   "sigma": 0.4,
+   "Lx_ft": 160,
+   "Ly_ft": 8
+  },
+  {
+   "loss": 1.6198114937639905,
+   "sigma": 1.0,
+   "Lx_ft": 10,
+   "Ly_ft": 16
+  },
+  {
+   "loss": 1.7110797303832561,
+   "sigma": 1.2,
+   "Lx_ft": 10,
+   "Ly_ft": 8
+  },
+  {
+   "loss": 1.743067363487459,
+   "sigma": 0.4,
+   "Lx_ft": 160,
+   "Ly_ft": 16
+  },
+  {
+   "loss": 1.775159122730214,
+   "sigma": 1.2,
+   "Lx_ft": 10,
+   "Ly_ft": 16
+  },
+  {
+   "loss": 1.7751674150309584,
+   "sigma": 0.2,
+   "Lx_ft": 10,
+   "Ly_ft": 4
+  },
+  {
+   "loss": 1.8080430933626075,
+   "sigma": 0.2,
+   "Lx_ft": 20,
+   "Ly_ft": 4
+  },
+  {
+   "loss": 1.9134839708834168,
+   "sigma": 0.2,
+   "Lx_ft": 40,
+   "Ly_ft": 4
+  },
+  {
+   "loss": 1.9698687618370119,
+   "sigma": 0.2,
+   "Lx_ft": 80,
+   "Ly_ft": 4
+  },
+  {
+   "loss": 2.0484226471083895,
+   "sigma": 0.2,
+   "Lx_ft": 10,
+   "Ly_ft": 8
+  },
+  {
+   "loss": 2.062451645888731,
+   "sigma": 0.2,
+   "Lx_ft": 160,
+   "Ly_ft": 4
+  },
+  {
+   "loss": 2.0723208239423094,
+   "sigma": 0.2,
+   "Lx_ft": 20,
+   "Ly_ft": 8
+  },
+  {
+   "loss": 2.145048481231436,
+   "sigma": 0.2,
+   "Lx_ft": 40,
+   "Ly_ft": 8
+  },
+  {
+   "loss": 2.26674875474319,
+   "sigma": 0.2,
+   "Lx_ft": 80,
+   "Ly_ft": 8
+  },
+  {
+   "loss": 2.2685169752377994,
+   "sigma": 0.2,
+   "Lx_ft": 20,
+   "Ly_ft": 16
+  },
+  {
+   "loss": 2.330462402705428,
+   "sigma": 0.2,
+   "Lx_ft": 10,
+   "Ly_ft": 16
+  },
+  {
+   "loss": 2.3313917309456156,
+   "sigma": 0.2,
+   "Lx_ft": 80,
+   "Ly_ft": 16
+  },
+  {
+   "loss": 2.370295065779983,
+   "sigma": 0.2,
+   "Lx_ft": 40,
+   "Ly_ft": 16
+  },
+  {
+   "loss": 2.39767893428932,
+   "sigma": 0.2,
+   "Lx_ft": 160,
+   "Ly_ft": 8
+  },
+  {
+   "loss": 2.5471347042559014,
+   "sigma": 0.2,
+   "Lx_ft": 160,
+   "Ly_ft": 16
+  },
+  {
+   "loss": 3.1044248795497946,
+   "sigma": 0,
+   "Lx_ft": 10,
+   "Ly_ft": 4
+  }
+ ],
+ "fitted": {
+  "sigma": 0.8,
+  "Lx_ft": 40,
+  "Ly_ft": 4,
+  "fit_loss": 0.44137199703131186,
+  "smooth_fit_loss": 3.1044248795497946
+ },
+ "test": {
+  "patchy_loss": 0.5234123950302372,
+  "smooth_loss": 5.6183174779350376,
+  "N_interval_coverage": 0.4864864864864865,
+  "n_cases": 37,
+  "success": false,
+  "cases": [
+   {
+    "report": "0057-2849-MTDC",
+    "page": 4,
+    "level": 0.5,
+    "N_obs": 1,
+    "N_lo": 1.0,
+    "N_hi": 2.1000000000000014,
+    "N_smooth": 1.0,
+    "F_obs": 1.0,
+    "F_patchy": 0.9762839662240573,
+    "F_smooth": 1.0
+   },
+   {
+    "report": "0057-2849-MTDC",
+    "page": 4,
+    "level": 1,
+    "N_obs": 10,
+    "N_lo": 2.0,
+    "N_hi": 5.100000000000001,
+    "N_smooth": 1.0,
+    "F_obs": 0.2621951219512195,
+    "F_patchy": 0.7650729661646729,
+    "F_smooth": 1.0
+   },
+   {
+    "report": "0057-2849-MTDC",
+    "page": 4,
+    "level": 2,
+    "N_obs": 8,
+    "N_lo": 6.0,
+    "N_hi": 10.0,
+    "N_smooth": 0.0,
+    "F_obs": 0.3225806451612903,
+    "F_patchy": 0.32045765504692003,
+    "F_smooth": 0.0
+   },
+   {
+    "report": "0057-2864-MTDC",
+    "page": 2,
+    "level": 0.5,
+    "N_obs": 1,
+    "N_lo": 1.0,
+    "N_hi": 2.0,
+    "N_smooth": 1.0,
+    "F_obs": 1.0,
+    "F_patchy": 0.9220288590183101,
+    "F_smooth": 1.0
+   },
+   {
+    "report": "0057-2864-MTDC",
+    "page": 2,
+    "level": 1,
+    "N_obs": 11,
+    "N_lo": 2.0,
+    "N_hi": 5.0,
+    "N_smooth": 0.0,
+    "F_obs": 0.2604166666666667,
+    "F_patchy": 0.6275533070066889,
+    "F_smooth": 0.0
+   },
+   {
+    "report": "0057-2864-MTDC",
+    "page": 2,
+    "level": 2,
+    "N_obs": 6,
+    "N_lo": 2.0,
+    "N_hi": 5.0,
+    "N_smooth": 0.0,
+    "F_obs": 0.27586206896551724,
+    "F_patchy": 0.5293806472440468,
+    "F_smooth": 0.0
+   },
+   {
+    "report": "0057-2864-MTDC",
+    "page": 2,
+    "level": 0.5,
+    "N_obs": 1,
+    "N_lo": 1.9000000000000004,
+    "N_hi": 4.0,
+    "N_smooth": 1.0,
+    "F_obs": 1.0,
+    "F_patchy": 0.7066966071657637,
+    "F_smooth": 1.0
+   },
+   {
+    "report": "0057-2864-MTDC",
+    "page": 2,
+    "level": 1,
+    "N_obs": 9,
+    "N_lo": 5.0,
+    "N_hi": 8.100000000000001,
+    "N_smooth": 0.0,
+    "F_obs": 0.2602739726027397,
+    "F_patchy": 0.3565727098153326,
+    "F_smooth": 0.0
+   },
+   {
+    "report": "0057-2864-MTDC",
+    "page": 2,
+    "level": 2,
+    "N_obs": 3,
+    "N_lo": 2.0,
+    "N_hi": 5.0,
+    "N_smooth": 0.0,
+    "F_obs": 0.4166666666666667,
+    "F_patchy": 0.49547789183310903,
+    "F_smooth": 0.0
+   },
+   {
+    "report": "0057-2864-MTDC",
+    "page": 3,
+    "level": 0.5,
+    "N_obs": 1,
+    "N_lo": 2.9000000000000004,
+    "N_hi": 8.0,
+    "N_smooth": 1.0,
+    "F_obs": 1.0,
+    "F_patchy": 0.49011949130552657,
+    "F_smooth": 1.0
+   },
+   {
+    "report": "0057-2864-MTDC",
+    "page": 3,
+    "level": 1,
+    "N_obs": 9,
+    "N_lo": 7.9,
+    "N_hi": 10.100000000000001,
+    "N_smooth": 0.0,
+    "F_obs": 0.3,
+    "F_patchy": 0.29993602741363423,
+    "F_smooth": 0.0
+   },
+   {
+    "report": "0057-2865-MTDC",
+    "page": 2,
+    "level": 0.5,
+    "N_obs": 1,
+    "N_lo": 1.0,
+    "N_hi": 2.0,
+    "N_smooth": 1.0,
+    "F_obs": 1.0,
+    "F_patchy": 0.9564401171903839,
+    "F_smooth": 1.0
+   },
+   {
+    "report": "0057-2865-MTDC",
+    "page": 2,
+    "level": 1,
+    "N_obs": 2,
+    "N_lo": 1.0,
+    "N_hi": 3.0,
+    "N_smooth": 1.0,
+    "F_obs": 0.88,
+    "F_patchy": 0.8721300454836971,
+    "F_smooth": 1.0
+   },
+   {
+    "report": "0057-2865-MTDC",
+    "page": 2,
+    "level": 2,
+    "N_obs": 6,
+    "N_lo": 1.0,
+    "N_hi": 5.0,
+    "N_smooth": 0.0,
+    "F_obs": 0.43529411764705883,
+    "F_patchy": 0.6694710177613725,
+    "F_smooth": 0.0
+   },
+   {
+    "report": "0057-2865-MTDC",
+    "page": 2,
+    "level": 3,
+    "N_obs": 9,
+    "N_lo": 1.0,
+    "N_hi": 4.0,
+    "N_smooth": 0.0,
+    "F_obs": 0.36764705882352944,
+    "F_patchy": 0.638093918485408,
+    "F_smooth": 0.0
+   },
+   {
+    "report": "0057-2865-MTDC",
+    "page": 2,
+    "level": 4,
+    "N_obs": 6,
+    "N_lo": 1.0,
+    "N_hi": 3.0,
+    "N_smooth": 0.0,
+    "F_obs": 0.25,
+    "F_patchy": 0.7039166658274063,
+    "F_smooth": 0.0
+   },
+   {
+    "report": "0057-2865-MTDC",
+    "page": 2,
+    "level": 0.5,
+    "N_obs": 1,
+    "N_lo": 1.0,
+    "N_hi": 3.0,
+    "N_smooth": 1.0,
+    "F_obs": 1.0,
+    "F_patchy": 0.9579994887444372,
+    "F_smooth": 1.0
+   },
+   {
+    "report": "0057-2865-MTDC",
+    "page": 2,
+    "level": 1,
+    "N_obs": 2,
+    "N_lo": 1.0,
+    "N_hi": 4.0,
+    "N_smooth": 1.0,
+    "F_obs": 0.9626865671641791,
+    "F_patchy": 0.8165133056020959,
+    "F_smooth": 1.0
+   },
+   {
+    "report": "0057-2865-MTDC",
+    "page": 2,
+    "level": 2,
+    "N_obs": 6,
+    "N_lo": 2.0,
+    "N_hi": 5.0,
+    "N_smooth": 0.0,
+    "F_obs": 0.25961538461538464,
+    "F_patchy": 0.5996634439718328,
+    "F_smooth": 0.0
+   },
+   {
+    "report": "0057-2865-MTDC",
+    "page": 2,
+    "level": 3,
+    "N_obs": 9,
+    "N_lo": 2.0,
+    "N_hi": 5.0,
+    "N_smooth": 0.0,
+    "F_obs": 0.2894736842105263,
+    "F_patchy": 0.535774372238943,
+    "F_smooth": 0.0
+   },
+   {
+    "report": "0057-2865-MTDC",
+    "page": 3,
+    "level": 0.5,
+    "N_obs": 1,
+    "N_lo": 1.0,
+    "N_hi": 2.0,
+    "N_smooth": 1.0,
+    "F_obs": 1.0,
+    "F_patchy": 0.9793742041396716,
+    "F_smooth": 1.0
+   },
+   {
+    "report": "0057-2865-MTDC",
+    "page": 3,
+    "level": 1,
+    "N_obs": 2,
+    "N_lo": 1.0,
+    "N_hi": 4.0,
+    "N_smooth": 1.0,
+    "F_obs": 0.9504132231404959,
+    "F_patchy": 0.8317923741414409,
+    "F_smooth": 1.0
+   },
+   {
+    "report": "0057-2865-MTDC",
+    "page": 3,
+    "level": 2,
+    "N_obs": 9,
+    "N_lo": 2.0,
+    "N_hi": 6.0,
+    "N_smooth": 0.0,
+    "F_obs": 0.32727272727272727,
+    "F_patchy": 0.5253442773824621,
+    "F_smooth": 0.0
+   },
+   {
+    "report": "0057-2865-MTDC",
+    "page": 3,
+    "level": 3,
+    "N_obs": 5,
+    "N_lo": 2.0,
+    "N_hi": 5.0,
+    "N_smooth": 0.0,
+    "F_obs": 0.45454545454545453,
+    "F_patchy": 0.5447071129793576,
+    "F_smooth": 0.0
+   },
+   {
+    "report": "0057-2866-MTDC",
+    "page": 2,
+    "level": 0.5,
+    "N_obs": 1,
+    "N_lo": 1.0,
+    "N_hi": 4.0,
+    "N_smooth": 1.0,
+    "F_obs": 1.0,
+    "F_patchy": 0.8472945569646008,
+    "F_smooth": 1.0
+   },
+   {
+    "report": "0057-2866-MTDC",
+    "page": 2,
+    "level": 1,
+    "N_obs": 9,
+    "N_lo": 4.9,
+    "N_hi": 9.100000000000001,
+    "N_smooth": 1.0,
+    "F_obs": 0.19540229885057472,
+    "F_patchy": 0.4041903422158034,
+    "F_smooth": 1.0
+   },
+   {
+    "report": "0057-2866-MTDC",
+    "page": 2,
+    "level": 2,
+    "N_obs": 13,
+    "N_lo": 4.0,
+    "N_hi": 9.0,
+    "N_smooth": 0.0,
+    "F_obs": 0.20175438596491227,
+    "F_patchy": 0.3549830933784792,
+    "F_smooth": 0.0
+   },
+   {
+    "report": "0057-2866-MTDC",
+    "page": 2,
+    "level": 3,
+    "N_obs": 10,
+    "N_lo": 2.0,
+    "N_hi": 6.100000000000001,
+    "N_smooth": 0.0,
+    "F_obs": 0.19642857142857142,
+    "F_patchy": 0.4417699087754851,
+    "F_smooth": 0.0
+   },
+   {
+    "report": "0057-2866-MTDC",
+    "page": 2,
+    "level": 0.5,
+    "N_obs": 4,
+    "N_lo": 1.0,
+    "N_hi": 3.0,
+    "N_smooth": 1.0,
+    "F_obs": 0.6059113300492611,
+    "F_patchy": 0.8781538785444839,
+    "F_smooth": 1.0
+   },
+   {
+    "report": "0057-2866-MTDC",
+    "page": 2,
+    "level": 1,
+    "N_obs": 6,
+    "N_lo": 2.0,
+    "N_hi": 5.0,
+    "N_smooth": 1.0,
+    "F_obs": 0.39622641509433965,
+    "F_patchy": 0.6858552183627766,
+    "F_smooth": 1.0
+   },
+   {
+    "report": "0057-2866-MTDC",
+    "page": 2,
+    "level": 2,
+    "N_obs": 8,
+    "N_lo": 3.0,
+    "N_hi": 6.100000000000001,
+    "N_smooth": 0.0,
+    "F_obs": 0.3917525773195876,
+    "F_patchy": 0.4943464980154758,
+    "F_smooth": 0.0
+   },
+   {
+    "report": "0057-2866-MTDC",
+    "page": 2,
+    "level": 3,
+    "N_obs": 9,
+    "N_lo": 2.0,
+    "N_hi": 5.0,
+    "N_smooth": 0.0,
+    "F_obs": 0.17142857142857143,
+    "F_patchy": 0.4953855604471619,
+    "F_smooth": 0.0
+   },
+   {
+    "report": "0057-2866-MTDC",
+    "page": 3,
+    "level": 0.5,
+    "N_obs": 1,
+    "N_lo": 1.0,
+    "N_hi": 2.0,
+    "N_smooth": 1.0,
+    "F_obs": 1.0,
+    "F_patchy": 0.9820433826151701,
+    "F_smooth": 1.0
+   },
+   {
+    "report": "0057-2866-MTDC",
+    "page": 3,
+    "level": 1,
+    "N_obs": 2,
+    "N_lo": 1.0,
+    "N_hi": 3.0,
+    "N_smooth": 1.0,
+    "F_obs": 0.8686868686868687,
+    "F_patchy": 0.9180633121535546,
+    "F_smooth": 1.0
+   },
+   {
+    "report": "0057-2866-MTDC",
+    "page": 3,
+    "level": 2,
+    "N_obs": 5,
+    "N_lo": 1.0,
+    "N_hi": 4.0,
+    "N_smooth": 1.0,
+    "F_obs": 0.5645161290322581,
+    "F_patchy": 0.7292694276939453,
+    "F_smooth": 1.0
+   },
+   {
+    "report": "0057-2866-MTDC",
+    "page": 3,
+    "level": 3,
+    "N_obs": 3,
+    "N_lo": 2.0,
+    "N_hi": 4.0,
+    "N_smooth": 0.0,
+    "F_obs": 0.71875,
+    "F_patchy": 0.6414126827688753,
+    "F_smooth": 0.0
+   },
+   {
+    "report": "0057-2866-MTDC",
+    "page": 3,
+    "level": 4,
+    "N_obs": 2,
+    "N_lo": 1.0,
+    "N_hi": 4.0,
+    "N_smooth": 0.0,
+    "F_obs": 0.6875,
+    "F_patchy": 0.696987534470774,
+    "F_smooth": 0.0
+   }
+  ]
+ },
+ "observed": [
+  {
+   "material": "gum-thickened retardant",
+   "level": 0.5,
+   "T": 495.0,
+   "R": 495.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 1,
+   "T": 365.0,
+   "R": 355.0,
+   "N": 2,
+   "F": 0.9726027397260274
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 2,
+   "T": 295.0,
+   "R": 295.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 3,
+   "T": 55.0,
+   "R": 30.0,
+   "N": 4,
+   "F": 0.5454545454545454
+  },
+  {
+   "material": "unspecified",
+   "level": 0.5,
+   "T": 1715.0,
+   "R": 1715.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "unspecified",
+   "level": 1,
+   "T": 355.0,
+   "R": 85.0,
+   "N": 16,
+   "F": 0.23943661971830985
+  },
+  {
+   "material": "unspecified",
+   "level": 2,
+   "T": 55.0,
+   "R": 20.0,
+   "N": 4,
+   "F": 0.36363636363636365
+  },
+  {
+   "material": "water",
+   "level": 0.5,
+   "T": 625.0,
+   "R": 625.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "water",
+   "level": 1,
+   "T": 520.0,
+   "R": 510.0,
+   "N": 2,
+   "F": 0.9807692307692307
+  },
+  {
+   "material": "water",
+   "level": 2,
+   "T": 155.0,
+   "R": 35.0,
+   "N": 9,
+   "F": 0.22580645161290322
+  },
+  {
+   "material": "unspecified",
+   "level": 0.5,
+   "T": 1075.0,
+   "R": 1075.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "unspecified",
+   "level": 1,
+   "T": 400.0,
+   "R": 75.0,
+   "N": 11,
+   "F": 0.1875
+  },
+  {
+   "material": "unspecified",
+   "level": 0.5,
+   "T": 445.0,
+   "R": 445.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "unspecified",
+   "level": 1,
+   "T": 375.0,
+   "R": 350.0,
+   "N": 3,
+   "F": 0.9333333333333333
+  },
+  {
+   "material": "unspecified",
+   "level": 2,
+   "T": 270.0,
+   "R": 240.0,
+   "N": 2,
+   "F": 0.8888888888888888
+  },
+  {
+   "material": "unspecified",
+   "level": 3,
+   "T": 110.0,
+   "R": 65.0,
+   "N": 3,
+   "F": 0.5909090909090909
+  },
+  {
+   "material": "water",
+   "level": 0.5,
+   "T": 2255.0,
+   "R": 1605.0,
+   "N": 2,
+   "F": 0.7117516629711752
+  },
+  {
+   "material": "water",
+   "level": 1,
+   "T": 680.0,
+   "R": 265.0,
+   "N": 15,
+   "F": 0.3897058823529412
+  },
+  {
+   "material": "foam",
+   "level": 0.5,
+   "T": 2285.0,
+   "R": 2285.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "foam",
+   "level": 1,
+   "T": 570.0,
+   "R": 310.0,
+   "N": 2,
+   "F": 0.543859649122807
+  },
+  {
+   "material": "foam",
+   "level": 2,
+   "T": 355.0,
+   "R": 155.0,
+   "N": 4,
+   "F": 0.43661971830985913
+  },
+  {
+   "material": "foam",
+   "level": 3,
+   "T": 250.0,
+   "R": 150.0,
+   "N": 3,
+   "F": 0.6
+  },
+  {
+   "material": "foam",
+   "level": 4,
+   "T": 145.0,
+   "R": 95.0,
+   "N": 3,
+   "F": 0.6551724137931034
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 0.5,
+   "T": 495.0,
+   "R": 495.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 1,
+   "T": 340.0,
+   "R": 340.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 2,
+   "T": 135.0,
+   "R": 45.0,
+   "N": 4,
+   "F": 0.3333333333333333
+  },
+  {
+   "material": "unspecified",
+   "level": 0.5,
+   "T": 335.0,
+   "R": 335.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "unspecified",
+   "level": 1,
+   "T": 250.0,
+   "R": 240.0,
+   "N": 2,
+   "F": 0.96
+  },
+  {
+   "material": "unspecified",
+   "level": 2,
+   "T": 200.0,
+   "R": 95.0,
+   "N": 5,
+   "F": 0.475
+  },
+  {
+   "material": "unspecified",
+   "level": 0.5,
+   "T": 380.0,
+   "R": 380.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "unspecified",
+   "level": 1,
+   "T": 275.0,
+   "R": 240.0,
+   "N": 2,
+   "F": 0.8727272727272727
+  },
+  {
+   "material": "unspecified",
+   "level": 2,
+   "T": 155.0,
+   "R": 65.0,
+   "N": 4,
+   "F": 0.41935483870967744
+  },
+  {
+   "material": "unspecified",
+   "level": 3,
+   "T": 60.0,
+   "R": 30.0,
+   "N": 2,
+   "F": 0.5
+  },
+  {
+   "material": "unspecified",
+   "level": 0.5,
+   "T": 130.0,
+   "R": 130.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "unspecified",
+   "level": 1,
+   "T": 105.0,
+   "R": 105.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "unspecified",
+   "level": 2,
+   "T": 100.0,
+   "R": 100.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "unspecified",
+   "level": 3,
+   "T": 75.0,
+   "R": 70.0,
+   "N": 2,
+   "F": 0.9333333333333333
+  },
+  {
+   "material": "unspecified",
+   "level": 0.5,
+   "T": 370.0,
+   "R": 370.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "unspecified",
+   "level": 1,
+   "T": 250.0,
+   "R": 105.0,
+   "N": 4,
+   "F": 0.42
+  },
+  {
+   "material": "unspecified",
+   "level": 0.5,
+   "T": 970.0,
+   "R": 835.0,
+   "N": 2,
+   "F": 0.8608247422680413
+  },
+  {
+   "material": "unspecified",
+   "level": 1,
+   "T": 160.0,
+   "R": 40.0,
+   "N": 8,
+   "F": 0.25
+  },
+  {
+   "material": "unspecified",
+   "level": 0.5,
+   "T": 550.0,
+   "R": 550.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "unspecified",
+   "level": 1,
+   "T": 235.0,
+   "R": 65.0,
+   "N": 8,
+   "F": 0.2765957446808511
+  },
+  {
+   "material": "unspecified",
+   "level": 0.5,
+   "T": 370.0,
+   "R": 370.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "unspecified",
+   "level": 1,
+   "T": 305.0,
+   "R": 305.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "unspecified",
+   "level": 2,
+   "T": 110.0,
+   "R": 45.0,
+   "N": 6,
+   "F": 0.4090909090909091
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 0.5,
+   "T": 1790.0,
+   "R": 1790.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 1,
+   "T": 820.0,
+   "R": 215.0,
+   "N": 10,
+   "F": 0.2621951219512195
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 2,
+   "T": 155.0,
+   "R": 50.0,
+   "N": 8,
+   "F": 0.3225806451612903
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 0.5,
+   "T": 215.0,
+   "R": 215.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 1,
+   "T": 190.0,
+   "R": 190.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 2,
+   "T": 155.0,
+   "R": 135.0,
+   "N": 2,
+   "F": 0.8709677419354839
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 3,
+   "T": 120.0,
+   "R": 105.0,
+   "N": 2,
+   "F": 0.875
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 4,
+   "T": 65.0,
+   "R": 35.0,
+   "N": 2,
+   "F": 0.5384615384615384
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 0.5,
+   "T": 715.0,
+   "R": 715.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 1,
+   "T": 480.0,
+   "R": 125.0,
+   "N": 11,
+   "F": 0.2604166666666667
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 2,
+   "T": 145.0,
+   "R": 40.0,
+   "N": 6,
+   "F": 0.27586206896551724
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 0.5,
+   "T": 1130.0,
+   "R": 1130.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 1,
+   "T": 365.0,
+   "R": 95.0,
+   "N": 9,
+   "F": 0.2602739726027397
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 2,
+   "T": 60.0,
+   "R": 25.0,
+   "N": 3,
+   "F": 0.4166666666666667
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 0.5,
+   "T": 1610.0,
+   "R": 1610.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 1,
+   "T": 250.0,
+   "R": 75.0,
+   "N": 9,
+   "F": 0.3
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 0.5,
+   "T": 625.0,
+   "R": 625.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 1,
+   "T": 500.0,
+   "R": 440.0,
+   "N": 2,
+   "F": 0.88
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 2,
+   "T": 425.0,
+   "R": 185.0,
+   "N": 6,
+   "F": 0.43529411764705883
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 3,
+   "T": 340.0,
+   "R": 125.0,
+   "N": 9,
+   "F": 0.36764705882352944
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 4,
+   "T": 160.0,
+   "R": 40.0,
+   "N": 6,
+   "F": 0.25
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 0.5,
+   "T": 830.0,
+   "R": 830.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 1,
+   "T": 670.0,
+   "R": 645.0,
+   "N": 2,
+   "F": 0.9626865671641791
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 2,
+   "T": 520.0,
+   "R": 135.0,
+   "N": 6,
+   "F": 0.25961538461538464
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 3,
+   "T": 190.0,
+   "R": 55.0,
+   "N": 9,
+   "F": 0.2894736842105263
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 0.5,
+   "T": 855.0,
+   "R": 855.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 1,
+   "T": 605.0,
+   "R": 575.0,
+   "N": 2,
+   "F": 0.9504132231404959
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 2,
+   "T": 275.0,
+   "R": 90.0,
+   "N": 9,
+   "F": 0.32727272727272727
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 3,
+   "T": 55.0,
+   "R": 25.0,
+   "N": 5,
+   "F": 0.45454545454545453
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 0.5,
+   "T": 1615.0,
+   "R": 1615.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 1,
+   "T": 1305.0,
+   "R": 255.0,
+   "N": 9,
+   "F": 0.19540229885057472
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 2,
+   "T": 570.0,
+   "R": 115.0,
+   "N": 13,
+   "F": 0.20175438596491227
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 3,
+   "T": 280.0,
+   "R": 55.0,
+   "N": 10,
+   "F": 0.19642857142857142
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 0.5,
+   "T": 1015.0,
+   "R": 615.0,
+   "N": 4,
+   "F": 0.6059113300492611
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 1,
+   "T": 795.0,
+   "R": 315.0,
+   "N": 6,
+   "F": 0.39622641509433965
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 2,
+   "T": 485.0,
+   "R": 190.0,
+   "N": 8,
+   "F": 0.3917525773195876
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 3,
+   "T": 175.0,
+   "R": 30.0,
+   "N": 9,
+   "F": 0.17142857142857143
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 0.5,
+   "T": 615.0,
+   "R": 615.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 1,
+   "T": 495.0,
+   "R": 430.0,
+   "N": 2,
+   "F": 0.8686868686868687
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 2,
+   "T": 310.0,
+   "R": 175.0,
+   "N": 5,
+   "F": 0.5645161290322581
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 3,
+   "T": 160.0,
+   "R": 115.0,
+   "N": 3,
+   "F": 0.71875
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 4,
+   "T": 80.0,
+   "R": 55.0,
+   "N": 2,
+   "F": 0.6875
+  },
+  {
+   "material": "water",
+   "level": 0.5,
+   "T": 220.0,
+   "R": 220.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "water",
+   "level": 1,
+   "T": 185.0,
+   "R": 185.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "water",
+   "level": 2,
+   "T": 155.0,
+   "R": 100.0,
+   "N": 4,
+   "F": 0.6451612903225806
+  },
+  {
+   "material": "water",
+   "level": 3,
+   "T": 55.0,
+   "R": 25.0,
+   "N": 5,
+   "F": 0.45454545454545453
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 0.5,
+   "T": 475.0,
+   "R": 475.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 1,
+   "T": 400.0,
+   "R": 400.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 2,
+   "T": 355.0,
+   "R": 220.0,
+   "N": 3,
+   "F": 0.6197183098591549
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 3,
+   "T": 185.0,
+   "R": 45.0,
+   "N": 7,
+   "F": 0.24324324324324326
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 0.5,
+   "T": 425.0,
+   "R": 425.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 1,
+   "T": 340.0,
+   "R": 340.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 2,
+   "T": 315.0,
+   "R": 265.0,
+   "N": 3,
+   "F": 0.8412698412698413
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 3,
+   "T": 155.0,
+   "R": 40.0,
+   "N": 9,
+   "F": 0.25806451612903225
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 4,
+   "T": 50.0,
+   "R": 35.0,
+   "N": 3,
+   "F": 0.7
+  },
+  {
+   "material": "water",
+   "level": 0.5,
+   "T": 330.0,
+   "R": 330.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "water",
+   "level": 1,
+   "T": 250.0,
+   "R": 250.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "water",
+   "level": 2,
+   "T": 230.0,
+   "R": 220.0,
+   "N": 2,
+   "F": 0.9565217391304348
+  },
+  {
+   "material": "water",
+   "level": 3,
+   "T": 190.0,
+   "R": 125.0,
+   "N": 3,
+   "F": 0.6578947368421053
+  },
+  {
+   "material": "water",
+   "level": 4,
+   "T": 135.0,
+   "R": 75.0,
+   "N": 4,
+   "F": 0.5555555555555556
+  },
+  {
+   "material": "water",
+   "level": 0.5,
+   "T": 380.0,
+   "R": 380.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "water",
+   "level": 1,
+   "T": 345.0,
+   "R": 340.0,
+   "N": 2,
+   "F": 0.9855072463768116
+  },
+  {
+   "material": "water",
+   "level": 2,
+   "T": 320.0,
+   "R": 320.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "water",
+   "level": 3,
+   "T": 115.0,
+   "R": 25.0,
+   "N": 9,
+   "F": 0.21739130434782608
+  },
+  {
+   "material": "water",
+   "level": 0.5,
+   "T": 250.0,
+   "R": 250.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 0.5,
+   "T": 505.0,
+   "R": 505.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 1,
+   "T": 395.0,
+   "R": 295.0,
+   "N": 4,
+   "F": 0.7468354430379747
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 2,
+   "T": 65.0,
+   "R": 35.0,
+   "N": 3,
+   "F": 0.5384615384615384
+  },
+  {
+   "material": "water",
+   "level": 0.5,
+   "T": 185.0,
+   "R": 185.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "water",
+   "level": 1,
+   "T": 145.0,
+   "R": 145.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "water",
+   "level": 2,
+   "T": 90.0,
+   "R": 70.0,
+   "N": 3,
+   "F": 0.7777777777777778
+  },
+  {
+   "material": "water",
+   "level": 3,
+   "T": 55.0,
+   "R": 55.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 0.5,
+   "T": 155.0,
+   "R": 155.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 1,
+   "T": 115.0,
+   "R": 115.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 2,
+   "T": 100.0,
+   "R": 100.0,
+   "N": 1,
+   "F": 1.0
+  },
+  {
+   "material": "gum-thickened retardant",
+   "level": 3,
+   "T": 50.0,
+   "R": 40.0,
+   "N": 3,
+   "F": 0.8
+  }
+ ]
+}
