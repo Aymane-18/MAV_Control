@@ -81,7 +81,11 @@ def sample_radii(n, rng, modes=None):
         radii.append(r)
         w = r ** 3                                  # within a mode, volume goes as r^3
         weight.append(fr[i] * w / w.sum())          # between modes, as the given fractions
-    return np.concatenate(radii), np.concatenate(weight)
+    r = np.concatenate(radii); w = np.concatenate(weight)
+    # shuffle: run() hands each release slice a contiguous block of this array,
+    # so without this every slice would draw from one mode only
+    perm = rng.permutation(len(r))
+    return r[perm], w[perm]
 
 
 def drag_coeff(Re):
