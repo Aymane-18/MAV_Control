@@ -1,5 +1,5 @@
-Chapter 24: agricultural application (IN PROGRESS, NOT VALIDATED)
-=================================================================
+Chapter 24: agricultural application (tested against one field study)
+=====================================================================
 Chapters 22 and 23 predict where an airtanker's load lands, and 23 leaves one
 thing unresolved: the fine-droplet fraction, which no firefighting dataset can
 pin down. Agriculture is where that fraction is measured, because spray drift
@@ -23,21 +23,29 @@ What is built
     - runs independent cases on every core (3.3x measured on this 4-core
       container, identical answers). Use it for the sweeps this chapter needs.
 
-What is MISSING, and why nothing here is a prediction yet
-  - The drop-size spectrum is an INPUT, not something the model derives.
-    spray_boom.DEFAULT_SPECTRUM is a PLACEHOLDER (gamma, volume median near
-    200 um) and is NOT measured data or a standard.
-  - No agricultural deposition or drift measurements are in the repository, so
-    nothing in this chapter has been tested against anything.
-  - Needed before any claim is made:
-      (a) published aerial-nozzle droplet spectra (ASABE S572 classes; the
-          USDA-ARS aerial nozzle models), to replace the placeholder;
-      (b) field deposition / drift data (the Spray Drift Task Force aerial
-          studies behind AgDRIFT; AGDISP validation tables), as a test set.
-    Gathering these was blocked in this session by a safety classifier
-    (details in the chapter 24 section of water_release/chap24_report.md).
+Test (tools/test_spray_field.py, about 13 minutes on 4 cores)
+  Data: Fritz et al. (2011), an Air Tractor 402B with a fine reference nozzle
+  set and a coarse drift-reducing set (water_release/agri/). Drop sizes are a
+  Rosin-Rammler distribution through each set's measured Dv10 and Dv90.
+  Plan frozen in water_release/chap24_plan.json, amended once before the full
+  run (the study measures dye, so evaporated drops keep their dye).
 
-Until then, treat the output as a demonstration of the mechanism. The plan
-will be frozen, as in chapters 22 and 23, BEFORE any test data is opened.
+  Drift reduction of the coarse nozzle     field          model    AGDISP
+    deposited 0-20 m downwind              56.8 +- 31.0   36.3     74.9
+    airborne at the 50 m tower             76.1 +- 18.5   92.5     99.3
+  Both inside the pre-registered band (field mean +- 1 SD): PASS.
+
+  Read it with care:
+  - the tower result is robust (92.2 to 93.3 in every sensitivity run);
+  - the downwind-deposit result is not: it ranges from 6 % to 77 % with boom
+    length, aircraft mass and the wake, none of which the paper gives;
+  - absolute in-swath deposits are far above the measured ones, which had
+    poor dye recovery (15-62 % accounted for);
+  - compared with AGDISP, this model keeps more of the fine spray airborne
+    and puts less on the ground: it has no turbulence or wind profile.
+  Full account: water_release/chap24_report.md, figure chap24_field.png.
+
+  The demo below still uses an illustrative drop-size spectrum
+  (spray_boom.DEFAULT_SPECTRUM), not one of the measured ones.
 
   Demo: python launch_files/chap24/mavsim_chap24.py

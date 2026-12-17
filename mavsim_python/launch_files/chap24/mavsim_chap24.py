@@ -7,10 +7,9 @@ mavsim_python
     bands, or never landing.
     Right, bottom: the drop-size spectrum being used.
 
-    NOT VALIDATED. The drop-size spectrum is an input and the default is a
-    placeholder, not measured data; no agricultural deposition measurements
-    are in the repository yet. See water_release/chap24_report.md. The drop
-    flight itself is the physics chapter 23 tested.
+    The drop-size spectrum here is illustrative, not a measured one. The
+    model is tested against a field study with measured spectra in
+    tools/test_spray_field.py; see water_release/chap24_report.md.
 """
 import os, sys
 from pathlib import Path
@@ -73,5 +72,5 @@ def draw(_=None):
 
 btn.on_clicked(draw)
 draw()
-fig.suptitle('Chapter 24: agricultural spray boom - mechanism only, not yet validated', fontsize=12)
+fig.suptitle('Chapter 24: agricultural spray boom - demonstration (illustrative drop sizes)', fontsize=12)
 plt.show()

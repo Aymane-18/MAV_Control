@@ -33,10 +33,13 @@ Done
 
 Next
 ----
-24  Agricultural application (started; mechanism built, NOT validated).
-    The spray boom and the shared drop physics are in place
-    (water_release/spray_boom.py); the droplet spectrum is a placeholder and
-    no test data is in the repository yet. See chap24_report.md.
+24  Agricultural application (tested against one aerial field study).
+    The spray boom and the shared drop physics (water_release/spray_boom.py)
+    reproduce how much a coarse nozzle reduces drift in Fritz et al. (2011):
+    pre-registered pass mark met. The airborne-drift result is robust; the
+    near-swath deposit depends on boom length and aircraft mass, which the
+    paper does not give. See chap24_report.md.
+    Still open: more field studies, turbulence and the wind profile.
     Why here: chapters 22 and 23 leave one thing unresolved, the fine-droplet
     fraction, and agriculture is where that fraction is actually measured.
     Spray drift is regulated, so droplet-spectra standards and field drift
