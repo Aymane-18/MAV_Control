@@ -98,7 +98,11 @@ class RangerModel:
         Va = np.maximum(np.sqrt(ur ** 2 + vr ** 2 + wr ** 2), 1.0)
         return R, Va, np.arctan2(wr, ur), np.arcsin(np.clip(vr / Va, -1, 1))
 
-    def deriv(self, x, u, wind):
+    def deriv(self, x, u, wind, ext=None):
+        """ext (optional, chapter 21): dict with 'mass' (n,) total mass in kg,
+        'F' (3, n) and 'M' (3, n) extra force and moment in the body frame
+        about the centre of gravity (e.g. from a water jet). The extra mass is
+        assumed to sit on the centre of gravity, so the inertia is unchanged."""
         k, Pp = self.k, self.P
         de, da, dr, dt, vb = u
         R, Va, al, be = self.air_data(x, wind)
@@ -115,17 +119,20 @@ class RangerModel:
         qS = qbar * Pp.S_wing
         Vd = vb * dt
         T = k['kT1'] * Vd ** 2 + k['kT2'] * Vd * Va
-        mg = Pp.mass * Pp.gravity
+        m = Pp.mass if ext is None else ext['mass']
+        mg = m * Pp.gravity
         Fx = qS * (-CD * ca + CL * sa) + T + R[2][0] * mg
         Fy = qS * (k['CY0'] + k['CYb'] * be + k['CYp'] * ph + k['CYr'] * rh + k['CYda'] * da + k['CYdr'] * dr) + R[2][1] * mg
         Fz = qS * (-CD * sa - CL * ca) + R[2][2] * mg
         L = qS * Pp.b * (k['Cl0'] + k['Clb'] * be + k['Clp'] * ph + k['Clr'] * rh + k['Clda'] * da + k['Cldr'] * dr) + k['kLt'] * Vd ** 2
         M = qS * Pp.c * (k['Cm0'] + k['Cma'] * al + k['Cmq'] * qh + k['Cmde'] * de) + k['kMt'] * Vd ** 2
         N = qS * Pp.b * (k['Cn0'] + k['Cnb'] * be + k['Cnp'] * ph + k['Cnr'] * rh + k['Cnda'] * da + k['Cndr'] * dr) + k['kNt'] * Vd ** 2
+        if ext is not None:
+            Fx, Fy, Fz = Fx + ext['F'][0], Fy + ext['F'][1], Fz + ext['F'][2]
+            L, M, N = L + ext['M'][0], M + ext['M'][1], N + ext['M'][2]
         uu, vv, ww = x[3], x[4], x[5]
         e0, e1, e2, e3 = x[6], x[7], x[8], x[9]
         G1, G2, G3, G4, G5, G6, G7, G8 = self.G
-        m = Pp.mass
         return np.array([
             R[0][0] * uu + R[0][1] * vv + R[0][2] * ww,
             R[1][0] * uu + R[1][1] * vv + R[1][2] * ww,

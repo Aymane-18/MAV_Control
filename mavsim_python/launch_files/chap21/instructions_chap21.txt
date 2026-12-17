@@ -1,0 +1,50 @@
+Chapter 21: water released from the aircraft in flight (simulation study)
+
+Chapters 19 and 20 each tested one part against measurements: the aircraft
+(with its autopilot) against real flights, and the water release against a
+fixed rig. This chapter joins them: the aircraft carries a tank, the valve
+opens in flight, the jet pushes on the aircraft and the aircraft gets
+lighter, and the autopilot has to cope.
+
+No measurements of liquid release from an aircraft in flight exist for this
+or a similar aircraft, so this chapter is a simulation study, not a
+validation. water_release/chap21_report.md lists what each part rests on and
+what would turn the study into evidence.
+
+Files
+  water_release/onboard_tank.py   pressurised tank (air expanding as water
+                                  leaves) or gravity door; flow and jet
+                                  force from the chapter 20 physics
+  models/ranger_dynamics.py       now accepts the total mass and extra
+                                  forces and moments (the jet)
+  water_release/coupled.py        aircraft + rebuilt INAV autopilot + tank,
+                                  stepped together; several scenarios at once
+  tools/run_chap21.py             the scenarios and the numerical checks
+  water_release/identified_envelope.json   the airspeed / angle of attack /
+                                  bank range the chapter 19 model was fitted
+                                  on; runs that leave it are flagged
+  water_release/chap21_report.md, chap21_release.png
+  mavsim_chap21.py                change the scenarios and compare
+
+Findings (0.5 kg of water on the 2.18 kg aircraft, 0.2 MPa, 4 mm nozzle)
+  - A downward jet pushes up with about 4.5 N, a fifth of the weight; the
+    aircraft rises about 6 m against keeping the water and the autopilot
+    pitches down to hold its altitude target. Scaling the jet force by the
+    chapter 20 error (-20 %) barely changes this.
+  - A gravity dump empties in about a second with almost no jet force; the
+    sudden loss of 0.5 kg gives a similar small climb.
+  - A jet pointing aft below the centre of gravity is extra thrust (4.5 N,
+    more than twice the cruise thrust) and a nose-up moment; the simulated
+    aircraft pitches up and leaves the envelope its model was fitted on
+    within 1.4 s. The size of that is the least certain result here (pitch
+    is the weakest axis of the chapter 19 model); the design lesson is not.
+  - If the tank air expands fast (adiabatic), the pressure is gone after
+    about 300 g and the rest dribbles out.
+  - Numerical checks: water bookkeeping exact to 1e-15 kg, jet force sign,
+    and halving the time step changes the results by centimetres.
+
+Found on the way: starting a simulation from a recorded state inherits the
+angle of attack implied by ground velocity minus the INAV horizontal wind,
+which misses vertical gusts (12.9 deg at this start, outside the identified
+2-9 deg). The start now takes the angle of attack from the measured lift,
+as chapter 19 does for its open-loop windows.
