@@ -1,0 +1,45 @@
+{
+ "title": "Chapter 24b: two more fixed-wing studies",
+ "honesty_note": "As in the first test, the outcomes were in the supplied material and were seen before this plan was written. The model is the one tested in 24a, unchanged (dye accounting and residue core included). Every choice below is from the sources or declared here before the model is run on these cases; nothing is fitted.",
+ "not_tested": {
+  "what": "the multirotor drone studies in the collection (Ahrens & Wegener 2026; Butler-Ellis et al. 2025; and the drone datasets)",
+  "why": "those sprays are carried down by rotor downwash at 2-4 m/s flight speed. This model has a fixed-wing wake only; running it on them would test nothing. Huang & Thomson (2011) gives no numbers, only significance tests."
+ },
+ "study_A": {
+  "data": "water_release/agri/sdtf_aerial.json",
+  "setup": "Cessna Ag Husky, 48 m/s, four passes 13.7 m apart, no swath adjustment; release 2.4 m (low) and 6.7 m (high); crosswind 4.36 m/s uniform, 24.7 C, 57.3 % RH (the overall means)",
+  "drop_sizes": "Rosin-Rammler through each treatment's Dv50 and volume below 141 um; the volume below 105 um is not used and checks it",
+  "assumptions": "wingspan 12.70 m; flying mass 1,400 kg (light: the test tank held 110 L); nozzles across 68 % of the span; non-volatile core 0.4 % of the drop volume (tracer at 10 % of a commercial rate in 29 L/ha)",
+  "compared": "ground deposit at the 23 m station (the summary's '25 ft' after its 50 ft shift), as a fraction of the application rate, from a 3 m wide band centred there",
+  "pass_mark": [
+   "fine / control deposit ratio within a factor 1.5 of the stated 2.0 (1.33 to 3.0)",
+   "high / low release ratio within a factor 1.5 of the stated 2.5 (1.67 to 3.75)",
+   "control deposit within a factor 2 of the stated 7.5 % of the application rate (3.75 to 15 %)"
+  ],
+  "also_reported": [
+   "share of the control leaving the field (stated 8 %)",
+   "deposit at 7.6 m over deposit at 23 m (stated about 3.5 for one-swath shift, which is 13.7 m not 15.2 m: indicative only)",
+   "coarse / control ratio (stated: substantially less)",
+   "boom 82 % against 68 % (stated: slight decrease with the shorter boom)",
+   "sensitivity: mass 1,100 and 1,700 kg; no wake; wind 3.4 and 5.4 m/s"
+  ]
+ },
+ "study_B": {
+  "data": "water_release/agri/martin_latheef2024.json, the treatment WITHOUT vortex generators (the model has no vortex generators)",
+  "setup": "Thrush 510G, 71.4 m/s, 3 m, 34 nozzles at 30 deg, 324 kPa, flow from 20 L/ha on a 20 m swath; crosswind 2.44 m/s uniform (mean of the five runs at 2 m), 27.4 C, 32 % RH; non-volatile core 0.25 %",
+  "drop_sizes": "only Dv50 = 203 um is published. Rosin-Rammler with that median and the spread exponent of the same nozzle body measured in the first study (CP11TT, q = 2.70). Sensitivity: q = 2.06 (the 4015 tip at 71.5 m/s in Fritz & Hoffmann 2016)",
+  "assumptions": "wingspan 14.48 m; flying mass 3,500 kg; nozzles across 75 % of the span",
+  "compared": "the shape of the ground deposit at the twelve stations from 25 m inside the swath to 50 m downwind. The paper's unit is relative (100 = its highest sample), so both profiles are scaled to their own mean over the twelve stations. Model deposit is taken in bands 2 m wide (1 m wide at the 0, 1 and 2 m stations)",
+  "pass_mark": [
+   "correlation between the two twelve-point profiles at least 0.8",
+   "deposit at 20 m over deposit at 0 m within a factor 2 of the measured 0.35 (0.17 to 0.69)"
+  ],
+  "also_reported": [
+   "the station of highest deposit (measured: 5 m downwind of the edge)",
+   "deposit at 50 m over deposit at 0 m (measured 0.043)",
+   "sensitivity: q = 2.06; boom 0.65 and 0.85; mass 3,000 and 4,000 kg; no wake; wind 2.16 and 2.74 m/s",
+   "the paper's vortex-generator treatment, for reference only"
+  ]
+ },
+ "sampling": "200,000 simulated drops per run; time step 0.02 s for 5 s then 0.1 s; drops followed to 400 m downwind"
+}

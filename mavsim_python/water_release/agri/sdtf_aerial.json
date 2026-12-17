@@ -1,0 +1,86 @@
+{
+ "source": "Spray Drift Task Force (1997), A Summary of Aerial Application Studies; Hewitt, Johnson, Fish, Hermansky & Valcore (2002), Environ. Toxicol. Chem. 21, 648-658. Both as reproduced in the supplied reference collection.",
+ "note": "The deposition curves themselves are published only as figures. What is transcribed here is what the two texts state in words and in Table 3 of Hewitt et al.",
+ "layout": {
+  "swaths": 4,
+  "lane_separation_m": 13.7,
+  "application_length_m": 650,
+  "stations_m": [
+   7.6,
+   15.2,
+   23,
+   31,
+   45,
+   61,
+   91,
+   137,
+   183,
+   305,
+   549,
+   792
+  ],
+  "swath_adjustment": "none flown; the 1997 summary shifts every curve 50 ft (15.2 m) upwind, so its '25 ft' is the 23 m station"
+ },
+ "aircraft": {
+  "type": "Cessna Ag Husky (piston)",
+  "speed_m_s": [
+   47,
+   52
+  ],
+  "boom_pct_semispan": 68,
+  "low_height_m": [
+   2.2,
+   2.9
+  ],
+  "high_height_m": [
+   6.9,
+   9.3
+  ],
+  "heights_in_1997_summary_ft": [
+   8,
+   22
+  ]
+ },
+ "weather_overall": {
+  "wind_mean_m_s": 4.36,
+  "temp_mean_C": 24.7,
+  "RH_mean_pct": 57.3,
+  "wind_in_1997_summary_mph": 10
+ },
+ "treatments": {
+  "control": {
+   "nozzle": "D6-46, 45 deg",
+   "pressure_kPa": 214,
+   "rate_L_ha": 29,
+   "Dv50_um": 263,
+   "below_105_pct": 7.8,
+   "below_141_pct": 15.0
+  },
+  "fine": {
+   "nozzle": "D4-45, 45 deg",
+   "pressure_kPa": 214,
+   "rate_L_ha": 15,
+   "Dv50_um": 173,
+   "below_105_pct": 17.6,
+   "below_141_pct": 33.8
+  },
+  "coarse": {
+   "nozzle": "D8-46, 0 deg (back)",
+   "pressure_kPa": 214,
+   "rate_L_ha": 64,
+   "Dv50_um": 340,
+   "below_105_pct": 2.0,
+   "below_141_pct": 6.0
+  }
+ },
+ "stated_results": {
+  "control_deposit_at_25ft_shifted": "1.2 oz/acre per 1 lb/acre applied = 7.5 % of the application rate",
+  "control_share_leaving_field_pct": 8,
+  "fine_over_control_at_25ft": 2.0,
+  "high_over_low_release_at_25ft": 2.5,
+  "no_adjustment_over_full_swath_adjustment_at_25ft": 3.5,
+  "coarse": "substantially less drift than the control (no number given)",
+  "boom_82_vs_68": "slight decrease with the shorter boom (no number given)",
+  "far_field": "approaching zero at 250 ft"
+ }
+}

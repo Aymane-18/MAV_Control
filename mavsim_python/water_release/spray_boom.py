@@ -17,22 +17,19 @@ spray_boom
       - the liquid is already drops: their sizes come from the spectrum the
         caller supplies
 
-    IMPORTANT, read before using the numbers
-      The drop-size spectrum is an INPUT, not a prediction. Published aerial
-      nozzle spectra (ASABE S572 classes; USDA-ARS aerial nozzle models) were
-      not available when this was written, so DEFAULT_SPECTRUM below is a
-      PLACEHOLDER, not measured data. Nothing in this module has been tested
-      against agricultural deposition measurements. Until it is, treat the
-      output as a demonstration of the mechanism, not as a prediction.
+    The drop-size spectrum is an INPUT, not a prediction. DEFAULT_SPECTRUM
+    below is illustrative only. The field tests (tools/test_spray_field.py,
+    tools/test_spray_field_b.py) use Rosin-Rammler distributions through
+    measured percentiles; see water_release/chap24_report.md.
 """
 import numpy as np
 
 from .cloud_model import (fly, RHO_A, G, GAL, FT, KNOT, Wake,
                           coverage_grid as _coverage_grid)
 
-# A placeholder spectrum: a gamma distribution of radius with a volume median
+# An illustrative spectrum: a gamma distribution of radius with a volume median
 # near 200 um, in the general region of a "medium" agricultural spray. It is
-# NOT from a standard or a measurement. Replace it with published data.
+# NOT from a standard or a measurement.
 DEFAULT_SPECTRUM = dict(kind='gamma', k=4.0, r_mean=1.0e-4, placeholder=True)
 HECTARE = 1.0e4             # m2
 
@@ -52,6 +49,13 @@ def rosin_rammler(Dv10, Dv90):
     X = Dv90 / np.log(10.0) ** (1 / q)
     return dict(kind='rosin_rammler', X=float(X), q=float(q),
                 Dv50=float(X * np.log(2.0) ** (1 / q)), Dv10=float(Dv10), Dv90=float(Dv90))
+
+
+def rosin_rammler_points(d1, F1, d2, F2):
+    """the Rosin-Rammler volume distribution through two points (diameter m, volume fraction below)"""
+    q = np.log(np.log(1 / (1 - F1)) / np.log(1 / (1 - F2))) / np.log(d1 / d2)
+    X = d1 / np.log(1 / (1 - F1)) ** (1 / q)
+    return dict(kind='rosin_rammler', X=float(X), q=float(q), Dv50=float(X * np.log(2.0) ** (1 / q)))
 
 
 def rr_volume_below(spec, d):
