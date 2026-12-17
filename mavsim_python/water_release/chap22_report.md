@@ -199,3 +199,21 @@ Both row sets were seen before (the 44 to build chap22/22b, the 31 for its one t
 
 ![patchiness](chap22_patchiness.png)
 
+
+## Chapter 22d: cloud width and patchiness fitted together
+
+Plan: water_release/chap22d_joint_plan.json (commit 9cde6a7). The cloud (chapter 22b form) and the patchiness (chapter 22c form) were fitted together on the 75 table rows already used and on 21 per-drop maps, leaving out every map from the ten reports reserved as the test. The model was frozen in commit c3ad093 before any test table was read.
+
+Chosen: sigma = 0.6, Lx = 20 ft, Ly = 4 ft; cloud a = 64.1 ft, b = 9.6e-14, beta = -0.09, gamma = 1.54, k = 3.11. The fit drops the height dependence (b near 0) and makes the width grow strongly with airspeed (gamma 1.5); with only 75 table maxima these values are not well pinned down.
+
+In-sample fit (these rows were used to fit; this is not a test):
+
+| rows | predictor | within a factor of 2 | RMS log error |
+|---|---|---|---|
+| 44 chapter 22 rows | chapter 22b smooth | 80 % | 0.62 |
+| 44 chapter 22 rows | joint (22d) | 95 % | 0.34 |
+| 31 rows of the 22b test | chapter 22b smooth | 52 % | 2.19 |
+| 31 rows of the 22b test | joint (22d) | 84 % | 0.50 |
+
+**Test status: not run.** The plan reserved Table 2 of ten untouched reports (Marsh and Ayres Thrush, Bambi 324, Griffith 100, and six 2001 helibucket reports) and required each to state its flow rate or discharge time. None does: the Thrush reports give door openings only, the buckets give volumes only. By the plan's own rule all ten are dropped, so the joint model has no clean test yet. Changing the rule now (assuming a flow) would add a free choice after the fact; that is left as an explicit decision, not taken here.
+
