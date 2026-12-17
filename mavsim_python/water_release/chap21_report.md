@@ -43,3 +43,9 @@ Start: the angle of attack at the start comes from the measured lift (the accele
 
 - A flight of this (or a similar) aircraft with a known tank, logging the valve command, tank pressure or water mass, and the usual telemetry; even one release would test the coupling.
 - A static test of the actual 4 mm nozzle and tank: flow and thrust against tank pressure, including start-up.
+
+## Follow-up: where the water lands
+
+This chapter ends at the outlet. Section 23.4 of `chap23_report.md` feeds these simulated flights into the drop model of
+chapter 23 and lands the water (a simulation study; no measurements exist to test it). For the downward jet and the gravity
+dump, the aircraft's reaction to the release moves the ground pattern by half a metre or less, the same as random noise.

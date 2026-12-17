@@ -48,3 +48,10 @@ angle of attack implied by ground velocity minus the INAV horizontal wind,
 which misses vertical gusts (12.9 deg at this start, outside the identified
 2-9 deg). The start now takes the angle of attack from the measured lift,
 as chapter 19 does for its open-loop windows.
+
+Where the released water lands
+  This chapter stops when the water leaves the aircraft. Section 23.4
+  (water_release/jet_release.py, tools/trajectory_to_ground.py) takes the
+  flights simulated here and lands their water. Its finding for this chapter:
+  the aircraft's reaction to the release does not move the ground pattern;
+  the path the aircraft is flying does. See water_release/chap23_report.md.

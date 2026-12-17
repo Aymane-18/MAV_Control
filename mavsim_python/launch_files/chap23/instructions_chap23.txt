@@ -65,6 +65,22 @@ baseline to beat.
        python tools/write_chap23_report.py    (rebuilds the whole report)
   Files: water_release/chap23c_spectrum_plan.json, chap23c_spectrum.json
 
+23.4 From the flown trajectory to the ground (simulation study, not validated)
+  - water_release/jet_release.py feeds a chapter 21 flight (position,
+    attitude, velocity and tank outflow at every step) into the drop flight of
+    this chapter, so a simulated Ranger release now produces a ground pattern.
+  - tools/trajectory_to_ground.py lands each chapter 21 release from the
+    aircraft's own flight, from the keep-the-water flight, and from straight
+    level flight.
+  - The aircraft's reaction to the release does not move the water (0.5 m on a
+    53 m line, the same as random noise). The path it is flying does: in a
+    gentle turn the water follows the curve, and assuming straight flight puts
+    the far end of the line 4 m off. The backward jet moves the pattern 10 m,
+    but that release is outside the range the aircraft model was fitted on.
+  Run: python tools/trajectory_to_ground.py ; python tools/write_chap23_report.py
+  Files: water_release/chap23d_trajectory_plan.json, chap23d_trajectory.json,
+  chap23_trajectory.png
+
 Later chapters: see launch_files/ROADMAP.txt
   - Chapter 24 (next): agricultural application. Only the release stage
     changes (a spray boom instead of a cascading load); the drop flight of

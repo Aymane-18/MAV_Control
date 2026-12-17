@@ -133,6 +133,58 @@ crosswind behaviour of the fine fraction: the model puts far too much liquid far
 fix that without breaking the volume balance. Settling it needs a measurement nobody has published, of drop sizes in a
 full-scale release.
 
+## 23.4 From the flown trajectory to the ground
+
+Plan: water_release/chap23d_trajectory_plan.json (commit 4fad555). **A simulation study: no measurements exist of where a
+small UAV's water lands, so nothing in this section is validated.** It has the same standing as chapter 21.
+
+Sections 23.1 to 23.3 land an airtanker's load from a prescribed flight: straight, level, constant speed. Chapter 21 flies
+the Ranger 2400 through a water release in the closed loop and shows the aircraft reacting to it, but its water never
+reached the ground: the two were not connected. `water_release/jet_release.py` connects them. At every time step of the
+chapter 21 simulation it emits the water leaving the tank at the outlet, with the aircraft's velocity plus the jet's,
+turned by the aircraft's attitude, and hands the drops to the same `cloud_model.fly` the rest of this chapter uses. The
+load-breakup stage of 23.1 does not apply to a 4 mm jet, so drop sizes come from the largest drop the airflow lets survive
+(critical Weber number 12, Hinze 1955); the mean size taken from it is an assumption, and every case below was repeated
+with it halved and doubled.
+
+Each release (IDF_DS lap 90, from 85 m at 11.4 m/s, wind 1.1 m/s) was landed three ways: from the aircraft's own simulated flight (A), from the
+keep-the-water flight with the same release (B: same autopilot and path, no reaction), and from straight level flight
+continued from the moment the valve opens (C: what 23.1 assumes).
+
+| release | lasts | aircraft leaves the keep-the-water path by | line on the ground | shift A from B | overlap A,B | shift A from C | overlap A,C | two seeds of A |
+|---|---|---|---|---|---|---|---|---|
+| jet down (4 mm, 0.2 MPa) | 6.2 s | 3.3 m | 53 m | 0.5 m | 0.97 | 0.9 m | 0.52 | 0.97 |
+| gravity dump (3 cm door) | 1.3 s | 0.0 m | 15 m | 0.0 m | 1.00 | 0.5 m | 0.95 | 0.98 |
+| jet aft (4 mm, 0.2 MPa) | 8.4 s | 51.6 m | 36 m | 10.4 m | 0.60 | 11.7 m | 0.23 | 0.97 |
+
+**The aircraft's reaction to the release does not move the water.** For the downward jet the aircraft departs from the
+keep-the-water path by 3.3 m, and the pattern moves 0.5 m on a 53 m line: an overlap of 0.97, the same as two random seeds of one case. The gravity dump is over in
+1.3 s, before the aircraft has left its path. So for the releases chapter 21 can model, feeding the reaction
+back into the ground pattern changes nothing measurable.
+
+**The path the aircraft is actually flying does.** The autopilot was in a gentle turn on this leg, about 3 m of sideways
+travel in 70 m. The water follows that curve; the straight-flight assumption lays it along the tangent instead, and by the
+end of the downward-jet release the two lines are 4 m apart. The centroid moves only 0.9 m, but the line is
+about 2 m wide, so the overlap falls to 0.52, below the 0.8 the plan set. (That overlap is
+counted on 2 m cells, which is strict for a line this narrow.) The flown trajectory matters, then, through where the
+aircraft is and where it is heading, not through its reaction to letting the water go.
+
+**The backward jet is a different case.** There the aircraft leaves its path by 52 m and the line on the ground is
+36 m long instead of 80 m, an overlap of 0.60. But chapter 21 already flags this release as
+taking the aircraft outside the envelope its model was fitted on, so this is a description of what the simulation does, not
+a prediction.
+
+| drop-size assumption | jet down: overlap A,B / A,C | gravity dump | jet aft |
+|---|---|---|---|
+| half the assumed size | 0.96 / 0.58 | 1.00 / 0.95 | 0.63 / 0.32 |
+| as assumed | 0.97 / 0.52 | 1.00 / 0.95 | 0.60 / 0.23 |
+| double | 0.98 / 0.64 | 0.98 / 0.71 | 0.55 / 0.21 |
+
+The readings above hold across the assumed drop sizes: the reaction never matters for the downward jet or the dump, and
+the backward jet always does.
+
+![trajectory to ground](chap23_trajectory.png)
+
 ### Sources used in this chapter
 
 | source | what was taken |
@@ -142,6 +194,7 @@ full-scale release.
 | Legendre (2024), via Denner (2026), arXiv 2603.11855 | drop sizes: gamma distributions, k 4.7 / 4 / 11 with mean radii 339 / 669 / 319 um |
 | Clift & Gauvin (1971); Beard & Pruppacher (1971); Stull (2011) | drop drag, Sherwood number, wet-bulb temperature |
 | Prandtl lifting-line theory (textbook) | the trailing vortex pair of 23.2 |
+| Hinze (1955), AIChE J. 1, 289 | critical Weber number for the largest stable drop, 23.4 |
 | Amorim (2011) Parts I and II, Int. J. Wildland Fire 20, 384 and 394 | tank exit speed and initial jet radius; drop conditions; a fitted model reaches 90 % within a factor of 2 |
 | USDA FS NTDP 1351-2802 (2017), Gum-Thickener Study | the 24 low-viscosity drops tested here, and the 2,010 x 225 ft cup grid |
 

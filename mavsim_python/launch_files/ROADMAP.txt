@@ -27,6 +27,8 @@ Done
       23.2 the wake and the finite test grid: both too small to explain how
            much of a load goes missing.
       23.3 what drop-size spectrum would be needed, as a diagnostic.
+      23.4 the chapter 21 flight fed into the drop model, so a simulated
+           Ranger release lands on the ground (simulation study).
     Depends on chapter 22 only for its test data and its baseline.
 
 Next
