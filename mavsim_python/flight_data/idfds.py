@@ -65,6 +65,12 @@ CHANNELS = {
     'target_north':    ('navTgtPos[0]', lambda v: v / 100, 'm', 'INAV navigation target (active waypoint), cm north of home'),
     'target_east':     ('navTgtPos[1]', lambda v: v / 100, 'm', 'navigation target, cm east of home'),
     'target_altitude': ('navTgtPos[2]', lambda v: v / 100, 'm', 'navigation target altitude, cm above home'),
+    # autopilot internals (the chapter 19 closed loop starts its controller from these)
+    'rate_I_roll':  ('axisI[0]', lambda v: v, '-', 'INAV roll rate-loop integrator'),
+    'rate_I_pitch': ('axisI[1]', lambda v: v, '-', 'INAV pitch rate-loop integrator'),
+    'pos_I':        ('fwPosI', lambda v: v, '-', 'INAV heading controller integrator'),
+    'alt_I':        ('fwAltI', lambda v: v, '-', 'INAV altitude controller integrator'),
+    'alt_out':      ('fwAltOut', lambda v: v, '-', 'INAV altitude controller output (pitch command x 1/0.06 deg)'),
     'waypoint':   ('activeWpNumber', lambda v: v, '-', 'active mission waypoint'),
     'nav_state':  ('navState', lambda v: v, '-', 'INAV navigation state (17 = waypoint mission)'),
 }
@@ -87,39 +93,33 @@ GPS_CHANNELS = {
 OPTIONAL = {'wind_north', 'wind_east', 'waypoint'}
 
 def flown_waypoints(rec):
-    """the mission waypoints as INAV flew them: each distinct navigation
-    target, in the order it became active (north, east, altitude in m),
-    and INAV's number for each"""
+    """the mission waypoints as INAV flew them, in the order they became
+    active: (north, east, altitude) in m, and INAV's number for each.
+
+    North and east are the navigation target while the waypoint is active.
+    The altitude target is not the waypoint altitude: INAV moves it linearly
+    with the distance still to go, from the aircraft's altitude when the leg
+    starts to the waypoint altitude at the waypoint, so the waypoint altitude
+    is where that straight line reaches zero distance."""
     s = rec.streams['telemetry']
-    P = np.column_stack((s['target_north'], s['target_east'], s['target_altitude']))
+    P = np.column_stack((s['target_north'], s['target_east']))
     change = np.nonzero(np.any(np.abs(np.diff(P, axis=0)) > 0.5, axis=1))[0] + 1
     starts = np.concatenate(([0], change))
-    # keep targets held for at least 2 s (short ones are transients)
     ends = np.concatenate((change, [len(P)]))
-    keep = [i for i, j in zip(starts, ends) if s.t[j - 1] - s.t[i] > 2.0]
-    numbers = s['waypoint'][keep] if not np.all(np.isnan(s['waypoint'])) else np.arange(1, len(keep) + 1)
-    return P[keep], numbers.astype(int)
+    W, numbers = [], []
+    for i, j in zip(starts, ends):
+        if s.t[j - 1] - s.t[i] <= 2.0:            # transients
+            continue
+        d = np.hypot(s['target_north'][i:j] - s['north'][i:j], s['target_east'][i:j] - s['east'][i:j])
+        h = s['target_altitude'][i:j]
+        if np.ptp(d) > 5.0 and np.ptp(h) > 0.05:
+            h_wp = float(np.polyfit(d, h, 1)[1])   # value at zero distance
+        else:
+            h_wp = float(h[-1])
+        W.append((P[i, 0], P[i, 1], h_wp))
+        numbers.append(s['waypoint'][i] if not np.isnan(s['waypoint'][i]) else len(numbers) + 1)
+    return np.array(W), np.array(numbers).astype(int)
 
-
-# from the paper (Garcia Gascon et al., Scientific Data 13:364, 2026, Methods),
-# with what each value rests on
-AIRFRAME = {
-    'model': 'Volantex Ranger 2400, high wing, conventional tail (dual ailerons, elevator, rudder)',
-    'wingspan_m': 2.40,
-    'fuselage_length_m': 1.10,
-    'wing_area_m2': (0.42, 0.45),          # paper: "approximate", 42-45 dm^2
-    'mean_chord_m': (0.18, 0.20),          # paper: "estimated"
-    'airfoil': 'Clark Y-like, 11-12 % thick, no washout',
-    'mass_without_battery_kg': 1.590,      # SpeedyBee configuration
-    'battery_kg': 0.590,                   # "4S 10000 mAh: 590 g". The paper's battery section
-                                           # also gives 305 g / 5000 mAh for a 4S2P pack of 5000 mAh
-                                           # cells, which is not self-consistent (2P doubles the capacity)
-    'takeoff_mass_kg': 2.18,               # 1.590 + 0.590
-    'cruise_speed_mps': (14, 17),
-    'stall_speed_mps': 9,                  # paper: "~9 m/s"
-    'motor': '4023-class outrunner, 1050 KV, rear-mounted (pusher), 10 in two-blade folding propeller, 4S',
-    'airspeed_sensor': 'none logged on the SpeedyBee aircraft (the Pixhawk aircraft has a DroneCAN Pitot)',
-}
 
 KNOWN_ISSUES = [
     ('info', 'airspeed is not logged in the SpeedyBee/INAV files; Va in state_at() is ground speed minus INAV wind estimate'),

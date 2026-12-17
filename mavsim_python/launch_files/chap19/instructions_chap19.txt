@@ -69,3 +69,30 @@ What this supports, and what it does not
     reports the errors rather than passing or failing a gate.
   - Next: close the loop (an INAV-like autopilot around the model) so that
     longer predictions are compared like for like.
+
+Closed loop: the model flown by the INAV autopilot rebuilt from its logs
+  controllers/inav_autopilot.py      INAV 7.1 fixed-wing cascade (waypoint
+                                     navigation, angle loop, rate loop,
+                                     mixer), every gain identified from the
+                                     logged setpoints and PID terms of the
+                                     development laps
+  flight_data/closed_loop.py         model + autopilot from a recorded start
+                                     (state, integrators, throttle trim);
+                                     nothing recorded later is used
+  flight_data/closed_loop_report.md  results on the 20 withheld laps
+  mavsim_chap19_closed_loop.py       real aircraft (orange) and closed loop
+                                     (blue), restarted every 60 s
+
+  What the logs showed: the target heading is the bearing to the active
+  waypoint; the next waypoint becomes active within 50 m; the altitude target
+  moves linearly with the distance still to go; the navigation integrators
+  stop while their outputs are saturated (anti-windup).
+
+  Results (medians on withheld laps, closed loop vs holding the state vs
+  the open-loop model): position after 30 s 34 m vs 220 m vs 235 m, after
+  60 s 57 m vs 787 m vs 375 m; altitude after 60 s 6.1 m vs 55 m vs 205 m;
+  heading after 60 s 13 deg vs 130 deg vs 85 deg. Over whole laps the
+  simulated aircraft stays a median 10.6 m from the real track, but it flies
+  ~2.8 m/s faster and so arrives at the waypoints early (8 % of the lap).
+  A closed-loop refit of drag and thrust to remove that was tried on the
+  development laps and rejected, because it made other laps worse.
