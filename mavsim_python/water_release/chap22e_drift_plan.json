@@ -1,0 +1,20 @@
+{
+ "title": "Chapter 22e: drift and drop height added to the joint ground-pattern model",
+ "frozen_before": "the water drops at dial setting 4 of the 2017 Gum-Thickener Study were read (only their existence, six rows on page 14, was checked)",
+ "source": "USDA Forest Service NTDP 1351-2802, Gum-Thickener Study (2017): per-drop speed, height, wind speed and direction (degrees clockwise off the nose), volume, percent recovered, line length per coverage level",
+ "fit_set": {
+  "drops": "low-viscosity liquids only: the six water drops at dial setting 2 (already used in chapter 22d) and every unthickened-retardant drop (7-12 cP, close to water) at dial settings 2 and 4",
+  "why_not_thickened": "the study shows thickened retardants recover 82-87 % against 57-61 % for water and unthickened; their break-up and drift differ"
+ },
+ "test_set": "every water drop at dial setting 4 (about 507 gal/s): line lengths at every coverage level given, and percent recovered",
+ "conditions": "volume, height, wind per drop; airspeed per drop where given, else 125 kn (stated); flow 253 gal/s at dial 2 and 507 gal/s at dial 4 (stated as approximate)",
+ "model": {
+  "base": "chapter 22d joint model, frozen (cloud width and patchiness)",
+  "recovery": "fraction reaching the ground f = exp(-(m0 + m1 w) h / 100), w wind speed (mph), h height (ft); the lost part never lands; the landed volume is f V",
+  "drift_spread": "across-track width sigma_w -> sqrt(sigma_w^2 + (kappa w_cross h / 100)^2), w_cross = w |sin(direction)| (mph): fine drops carried sideways while falling",
+  "not_modelled": "along-track wind, evaporation separately from drift, terrain"
+ },
+ "fitting": "m0, m1 by least squares on the recovered fractions of the fit drops; then kappa by least squares on ln((pred+10)/(meas+10)) of the fit drops' line lengths, with m0, m1 held",
+ "scores": "on the test drops: RMS ln((pred+10)/(meas+10)) and within a factor of 2 for the line lengths; recovered percent predicted against measured",
+ "success": "the drift-and-height model has a lower RMS log error than the frozen chapter 22d model on the test line lengths, and predicts the recovered percent within 15 points for at least 4 of the 6 test drops"
+}
