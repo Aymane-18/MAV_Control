@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / 'tools'))
 from water_release.cloud_model import run, line_lengths, Wake, GAL, FT, KNOT
 import drift_ground_pattern as D
+from water_release.parallel import run_cases
 
 WR = ROOT / 'water_release'
 PLAN = json.load(open(WR / 'chap23_wake_plan.json'))
@@ -45,17 +46,23 @@ def one(d, use_wake, n=N, seed=1):
                wind=wind, T_a=293.15, RH=0.3, n_drops=n, seed=seed, history=True, mass='load', wake=wake)
 
 
+def both(d):
+    """one drop, without and with the wake (a pool worker)"""
+    out = {}
+    for key, wk in (('nowake', False), ('wake', True)):
+        r = one(d, wk)
+        out[key] = dict(all=100 * r['recovered'], grid=100 * caught(r),
+                        ll5=line_lengths(r, LEV, 5.0, 5.0), ll15=line_lengths(r, LEV, 15.0, 15.0),
+                        width=float((r['y'].max() - r['y'].min()) / FT) if len(r['y']) else 0.0)
+    return out
+
+
 def main():
     drops = [x for x in json.load(open(WR / 'gum_study_drops.json'))['drops']
              if x['chemical'].lower() == 'water' or x['chemical'].lower().startswith('unthick')]
     rows, recs = [], []
-    for d in drops:
-        out = {}
-        for key, wk in (('nowake', False), ('wake', True)):
-            r = one(d, wk)
-            out[key] = dict(all=100 * r['recovered'], grid=100 * caught(r),
-                            ll5=line_lengths(r, LEV, 5.0, 5.0), ll15=line_lengths(r, LEV, 15.0, 15.0),
-                            width=float((r['y'].max() - r['y'].min()) / FT) if len(r['y']) else 0.0)
+    outs = run_cases(both, [dict(d=d) for d in drops])
+    for d, out in zip(drops, outs):
         recs.append(dict(drop=d['drop'], measured=d['recovered_pct'],
                          nowake_all=out['nowake']['all'], nowake_grid=out['nowake']['grid'],
                          wake_all=out['wake']['all'], wake_grid=out['wake']['grid'],

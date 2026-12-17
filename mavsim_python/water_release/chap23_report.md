@@ -66,7 +66,7 @@ some liquid lands beyond them and is counted as lost. Counting only what falls i
 | everything that lands (23.1) | 17.0 | +11.6 |
 | only what lands on the cup grid | 26.3 | -16.5 |
 | with the wake, everything that lands | 17.9 | +13.0 |
-| with the wake, on the cup grid | 25.1 | -16.1 |
+| with the wake, on the cup grid | 25.1 | -16.2 |
 
 The grid cut swings the error from too much landing to too little: it overshoots. What sits between the two is the width of
 the pattern, and the model throws too much liquid too far sideways in a crosswind.
@@ -78,9 +78,13 @@ almost nothing:
 | line lengths | RMS log error | within a factor of 2 |
 |---|---|---|
 | 23.1 model, 5 ft cells | 0.402 | 92 % |
-| with the wake, 5 ft cells | 0.467 | 91 % |
+| with the wake, 5 ft cells | 0.467 | 89 % |
 | 23.1 model, 15 ft cells | 1.151 | 81 % |
-| with the wake, 15 ft cells | 1.260 | 80 % |
+| with the wake, 15 ft cells | 1.279 | 80 % |
+
+A timing error in the wake was found and fixed after this section was first written (the vortex age was counted from the
+start of the release instead of from when each part of the load left the aircraft, so later parts met the wake up to 4 s
+late). The table above is after the fix; the numbers moved in the second decimal and the conclusion did not.
 
 **Both stages fail their pre-registered bar** (recovered-share error under 10 points with the line lengths no worse than
 0.47). The useful conclusion is a negative one: for an airtanker this size the wake vortices are too weak to lose a third of

@@ -137,9 +137,14 @@ class Wake:
         self.w0 = self.gamma0 / (2 * np.pi * self.bp)      # descent speed of the pair
         self.decay_s = decay_s
 
-    def velocity(self, x, y, z, t, height_m):
-        """air velocity (m/s) induced at points (x, y, z) at time t since release"""
-        age = np.maximum(t - x / self.U, 0.0)              # the pair at this x was shed earlier
+    def velocity(self, x, y, z, t, height_m, x_rel=None):
+        """air velocity (m/s) induced at points (x, y, z), t seconds after release.
+
+        The vortex pair at a point was shed when the aircraft passed it. A drop
+        released at x_rel has since moved to x, so the pair it now sits in is
+        t - (x - x_rel) / U old. (Without x_rel the old convention applies:
+        everything released at t = 0 from x = 0.)"""
+        age = np.maximum(t - (x - (0.0 if x_rel is None else x_rel)) / self.U, 0.0)
         g = self.gamma0 if self.decay_s is None else self.gamma0 * np.exp(-age / self.decay_s)
         z_v = np.maximum(height_m - self.w0 * age, self.bp / 2)   # stops descending in ground effect
         v = np.zeros((len(np.atleast_1d(x)), 3))
@@ -153,7 +158,8 @@ class Wake:
 
 
 def fly(pos, vel, r, w, rho_l=1000.0, wind=(0.0, 0.0), wake=None, height_m=0.0, dt=0.02,
-        evaporate=True, T_a=293.15, RH=0.3, t0=0.0, max_steps=20000, record=None, frames=None):
+        evaporate=True, T_a=293.15, RH=0.3, t0=0.0, max_steps=20000, record=None, frames=None,
+        x_rel=None, record_points=2500):
     """fly drops to the ground: drag, wind, an optional wake, and evaporation.
 
     Shared by the airtanker release (run) and the spray boom (spray_boom), so
@@ -169,7 +175,8 @@ def fly(pos, vel, r, w, rho_l=1000.0, wind=(0.0, 0.0), wake=None, height_m=0.0, 
         idx = np.flatnonzero(alive)
         air = np.broadcast_to(wind3, (len(idx), 3))
         if wake is not None:
-            air = air + wake.velocity(pos[idx, 0], pos[idx, 1], pos[idx, 2], t_fly, height_m)
+            air = air + wake.velocity(pos[idx, 0], pos[idx, 1], pos[idx, 2], t_fly, height_m,
+                                      None if x_rel is None else x_rel[idx])
         u_rel = vel[idx] - air
         sp = np.linalg.norm(u_rel, axis=1)
         Re = 2 * r[idx] * RHO_A * sp / MU_A
@@ -186,9 +193,9 @@ def fly(pos, vel, r, w, rho_l=1000.0, wind=(0.0, 0.0), wake=None, height_m=0.0, 
         alive[idx[(pos[idx, 2] <= 0) | (r[idx] < 2e-5)]] = False
         steps += 1
         if record and frames is not None and steps % record == 0 and len(frames) < 2000:
-            sub = np.arange(0, n, max(1, n // 2500))
+            sub = np.arange(0, n, max(1, n // record_points))
             frames.append(dict(t=float(t_fly), phase='drops', pos=pos[sub].copy(),
-                               r=r[sub].copy(), alive=alive[sub].copy()))
+                               r=r[sub].copy(), alive=alive[sub].copy(), index=sub))
     return pos, vel, r, w, (r >= 2e-5) & (pos[:, 2] <= 0), t_fly
 
 
@@ -259,7 +266,7 @@ def run(volume_m3, q_m3s, U, height_m, rho_l=1000.0, sigma=0.072, wind=(0.0, 0.0
     # --- stage 4: flight
     pos, vel, r, w, keep, t_fly = fly(pos, vel, r, w, rho_l=rho_l, wind=wind, wake=wake, height_m=height_m,
                                       dt=dt, evaporate=evaporate, T_a=T_a, RH=RH, t0=float(t),
-                                      record=record, frames=frames)
+                                      record=record, frames=frames, x_rel=x_off)
     hist['evaporated_fraction'] = float(1 - w[keep].sum() / volume_m3)
     xs, ys, ws = pos[keep, 0], pos[keep, 1], w[keep]
     return dict(x=xs, y=ys, w=ws, volume_m3=volume_m3, landed_m3=float(ws.sum()),

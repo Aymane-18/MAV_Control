@@ -111,6 +111,10 @@ for k, nm in (('nowake_5', '23.1 model, 5 ft cells'), ('wake_5', 'with the wake,
               ('nowake_15', '23.1 model, 15 ft cells'), ('wake_15', 'with the wake, 15 ft cells')):
     A(f"| {nm} | {lsc[k]['rms_log']:.3f} | {100 * lsc[k]['within2']:.0f} % |")
 A('')
+A('A timing error in the wake was found and fixed after this section was first written (the vortex age was counted from the')
+A('start of the release instead of from when each part of the load left the aircraft, so later parts met the wake up to 4 s')
+A('late). The table above is after the fix; the numbers moved in the second decimal and the conclusion did not.')
+A('')
 A('**Both stages fail their pre-registered bar** (recovered-share error under 10 points with the line lengths no worse than')
 A('0.47). The useful conclusion is a negative one: for an airtanker this size the wake vortices are too weak to lose a third of')
 A('a load. Their induced speeds are around 1 m/s against fall speeds of 4-8 m/s for the drops that carry the volume.')
