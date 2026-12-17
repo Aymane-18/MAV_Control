@@ -1,0 +1,44 @@
+Chapter 20: water release and the load on the mount (steady state)
+
+Before liquid is released from an aircraft (chapter 21), the release itself
+has to be right on its own: how much water flows for a given pressure, and
+what force the jets put on their mount. This chapter checks that on a fixed
+rig, separately from any aircraft.
+
+Data
+  No open dataset of liquid release from a small UAV was found. The best
+  published rig measurements are those of the "Dragon Firefighter" flying
+  hose: Yamauchi et al. (2023), Front. Robot. AI 10:1273676 (open access).
+  Their raw data is only available on request, so the points of their
+  Figure 4 were digitised (water_release/dff_benchmark.json records how,
+  and the reading uncertainty: 0.6 N, 0.4 L/min, 0.003 MPa):
+    - Figure 4C: force on a six-axis sensor holding one nozzle unit (four
+      6 mm jets straight down) fed by a 2 m hose, 0.1-0.8 MPa, 8 points
+    - Figure 4B: flow of each outlet of the 4 m two-unit robot at 0.6, 0.7
+      and 0.8 MPa (means of three 10 s collections)
+
+Files
+  water_release/hose_nozzle.py        the flow network (the paper's
+                                      equations 2-7, Table 1) and the jet
+                                      force; release() returns the water
+                                      mass flow and the force on the mount
+                                      for any nozzle directions
+  water_release/chap20_comparison_plan.json   frozen before the model
+  tools/validate_nozzle.py            runs that plan
+  water_release/chap20_report.md, chap20_comparison.png   results
+  mavsim_chap20.py                    interactive: pressure slider
+
+Results
+  - The model, implemented from the printed equations, reproduces the
+    authors' own simulation within 1 % (middle unit) to 7 % (head unit).
+  - Against the measurements: head-unit flow within about 5 %; middle-unit
+    flow up to 24 % too high; force on the mount always too high, +20 % on
+    average (+28 % at 0.1 MPa, +14 % at 0.8 MPa). The paper itself reports
+    about 20 %, which independently checks the digitising.
+  - A jet contraction coefficient fitted only to the flows of the other rig
+    (0.82) halves the force error (RMS 10.5 -> 5.3 N) but makes the head
+    flows 2-10 % low: flow and force errors do not share one cause.
+
+What this supports: steady flow and steady mount force for this hardware,
+0.1-0.8 MPa, within the errors above. Not supported: start-up/shut-down
+transients, other nozzles or pressures, moving nozzles, where the water lands.

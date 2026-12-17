@@ -135,8 +135,8 @@
   ]
  },
  "published_simulation": {
-  "force_line_N_per_MPa": 136.7,
-  "force_line_intercept_N": 8.57,
+  "force_line_N_per_MPa": 151.7,
+  "force_line_intercept_N": 0.16,
   "flow_curves_L_per_min_at_0.4_to_0.8_MPa": {
    "Q1r": [
     31.31,
@@ -166,7 +166,8 @@
     50.89,
     54.29
    ]
-  }
+  },
+  "note": "line fitted to the orange pixels of Figure 4C after removing the legend dash (an earlier fit that included the legend gave 136.7 P + 8.6 and was wrong)"
  },
  "paper_statements": [
   "head unit flow: simulation within about 10 %",
