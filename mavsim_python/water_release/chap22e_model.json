@@ -1,0 +1,15 @@
+{
+ "plan": "water_release/chap22e_drift_plan.json",
+ "base": "chap22d_model.json (frozen)",
+ "m0": 0.12978789778599947,
+ "m1": 0.012203318159754594,
+ "kappa": 0.4877352595028829,
+ "fit": {
+  "n_drops": 18,
+  "n_rows": 191,
+  "recovery_rms_points": 11.214134136227601,
+  "msle_22e": 0.2662161774910839,
+  "msle_22d": 0.45630592518407675,
+  "msle_recovery_only": 0.26634300203844896
+ }
+}
