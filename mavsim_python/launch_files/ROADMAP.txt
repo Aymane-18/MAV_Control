@@ -39,8 +39,10 @@ Next
     and in the Spray Drift Task Force studies. They do NOT reproduce the
     width of the ground deposit (Martin & Latheef 2024) or the effect of
     release height (Task Force). See chap24_report.md, sections 24a and 24b.
-    Likely cause, untested: no turbulence and no wind profile in the drop
-    flight. Adding them would also bear on chapter 23's missing liquid.
+    A wind profile and turbulence were then added and everything re-tested
+    (24c): almost no change, so ambient turbulence is ruled out. What is left
+    is the aircraft's own near wake, which this model treats as a bare
+    vortex pair.
     Not attempted: multirotor drones, which need a rotor-downwash model.
     Why here: chapters 22 and 23 leave one thing unresolved, the fine-droplet
     fraction, and agriculture is where that fraction is actually measured.
@@ -69,5 +71,5 @@ How these chapters are kept honest
 ----------------------------------
 Each one freezes its plan in a commit before the data it will be judged on is
 opened, and reports the pre-registered pass mark whether it is met or not.
-Several of these chapters record a failure (22b, 22e, 23.2, 24b) or a correction
+Several of these chapters record a failure (22b, 22e, 23.2, 24b, 24c) or a correction
 to an earlier claim (23.1); those are part of the result, not footnotes.

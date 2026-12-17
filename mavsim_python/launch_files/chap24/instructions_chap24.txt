@@ -59,8 +59,18 @@ Second test, 24b (tools/test_spray_field_b.py, about 25 minutes on 4 cores)
 
   What holds across all three tests: the effect of drop size on drift.
   What does not: the width of the ground deposit and the effect of release
-  height. The model has no turbulence and no wind profile, so every drop of
-  one size follows one path; that is the likely cause, not yet tested.
+  height.
+
+Third step, 24c (tools/retest_turbulence.py, about an hour on 4 cores)
+  A log wind profile and surface-layer turbulence were added to the drop
+  flight (option abl= in cloud_model.fly, off by default) and chapters 23.1,
+  24a and 24b were run again with the original pass marks. Plan frozen in
+  water_release/chap24c_plan.json. Outcome: almost no change. 24a still
+  passes, both 24b studies still fail, chapter 23 is slightly worse (RMS log
+  0.48 against 0.40). Ambient turbulence is therefore NOT the missing piece.
+  The remaining candidates are the aircraft's own near wake (propeller,
+  fuselage, turbulence in the vortices), the unknown flight line, and wind
+  that shifts during a pass. None is tested.
   The drone studies in the reference collection were not run: the model has
   no rotor downwash.
 

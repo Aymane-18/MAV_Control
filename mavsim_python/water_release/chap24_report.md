@@ -1,5 +1,8 @@
 # Chapter 24: agricultural application
 
+*Section 24c at the end re-tests everything with turbulence and a wind
+profile added; it changes none of the outcomes below.*
+
 **Status: tested against three fixed-wing field sources. The first test
 (24a, below) meets its pre-registered pass mark. The two that followed (24b,
 at the end of this file) do not.** The effect of drop size on drift is
@@ -240,6 +243,9 @@ the ground deposit and reduces what stays airborne. That is the most likely
 single cause, and it is the two things listed under "not modelled" since 24a.
 It is a hypothesis, not a finding: no test here isolates it.
 
+*Added after 24c: this hypothesis was tested and is wrong. See the last
+section of this file.*
+
 What survives: the effect of drop size. A coarser spray reduces drift by the
 right amount in 24a (tower) and in 24b-A (2.06 against 2.0), with measured
 spectra and nothing fitted. What does not survive: the absolute shape of the
@@ -254,3 +260,80 @@ place that fraction correctly. The next step, if one is taken, is a
 turbulent-dispersion and wind-profile term in `cloud_model.fly`, frozen
 before these three datasets are looked at again, and then re-tested on all
 of chapters 23 and 24.
+
+---
+
+# Chapter 24c: wind profile and turbulence added, and everything re-tested
+
+**Status: the explanation offered at the end of 24b was wrong.** Adding a
+logarithmic wind profile and surface-layer turbulence to the drop flight
+changes almost nothing. The two failures of 24b remain, the pass of 24a
+remains, and chapter 23 gets slightly worse.
+
+This was not a blind test: every dataset had been seen and the 24b failures
+prompted the change. What was fixed beforehand, in
+`water_release/chap24c_plan.json`, was the formulation (log profile; standard
+neutral surface-layer velocity variances; Lagrangian time scale 0.5 z /
+sigma_w with Csanady's correction for falling drops), every constant, and the
+original pass marks. Nothing was adjusted afterwards. Script:
+`tools/retest_turbulence.py`; results: `chap24c_results.json`.
+
+| test | quantity | measured / stated | without | with | pass band | result |
+|---|---|---|---|---|---|---|
+| 24a | reduction, 0-20 m downwind | 56.8 +- 31.0 % | 36.3 | 34.3 | 25.8 - 87.8 | pass |
+| 24a | reduction, 50 m tower | 76.1 +- 18.5 % | 92.5 | 92.0 | 57.6 - 94.6 | pass |
+| 24b-A | fine / control | 2.0 | 2.06 | 1.88 | 1.33 - 3.0 | pass |
+| 24b-A | high / low release | 2.5 | 7.9 | 8.3 | 1.67 - 3.75 | **fail** |
+| 24b-A | control deposit, % of rate | 7.5 | 4.5 | 3.9 | 3.75 - 15 | pass (barely) |
+| 24b-B | profile correlation | - | 0.34 | 0.30 | at least 0.8 | **fail** |
+| 24b-B | deposit at 20 m / at edge | 0.35 | 0.04 | 0.01 | 0.17 - 0.69 | **fail** |
+| 23.1 | RMS log error, 5 ft cells | - | 0.402 | 0.478 | - | slightly worse |
+| 23.1 | share within a factor 2 | - | 92 % | 89 % | - | slightly worse |
+| 23.1 | recovery error (points) | - | 17.0 | 16.8 | - | unchanged |
+
+Roughness three times larger or smaller moves none of these across a pass
+mark. In chapter 23 the model still lands 74 % of the load on average against
+62 % measured.
+
+## Why it does so little
+
+The friction velocity in these cases is 0.1 to 0.3 m/s, so the vertical
+velocity fluctuation is 0.15 to 0.4 m/s. A 200-300 um drop released at 3 m
+reaches the ground in two or three seconds, pushed down by the wing's
+downwash as well as its own weight, and a drop falling through the eddies
+feels each one only briefly. Ambient turbulence has neither the strength nor
+the time to spread the deposit. The smallest drops do respond, but they were
+already leaving the swath.
+
+## What the failures now point to
+
+With ambient turbulence ruled out, the width of the Thrush deposit and the
+strong height effect have to come from the air the aircraft itself disturbs,
+or from how the test was flown:
+
+1. **The aircraft's own near wake.** The model has an idealised vortex pair
+   and nothing else: no propeller slipstream, no fuselage and boom wake, no
+   turbulence inside the vortices. In 24a the result near the swath already
+   depended strongly on the wake, and removing the wake is the only change
+   that improved the Thrush correlation (0.83). The wake model is the weakest
+   part of the near-swath prediction.
+2. **Where the aircraft flew.** The Thrush paper does not give the flight
+   line relative to the marked swath; 10 m of offset accounts for the
+   position of the peak but not for the width.
+3. **Wind that varies during a pass.** The measured standard deviations in
+   the Thrush table are large, and a mean over five passes in a shifting wind
+   is wider than any single pass. The model flies one pass in a steady wind.
+
+These are candidates, not findings. None has been tested.
+
+## Where chapter 24 stands
+
+- Reproduced in two independent datasets, with measured drop sizes and
+  nothing fitted: how much a coarser spray reduces drift.
+- Not reproduced: the shape of the ground deposit near the swath, and the
+  effect of release height.
+- Ruled out as the cause: ambient turbulence and the wind profile.
+
+The wind profile and turbulence stay in the code as an option (`abl=` in
+`cloud_model.fly`), off by default, so that every earlier result in chapters
+23 and 24 is reproduced exactly as published.
