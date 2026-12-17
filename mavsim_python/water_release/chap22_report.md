@@ -296,3 +296,30 @@ What the rows show: taking the lost share off the whole load fixes the long 0.5 
 
 Drop 190 (seen, not in the test): RMS log error 22d 0.40, 22e 0.57; recovery 71 % measured, 68 % predicted.
 
+
+## Chapter 22f: where the lost liquid comes from (cross-validation, not a clean test)
+
+Plan: water_release/chap22f_fringe_plan.json (commit f12fd48). Every low-viscosity drop of the Gum-Thickener Study has now been seen, and no other public source gives the recovered share per drop, so this compares two forms by cross-validation on those 24 drops; it is not a test. Both forms have two parameters fitted on the recovered shares only, so the line lengths are predictions for both.
+
+- uniform (22e): the landed pattern is the whole pattern scaled by f = exp(-(m0 + m1 w) h / 100)
+- fringe: a layer L = (d0 + d1 w) h / 100 gal/100 sq ft is lost off every point of the pattern; thin fringes vanish, the dense core keeps most of its liquid
+
+| form | held out | RMS log error, all levels | levels <= 1 | levels >= 2 | recovered share, RMS (points) |
+|---|---|---|---|---|---|
+| uniform | one drop at a time | 0.50 | 0.33 | 0.53 | 13.1 |
+| uniform | water <-> unthickened | 0.54 | 0.42 | 0.56 | 16.6 |
+| fringe | one drop at a time | 0.61 | 0.23 | 0.67 | 12.0 |
+| fringe | water <-> unthickened | 0.61 | 0.23 | 0.66 | 14.9 |
+
+Fitted on all 24 drops: fringe layer d0 = 0.017, d1 = 0.0058 per mph (gal/100 sq ft per 100 ft of fall); uniform m0 = 0.092, m1 = 0.0194.
+
+By the rule set beforehand the **uniform** form is preferred. The fringe form does not do better on these drops. 
+
+| model | <= 1 gal/100 sq ft: RMS log, bias | 2-4: RMS log, bias | >= 5: RMS log, bias |
+|---|---|---|---|
+| no loss | 0.28, +0.16 | 1.19, +0.72 | 0.26, +0.13 |
+| uniform (one out) | 0.33, -0.23 | 0.90, -0.25 | 0.10, +0.01 |
+| fringe (one out) | 0.23, +0.08 | 1.09, +0.60 | 0.24, +0.12 |
+
+Where the errors sit (bias > 0: too long). With no loss at all the model is slightly too long on the thin lines and about twice too long on the 2-4 gal/100 sq ft lines. The uniform form scores better overall only because shrinking the whole load also shrinks that over-prediction, while it makes the thin lines too short. The fringe form gets the thin lines right and leaves the dense-line error where it was. So the 22e reading was only half right: the lost liquid does behave like fringe spray, but the dense-line error comes from the cloud itself, which is too peaky for these S-2T drops (its core was fitted to longest-line table values from many aircraft). The next step would be the cloud core, not the loss; either way the result rests on drops already looked at; it needs a clean test on new drops with the recovered share recorded, and none is public.
+

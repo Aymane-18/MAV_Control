@@ -111,3 +111,14 @@ Chapter 22e: drift and drop height
   Run: python tools/drift_ground_pattern.py --fit / --test / --report
   Files: water_release/chap22e_drift_plan.json, gum_study_drops.json,
   chap22e_model.json, chap22e_test.json
+
+Chapter 22f: fringe loss against uniform loss (cross-validation, not a test)
+  - tools/fringe_ground_pattern.py: a thin layer of spray lost off every
+    point of the pattern, against the whole load scaled down (22e), both fitted
+    on the recovered share only, compared one drop out at a time on the 24
+    low-viscosity gum-study drops (all already seen; no fresh data exists).
+  - Fringe loss gets the thin lines right (0.5-1 gal/100 sq ft) and the
+    recovered share slightly better, but the dense lines stay about twice too
+    long; uniform loss hides that by shrinking everything. Rule: uniform kept.
+    The dense-line error is the cloud core, not the loss.
+  Files: water_release/chap22f_fringe_plan.json, chap22f_cv.json
