@@ -1,0 +1,2439 @@
+{
+ "plan": "water_release/chap22g_cloud_plan.json",
+ "n_drops": 24,
+ "n_rows": 247,
+ "scores": {
+  "cloud": {
+   "rms_log": 2.57748026359106,
+   "within2": 0.22672064777327935,
+   "bias_le1": -0.10121335357752505,
+   "bias_2_4": 2.6068160800903724,
+   "rms_le1": 0.34045795189364214,
+   "rms_2_4": 2.9607426185390526
+  },
+  "fitted_22d": {
+   "rms_log": 0.6636696409709439,
+   "within2": 0.8502024291497976,
+   "bias_le1": 0.15781036429143214,
+   "bias_2_4": 0.7225982493076234,
+   "rms_le1": 0.2777611746155649,
+   "rms_2_4": 1.1885256027582494
+  }
+ },
+ "recovery_rms_points": 17.098375407513807,
+ "success": false,
+ "rows": [
+  {
+   "drop": 101,
+   "chemical": "Water",
+   "level": 0.5,
+   "measured": 825.0,
+   "cloud": 535.0,
+   "fitted_22d": 929.9178191920022
+  },
+  {
+   "drop": 101,
+   "chemical": "Water",
+   "level": 1.0,
+   "measured": 638.0,
+   "cloud": 505.0,
+   "fitted_22d": 726.4549975619371
+  },
+  {
+   "drop": 101,
+   "chemical": "Water",
+   "level": 2.0,
+   "measured": 315.0,
+   "cloud": 480.0,
+   "fitted_22d": 396.874803835996
+  },
+  {
+   "drop": 101,
+   "chemical": "Water",
+   "level": 3.0,
+   "measured": 75.0,
+   "cloud": 425.0,
+   "fitted_22d": 151.12847079851147
+  },
+  {
+   "drop": 101,
+   "chemical": "Water",
+   "level": 4.0,
+   "measured": 0.0,
+   "cloud": 365.0,
+   "fitted_22d": 53.98524968961337
+  },
+  {
+   "drop": 101,
+   "chemical": "Water",
+   "level": 5.0,
+   "measured": 0.0,
+   "cloud": 290.0,
+   "fitted_22d": 19.543900205601034
+  },
+  {
+   "drop": 101,
+   "chemical": "Water",
+   "level": 6.0,
+   "measured": 0.0,
+   "cloud": 215.0,
+   "fitted_22d": 8.35368892918587
+  },
+  {
+   "drop": 101,
+   "chemical": "Water",
+   "level": 7.0,
+   "measured": 0.0,
+   "cloud": 180.0,
+   "fitted_22d": 4.131265776567298
+  },
+  {
+   "drop": 101,
+   "chemical": "Water",
+   "level": 8.0,
+   "measured": 0.0,
+   "cloud": 135.0,
+   "fitted_22d": 2.1326508243857427
+  },
+  {
+   "drop": 101,
+   "chemical": "Water",
+   "level": 9.0,
+   "measured": 0.0,
+   "cloud": 115.0,
+   "fitted_22d": 1.0516511894669274
+  },
+  {
+   "drop": 101,
+   "chemical": "Water",
+   "level": 10.0,
+   "measured": 0.0,
+   "cloud": 80.0,
+   "fitted_22d": 0.4441466091846557
+  },
+  {
+   "drop": 102,
+   "chemical": "Water",
+   "level": 0.5,
+   "measured": 1095.0,
+   "cloud": 905.0,
+   "fitted_22d": 1161.2473617738665
+  },
+  {
+   "drop": 102,
+   "chemical": "Water",
+   "level": 1.0,
+   "measured": 923.0,
+   "cloud": 890.0,
+   "fitted_22d": 828.6737708918864
+  },
+  {
+   "drop": 102,
+   "chemical": "Water",
+   "level": 2.0,
+   "measured": 195.0,
+   "cloud": 860.0,
+   "fitted_22d": 216.8388645352593
+  },
+  {
+   "drop": 102,
+   "chemical": "Water",
+   "level": 3.0,
+   "measured": 38.0,
+   "cloud": 795.0,
+   "fitted_22d": 43.00560648312529
+  },
+  {
+   "drop": 102,
+   "chemical": "Water",
+   "level": 4.0,
+   "measured": 0.0,
+   "cloud": 660.0,
+   "fitted_22d": 9.765726604846027
+  },
+  {
+   "drop": 102,
+   "chemical": "Water",
+   "level": 5.0,
+   "measured": 0.0,
+   "cloud": 445.0,
+   "fitted_22d": 3.0984308474648263
+  },
+  {
+   "drop": 102,
+   "chemical": "Water",
+   "level": 6.0,
+   "measured": 0.0,
+   "cloud": 315.0,
+   "fitted_22d": 0.9708609913299902
+  },
+  {
+   "drop": 102,
+   "chemical": "Water",
+   "level": 7.0,
+   "measured": 0.0,
+   "cloud": 210.0,
+   "fitted_22d": 0.10604240482695729
+  },
+  {
+   "drop": 102,
+   "chemical": "Water",
+   "level": 8.0,
+   "measured": 0.0,
+   "cloud": 140.0,
+   "fitted_22d": 0.023277601059573154
+  },
+  {
+   "drop": 102,
+   "chemical": "Water",
+   "level": 9.0,
+   "measured": 0.0,
+   "cloud": 95.0,
+   "fitted_22d": 0.0
+  },
+  {
+   "drop": 102,
+   "chemical": "Water",
+   "level": 10.0,
+   "measured": 0.0,
+   "cloud": 60.0,
+   "fitted_22d": 0.0
+  },
+  {
+   "drop": 103,
+   "chemical": "Water",
+   "level": 0.5,
+   "measured": 863.0,
+   "cloud": 560.0,
+   "fitted_22d": 968.070181568486
+  },
+  {
+   "drop": 103,
+   "chemical": "Water",
+   "level": 1.0,
+   "measured": 578.0,
+   "cloud": 545.0,
+   "fitted_22d": 744.445552518488
+  },
+  {
+   "drop": 103,
+   "chemical": "Water",
+   "level": 2.0,
+   "measured": 278.0,
+   "cloud": 520.0,
+   "fitted_22d": 370.3187445011656
+  },
+  {
+   "drop": 103,
+   "chemical": "Water",
+   "level": 3.0,
+   "measured": 75.0,
+   "cloud": 480.0,
+   "fitted_22d": 123.5154764444533
+  },
+  {
+   "drop": 103,
+   "chemical": "Water",
+   "level": 4.0,
+   "measured": 0.0,
+   "cloud": 425.0,
+   "fitted_22d": 39.75629260616913
+  },
+  {
+   "drop": 103,
+   "chemical": "Water",
+   "level": 5.0,
+   "measured": 0.0,
+   "cloud": 370.0,
+   "fitted_22d": 13.661700207748893
+  },
+  {
+   "drop": 103,
+   "chemical": "Water",
+   "level": 6.0,
+   "measured": 0.0,
+   "cloud": 300.0,
+   "fitted_22d": 5.405639589308417
+  },
+  {
+   "drop": 103,
+   "chemical": "Water",
+   "level": 7.0,
+   "measured": 0.0,
+   "cloud": 250.0,
+   "fitted_22d": 2.576067651735191
+  },
+  {
+   "drop": 103,
+   "chemical": "Water",
+   "level": 8.0,
+   "measured": 0.0,
+   "cloud": 185.0,
+   "fitted_22d": 1.1520941564962017
+  },
+  {
+   "drop": 103,
+   "chemical": "Water",
+   "level": 9.0,
+   "measured": 0.0,
+   "cloud": 155.0,
+   "fitted_22d": 0.4709452581846952
+  },
+  {
+   "drop": 103,
+   "chemical": "Water",
+   "level": 10.0,
+   "measured": 0.0,
+   "cloud": 110.0,
+   "fitted_22d": 0.10604610668542516
+  },
+  {
+   "drop": 128,
+   "chemical": "Water",
+   "level": 0.5,
+   "measured": 1133.0,
+   "cloud": 880.0,
+   "fitted_22d": 1152.9727553147598
+  },
+  {
+   "drop": 128,
+   "chemical": "Water",
+   "level": 1.0,
+   "measured": 855.0,
+   "cloud": 850.0,
+   "fitted_22d": 802.3148671321051
+  },
+  {
+   "drop": 128,
+   "chemical": "Water",
+   "level": 2.0,
+   "measured": 323.0,
+   "cloud": 800.0,
+   "fitted_22d": 191.31156324855326
+  },
+  {
+   "drop": 128,
+   "chemical": "Water",
+   "level": 3.0,
+   "measured": 15.0,
+   "cloud": 655.0,
+   "fitted_22d": 34.96711788964499
+  },
+  {
+   "drop": 128,
+   "chemical": "Water",
+   "level": 4.0,
+   "measured": 0.0,
+   "cloud": 490.0,
+   "fitted_22d": 7.268810979744157
+  },
+  {
+   "drop": 128,
+   "chemical": "Water",
+   "level": 5.0,
+   "measured": 0.0,
+   "cloud": 365.0,
+   "fitted_22d": 2.075165612186418
+  },
+  {
+   "drop": 128,
+   "chemical": "Water",
+   "level": 6.0,
+   "measured": 0.0,
+   "cloud": 235.0,
+   "fitted_22d": 0.5098933885761382
+  },
+  {
+   "drop": 128,
+   "chemical": "Water",
+   "level": 7.0,
+   "measured": 0.0,
+   "cloud": 160.0,
+   "fitted_22d": 0.03182436913206185
+  },
+  {
+   "drop": 128,
+   "chemical": "Water",
+   "level": 8.0,
+   "measured": 0.0,
+   "cloud": 120.0,
+   "fitted_22d": 0.0
+  },
+  {
+   "drop": 128,
+   "chemical": "Water",
+   "level": 9.0,
+   "measured": 0.0,
+   "cloud": 85.0,
+   "fitted_22d": 0.0
+  },
+  {
+   "drop": 128,
+   "chemical": "Water",
+   "level": 10.0,
+   "measured": 0.0,
+   "cloud": 60.0,
+   "fitted_22d": 0.0
+  },
+  {
+   "drop": 129,
+   "chemical": "Water",
+   "level": 0.5,
+   "measured": 1073.0,
+   "cloud": 930.0,
+   "fitted_22d": 1158.9124463615942
+  },
+  {
+   "drop": 129,
+   "chemical": "Water",
+   "level": 1.0,
+   "measured": 525.0,
+   "cloud": 865.0,
+   "fitted_22d": 874.3272586124663
+  },
+  {
+   "drop": 129,
+   "chemical": "Water",
+   "level": 2.0,
+   "measured": 0.0,
+   "cloud": 740.0,
+   "fitted_22d": 291.36114444810687
+  },
+  {
+   "drop": 129,
+   "chemical": "Water",
+   "level": 3.0,
+   "measured": 0.0,
+   "cloud": 565.0,
+   "fitted_22d": 70.10918843362838
+  },
+  {
+   "drop": 129,
+   "chemical": "Water",
+   "level": 4.0,
+   "measured": 0.0,
+   "cloud": 390.0,
+   "fitted_22d": 18.705475215698772
+  },
+  {
+   "drop": 129,
+   "chemical": "Water",
+   "level": 5.0,
+   "measured": 0.0,
+   "cloud": 250.0,
+   "fitted_22d": 6.700577701641863
+  },
+  {
+   "drop": 129,
+   "chemical": "Water",
+   "level": 6.0,
+   "measured": 0.0,
+   "cloud": 165.0,
+   "fitted_22d": 2.67993454215047
+  },
+  {
+   "drop": 129,
+   "chemical": "Water",
+   "level": 7.0,
+   "measured": 0.0,
+   "cloud": 105.0,
+   "fitted_22d": 0.9281732268367451
+  },
+  {
+   "drop": 129,
+   "chemical": "Water",
+   "level": 8.0,
+   "measured": 0.0,
+   "cloud": 95.0,
+   "fitted_22d": 0.19165913582583163
+  },
+  {
+   "drop": 129,
+   "chemical": "Water",
+   "level": 9.0,
+   "measured": 0.0,
+   "cloud": 70.0,
+   "fitted_22d": 0.051420743758144094
+  },
+  {
+   "drop": 129,
+   "chemical": "Water",
+   "level": 10.0,
+   "measured": 0.0,
+   "cloud": 45.0,
+   "fitted_22d": 0.0
+  },
+  {
+   "drop": 130,
+   "chemical": "Unthickened",
+   "level": 0.5,
+   "measured": 1185.0,
+   "cloud": 910.0,
+   "fitted_22d": 1139.061069449012
+  },
+  {
+   "drop": 130,
+   "chemical": "Unthickened",
+   "level": 1.0,
+   "measured": 713.0,
+   "cloud": 845.0,
+   "fitted_22d": 858.684080665622
+  },
+  {
+   "drop": 130,
+   "chemical": "Unthickened",
+   "level": 2.0,
+   "measured": 0.0,
+   "cloud": 675.0,
+   "fitted_22d": 294.4696377065654
+  },
+  {
+   "drop": 130,
+   "chemical": "Unthickened",
+   "level": 3.0,
+   "measured": 0.0,
+   "cloud": 500.0,
+   "fitted_22d": 72.17644629449327
+  },
+  {
+   "drop": 130,
+   "chemical": "Unthickened",
+   "level": 4.0,
+   "measured": 0.0,
+   "cloud": 365.0,
+   "fitted_22d": 19.104472993728677
+  },
+  {
+   "drop": 130,
+   "chemical": "Unthickened",
+   "level": 5.0,
+   "measured": 0.0,
+   "cloud": 255.0,
+   "fitted_22d": 6.823068036464292
+  },
+  {
+   "drop": 130,
+   "chemical": "Unthickened",
+   "level": 6.0,
+   "measured": 0.0,
+   "cloud": 155.0,
+   "fitted_22d": 2.7496341722217834
+  },
+  {
+   "drop": 130,
+   "chemical": "Unthickened",
+   "level": 7.0,
+   "measured": 0.0,
+   "cloud": 110.0,
+   "fitted_22d": 0.9760764507580862
+  },
+  {
+   "drop": 130,
+   "chemical": "Unthickened",
+   "level": 8.0,
+   "measured": 0.0,
+   "cloud": 75.0,
+   "fitted_22d": 0.19119717738942205
+  },
+  {
+   "drop": 130,
+   "chemical": "Unthickened",
+   "level": 9.0,
+   "measured": 0.0,
+   "cloud": 65.0,
+   "fitted_22d": 0.06225024380119945
+  },
+  {
+   "drop": 130,
+   "chemical": "Unthickened",
+   "level": 10.0,
+   "measured": 0.0,
+   "cloud": 40.0,
+   "fitted_22d": 0.0
+  },
+  {
+   "drop": 131,
+   "chemical": "Unthickened",
+   "level": 0.5,
+   "measured": 780.0,
+   "cloud": 585.0,
+   "fitted_22d": 955.8585004282079
+  },
+  {
+   "drop": 131,
+   "chemical": "Unthickened",
+   "level": 1.0,
+   "measured": 525.0,
+   "cloud": 535.0,
+   "fitted_22d": 733.7109174558308
+  },
+  {
+   "drop": 131,
+   "chemical": "Unthickened",
+   "level": 2.0,
+   "measured": 210.0,
+   "cloud": 470.0,
+   "fitted_22d": 364.9594012183825
+  },
+  {
+   "drop": 131,
+   "chemical": "Unthickened",
+   "level": 3.0,
+   "measured": 0.0,
+   "cloud": 395.0,
+   "fitted_22d": 121.79992359688794
+  },
+  {
+   "drop": 131,
+   "chemical": "Unthickened",
+   "level": 4.0,
+   "measured": 0.0,
+   "cloud": 305.0,
+   "fitted_22d": 39.08762413694247
+  },
+  {
+   "drop": 131,
+   "chemical": "Unthickened",
+   "level": 5.0,
+   "measured": 0.0,
+   "cloud": 215.0,
+   "fitted_22d": 13.402856892021193
+  },
+  {
+   "drop": 131,
+   "chemical": "Unthickened",
+   "level": 6.0,
+   "measured": 0.0,
+   "cloud": 185.0,
+   "fitted_22d": 5.2681263791703925
+  },
+  {
+   "drop": 131,
+   "chemical": "Unthickened",
+   "level": 7.0,
+   "measured": 0.0,
+   "cloud": 145.0,
+   "fitted_22d": 2.4868554635713473
+  },
+  {
+   "drop": 131,
+   "chemical": "Unthickened",
+   "level": 8.0,
+   "measured": 0.0,
+   "cloud": 95.0,
+   "fitted_22d": 1.1143662635088782
+  },
+  {
+   "drop": 131,
+   "chemical": "Unthickened",
+   "level": 9.0,
+   "measured": 0.0,
+   "cloud": 70.0,
+   "fitted_22d": 0.4428368686907312
+  },
+  {
+   "drop": 131,
+   "chemical": "Unthickened",
+   "level": 10.0,
+   "measured": 0.0,
+   "cloud": 40.0,
+   "fitted_22d": 0.09525546800479236
+  },
+  {
+   "drop": 132,
+   "chemical": "Unthickened",
+   "level": 0.5,
+   "measured": 788.0,
+   "cloud": 545.0,
+   "fitted_22d": 973.6935457296283
+  },
+  {
+   "drop": 132,
+   "chemical": "Unthickened",
+   "level": 1.0,
+   "measured": 653.0,
+   "cloud": 525.0,
+   "fitted_22d": 738.4787963078028
+  },
+  {
+   "drop": 132,
+   "chemical": "Unthickened",
+   "level": 2.0,
+   "measured": 443.0,
+   "cloud": 510.0,
+   "fitted_22d": 340.36275662702104
+  },
+  {
+   "drop": 132,
+   "chemical": "Unthickened",
+   "level": 3.0,
+   "measured": 173.0,
+   "cloud": 470.0,
+   "fitted_22d": 104.1963292332883
+  },
+  {
+   "drop": 132,
+   "chemical": "Unthickened",
+   "level": 4.0,
+   "measured": 23.0,
+   "cloud": 385.0,
+   "fitted_22d": 31.217666218388864
+  },
+  {
+   "drop": 132,
+   "chemical": "Unthickened",
+   "level": 5.0,
+   "measured": 0.0,
+   "cloud": 295.0,
+   "fitted_22d": 10.37875387163984
+  },
+  {
+   "drop": 132,
+   "chemical": "Unthickened",
+   "level": 6.0,
+   "measured": 0.0,
+   "cloud": 215.0,
+   "fitted_22d": 4.015978571971192
+  },
+  {
+   "drop": 132,
+   "chemical": "Unthickened",
+   "level": 7.0,
+   "measured": 0.0,
+   "cloud": 170.0,
+   "fitted_22d": 1.7396788263887866
+  },
+  {
+   "drop": 132,
+   "chemical": "Unthickened",
+   "level": 8.0,
+   "measured": 0.0,
+   "cloud": 130.0,
+   "fitted_22d": 0.7435024304803822
+  },
+  {
+   "drop": 132,
+   "chemical": "Unthickened",
+   "level": 9.0,
+   "measured": 0.0,
+   "cloud": 100.0,
+   "fitted_22d": 0.18815849726224612
+  },
+  {
+   "drop": 132,
+   "chemical": "Unthickened",
+   "level": 10.0,
+   "measured": 0.0,
+   "cloud": 70.0,
+   "fitted_22d": 0.03646223377510374
+  },
+  {
+   "drop": 133,
+   "chemical": "Unthickened",
+   "level": 0.5,
+   "measured": 1067.0,
+   "cloud": 975.0,
+   "fitted_22d": 1194.7486618766636
+  },
+  {
+   "drop": 133,
+   "chemical": "Unthickened",
+   "level": 1.0,
+   "measured": 837.0,
+   "cloud": 945.0,
+   "fitted_22d": 812.3747279223564
+  },
+  {
+   "drop": 133,
+   "chemical": "Unthickened",
+   "level": 2.0,
+   "measured": 279.0,
+   "cloud": 840.0,
+   "fitted_22d": 167.37239655165124
+  },
+  {
+   "drop": 133,
+   "chemical": "Unthickened",
+   "level": 3.0,
+   "measured": 0.0,
+   "cloud": 675.0,
+   "fitted_22d": 27.643182835332603
+  },
+  {
+   "drop": 134,
+   "chemical": "Water",
+   "level": 0.5,
+   "measured": 840.0,
+   "cloud": 560.0,
+   "fitted_22d": 974.883836174954
+  },
+  {
+   "drop": 159,
+   "chemical": "Water",
+   "level": 0.5,
+   "measured": 1013.0,
+   "cloud": 920.0,
+   "fitted_22d": 1178.802507887964
+  },
+  {
+   "drop": 159,
+   "chemical": "Water",
+   "level": 1.0,
+   "measured": 188.0,
+   "cloud": 900.0,
+   "fitted_22d": 773.2556522910596
+  },
+  {
+   "drop": 159,
+   "chemical": "Water",
+   "level": 2.0,
+   "measured": 0.0,
+   "cloud": 790.0,
+   "fitted_22d": 139.62897967952435
+  },
+  {
+   "drop": 159,
+   "chemical": "Water",
+   "level": 3.0,
+   "measured": 0.0,
+   "cloud": 565.0,
+   "fitted_22d": 21.075269795534222
+  },
+  {
+   "drop": 159,
+   "chemical": "Water",
+   "level": 4.0,
+   "measured": 0.0,
+   "cloud": 360.0,
+   "fitted_22d": 3.865000134409893
+  },
+  {
+   "drop": 159,
+   "chemical": "Water",
+   "level": 5.0,
+   "measured": 0.0,
+   "cloud": 280.0,
+   "fitted_22d": 0.9594856299248493
+  },
+  {
+   "drop": 159,
+   "chemical": "Water",
+   "level": 6.0,
+   "measured": 0.0,
+   "cloud": 170.0,
+   "fitted_22d": 0.0037746253943437284
+  },
+  {
+   "drop": 159,
+   "chemical": "Water",
+   "level": 7.0,
+   "measured": 0.0,
+   "cloud": 145.0,
+   "fitted_22d": 0.001033055371083467
+  },
+  {
+   "drop": 159,
+   "chemical": "Water",
+   "level": 8.0,
+   "measured": 0.0,
+   "cloud": 100.0,
+   "fitted_22d": 0.0005165276855417335
+  },
+  {
+   "drop": 159,
+   "chemical": "Water",
+   "level": 9.0,
+   "measured": 0.0,
+   "cloud": 75.0,
+   "fitted_22d": 0.0
+  },
+  {
+   "drop": 159,
+   "chemical": "Water",
+   "level": 10.0,
+   "measured": 0.0,
+   "cloud": 60.0,
+   "fitted_22d": 0.0
+  },
+  {
+   "drop": 161,
+   "chemical": "Unthickened",
+   "level": 0.5,
+   "measured": 735.0,
+   "cloud": 565.0,
+   "fitted_22d": 1001.5756022023348
+  },
+  {
+   "drop": 161,
+   "chemical": "Unthickened",
+   "level": 1.0,
+   "measured": 585.0,
+   "cloud": 545.0,
+   "fitted_22d": 729.5039983467545
+  },
+  {
+   "drop": 161,
+   "chemical": "Unthickened",
+   "level": 2.0,
+   "measured": 270.0,
+   "cloud": 525.0,
+   "fitted_22d": 262.8076058104869
+  },
+  {
+   "drop": 161,
+   "chemical": "Unthickened",
+   "level": 3.0,
+   "measured": 83.0,
+   "cloud": 445.0,
+   "fitted_22d": 63.25010860255329
+  },
+  {
+   "drop": 161,
+   "chemical": "Unthickened",
+   "level": 4.0,
+   "measured": 8.0,
+   "cloud": 340.0,
+   "fitted_22d": 15.432666670551878
+  },
+  {
+   "drop": 161,
+   "chemical": "Unthickened",
+   "level": 5.0,
+   "measured": 0.0,
+   "cloud": 280.0,
+   "fitted_22d": 4.281602564356462
+  },
+  {
+   "drop": 161,
+   "chemical": "Unthickened",
+   "level": 6.0,
+   "measured": 0.0,
+   "cloud": 205.0,
+   "fitted_22d": 1.4059295401310987
+  },
+  {
+   "drop": 161,
+   "chemical": "Unthickened",
+   "level": 7.0,
+   "measured": 0.0,
+   "cloud": 190.0,
+   "fitted_22d": 0.4816968780082726
+  },
+  {
+   "drop": 161,
+   "chemical": "Unthickened",
+   "level": 8.0,
+   "measured": 0.0,
+   "cloud": 155.0,
+   "fitted_22d": 0.023365495394593278
+  },
+  {
+   "drop": 161,
+   "chemical": "Unthickened",
+   "level": 9.0,
+   "measured": 0.0,
+   "cloud": 130.0,
+   "fitted_22d": 0.002226440263369784
+  },
+  {
+   "drop": 161,
+   "chemical": "Unthickened",
+   "level": 10.0,
+   "measured": 0.0,
+   "cloud": 90.0,
+   "fitted_22d": 0.0
+  },
+  {
+   "drop": 162,
+   "chemical": "Unthickened",
+   "level": 0.5,
+   "measured": 1028.0,
+   "cloud": 855.0,
+   "fitted_22d": 1153.4336662966818
+  },
+  {
+   "drop": 162,
+   "chemical": "Unthickened",
+   "level": 1.0,
+   "measured": 600.0,
+   "cloud": 845.0,
+   "fitted_22d": 793.0750617934868
+  },
+  {
+   "drop": 162,
+   "chemical": "Unthickened",
+   "level": 2.0,
+   "measured": 143.0,
+   "cloud": 800.0,
+   "fitted_22d": 178.00873521655538
+  },
+  {
+   "drop": 162,
+   "chemical": "Unthickened",
+   "level": 3.0,
+   "measured": 23.0,
+   "cloud": 685.0,
+   "fitted_22d": 30.855737057318844
+  },
+  {
+   "drop": 162,
+   "chemical": "Unthickened",
+   "level": 4.0,
+   "measured": 0.0,
+   "cloud": 495.0,
+   "fitted_22d": 6.581495107649174
+  },
+  {
+   "drop": 162,
+   "chemical": "Unthickened",
+   "level": 5.0,
+   "measured": 0.0,
+   "cloud": 310.0,
+   "fitted_22d": 1.7872276166792542
+  },
+  {
+   "drop": 162,
+   "chemical": "Unthickened",
+   "level": 6.0,
+   "measured": 0.0,
+   "cloud": 200.0,
+   "fitted_22d": 0.30910705529226307
+  },
+  {
+   "drop": 162,
+   "chemical": "Unthickened",
+   "level": 7.0,
+   "measured": 0.0,
+   "cloud": 140.0,
+   "fitted_22d": 0.02190653814820029
+  },
+  {
+   "drop": 162,
+   "chemical": "Unthickened",
+   "level": 8.0,
+   "measured": 0.0,
+   "cloud": 120.0,
+   "fitted_22d": 0.0
+  },
+  {
+   "drop": 162,
+   "chemical": "Unthickened",
+   "level": 9.0,
+   "measured": 0.0,
+   "cloud": 85.0,
+   "fitted_22d": 0.0
+  },
+  {
+   "drop": 162,
+   "chemical": "Unthickened",
+   "level": 10.0,
+   "measured": 0.0,
+   "cloud": 65.0,
+   "fitted_22d": 0.0
+  },
+  {
+   "drop": 163,
+   "chemical": "Unthickened",
+   "level": 0.5,
+   "measured": 825.0,
+   "cloud": 545.0,
+   "fitted_22d": 970.4783083852437
+  },
+  {
+   "drop": 163,
+   "chemical": "Unthickened",
+   "level": 1.0,
+   "measured": 638.0,
+   "cloud": 535.0,
+   "fitted_22d": 725.3746586144621
+  },
+  {
+   "drop": 163,
+   "chemical": "Unthickened",
+   "level": 2.0,
+   "measured": 398.0,
+   "cloud": 510.0,
+   "fitted_22d": 308.244824304237
+  },
+  {
+   "drop": 163,
+   "chemical": "Unthickened",
+   "level": 3.0,
+   "measured": 248.0,
+   "cloud": 475.0,
+   "fitted_22d": 86.75917234363806
+  },
+  {
+   "drop": 163,
+   "chemical": "Unthickened",
+   "level": 4.0,
+   "measured": 98.0,
+   "cloud": 455.0,
+   "fitted_22d": 24.289203949640275
+  },
+  {
+   "drop": 163,
+   "chemical": "Unthickened",
+   "level": 5.0,
+   "measured": 15.0,
+   "cloud": 405.0,
+   "fitted_22d": 7.531753657995938
+  },
+  {
+   "drop": 163,
+   "chemical": "Unthickened",
+   "level": 6.0,
+   "measured": 8.0,
+   "cloud": 355.0,
+   "fitted_22d": 2.8445487187424514
+  },
+  {
+   "drop": 163,
+   "chemical": "Unthickened",
+   "level": 7.0,
+   "measured": 0.0,
+   "cloud": 310.0,
+   "fitted_22d": 1.1063561807507318
+  },
+  {
+   "drop": 163,
+   "chemical": "Unthickened",
+   "level": 8.0,
+   "measured": 0.0,
+   "cloud": 215.0,
+   "fitted_22d": 0.3841153477736543
+  },
+  {
+   "drop": 163,
+   "chemical": "Unthickened",
+   "level": 9.0,
+   "measured": 0.0,
+   "cloud": 170.0,
+   "fitted_22d": 0.04891838479472309
+  },
+  {
+   "drop": 163,
+   "chemical": "Unthickened",
+   "level": 10.0,
+   "measured": 0.0,
+   "cloud": 150.0,
+   "fitted_22d": 0.017470851712399028
+  },
+  {
+   "drop": 164,
+   "chemical": "Unthickened",
+   "level": 0.5,
+   "measured": 893.0,
+   "cloud": 925.0,
+   "fitted_22d": 1160.5342506744896
+  },
+  {
+   "drop": 164,
+   "chemical": "Unthickened",
+   "level": 1.0,
+   "measured": 495.0,
+   "cloud": 885.0,
+   "fitted_22d": 799.7048119558456
+  },
+  {
+   "drop": 164,
+   "chemical": "Unthickened",
+   "level": 2.0,
+   "measured": 60.0,
+   "cloud": 805.0,
+   "fitted_22d": 181.17351515191908
+  },
+  {
+   "drop": 164,
+   "chemical": "Unthickened",
+   "level": 3.0,
+   "measured": 0.0,
+   "cloud": 630.0,
+   "fitted_22d": 31.47878893046747
+  },
+  {
+   "drop": 164,
+   "chemical": "Unthickened",
+   "level": 4.0,
+   "measured": 0.0,
+   "cloud": 425.0,
+   "fitted_22d": 6.5906958437733465
+  },
+  {
+   "drop": 164,
+   "chemical": "Unthickened",
+   "level": 5.0,
+   "measured": 0.0,
+   "cloud": 275.0,
+   "fitted_22d": 1.7705031786672907
+  },
+  {
+   "drop": 164,
+   "chemical": "Unthickened",
+   "level": 6.0,
+   "measured": 0.0,
+   "cloud": 185.0,
+   "fitted_22d": 0.31477038361495135
+  },
+  {
+   "drop": 164,
+   "chemical": "Unthickened",
+   "level": 7.0,
+   "measured": 0.0,
+   "cloud": 120.0,
+   "fitted_22d": 0.017444370685194607
+  },
+  {
+   "drop": 164,
+   "chemical": "Unthickened",
+   "level": 8.0,
+   "measured": 0.0,
+   "cloud": 100.0,
+   "fitted_22d": 0.0
+  },
+  {
+   "drop": 164,
+   "chemical": "Unthickened",
+   "level": 9.0,
+   "measured": 0.0,
+   "cloud": 70.0,
+   "fitted_22d": 0.0
+  },
+  {
+   "drop": 164,
+   "chemical": "Unthickened",
+   "level": 10.0,
+   "measured": 0.0,
+   "cloud": 65.0,
+   "fitted_22d": 0.0
+  },
+  {
+   "drop": 165,
+   "chemical": "Water",
+   "level": 0.5,
+   "measured": 1110.0,
+   "cloud": 970.0,
+   "fitted_22d": 1197.3360223228638
+  },
+  {
+   "drop": 165,
+   "chemical": "Water",
+   "level": 1.0,
+   "measured": 953.0,
+   "cloud": 940.0,
+   "fitted_22d": 799.4602050112509
+  },
+  {
+   "drop": 165,
+   "chemical": "Water",
+   "level": 2.0,
+   "measured": 248.0,
+   "cloud": 885.0,
+   "fitted_22d": 153.33483778489904
+  },
+  {
+   "drop": 165,
+   "chemical": "Water",
+   "level": 3.0,
+   "measured": 15.0,
+   "cloud": 705.0,
+   "fitted_22d": 24.116779606117845
+  },
+  {
+   "drop": 165,
+   "chemical": "Water",
+   "level": 4.0,
+   "measured": 8.0,
+   "cloud": 530.0,
+   "fitted_22d": 4.78992805635334
+  },
+  {
+   "drop": 165,
+   "chemical": "Water",
+   "level": 5.0,
+   "measured": 0.0,
+   "cloud": 355.0,
+   "fitted_22d": 1.1796938732351032
+  },
+  {
+   "drop": 165,
+   "chemical": "Water",
+   "level": 6.0,
+   "measured": 0.0,
+   "cloud": 215.0,
+   "fitted_22d": 0.0728283785937737
+  },
+  {
+   "drop": 165,
+   "chemical": "Water",
+   "level": 7.0,
+   "measured": 0.0,
+   "cloud": 150.0,
+   "fitted_22d": 0.004196674524082252
+  },
+  {
+   "drop": 165,
+   "chemical": "Water",
+   "level": 8.0,
+   "measured": 0.0,
+   "cloud": 115.0,
+   "fitted_22d": 0.0
+  },
+  {
+   "drop": 165,
+   "chemical": "Water",
+   "level": 9.0,
+   "measured": 0.0,
+   "cloud": 80.0,
+   "fitted_22d": 0.0
+  },
+  {
+   "drop": 165,
+   "chemical": "Water",
+   "level": 10.0,
+   "measured": 0.0,
+   "cloud": 65.0,
+   "fitted_22d": 0.0
+  },
+  {
+   "drop": 166,
+   "chemical": "Water",
+   "level": 0.5,
+   "measured": 758.0,
+   "cloud": 555.0,
+   "fitted_22d": 992.6834688465872
+  },
+  {
+   "drop": 166,
+   "chemical": "Water",
+   "level": 1.0,
+   "measured": 585.0,
+   "cloud": 540.0,
+   "fitted_22d": 734.3981113170303
+  },
+  {
+   "drop": 166,
+   "chemical": "Water",
+   "level": 2.0,
+   "measured": 278.0,
+   "cloud": 510.0,
+   "fitted_22d": 291.6552928605592
+  },
+  {
+   "drop": 166,
+   "chemical": "Water",
+   "level": 3.0,
+   "measured": 0.0,
+   "cloud": 465.0,
+   "fitted_22d": 76.82322899300362
+  },
+  {
+   "drop": 166,
+   "chemical": "Water",
+   "level": 4.0,
+   "measured": 0.0,
+   "cloud": 390.0,
+   "fitted_22d": 19.954587020011733
+  },
+  {
+   "drop": 166,
+   "chemical": "Water",
+   "level": 5.0,
+   "measured": 0.0,
+   "cloud": 285.0,
+   "fitted_22d": 5.801195898596708
+  },
+  {
+   "drop": 166,
+   "chemical": "Water",
+   "level": 6.0,
+   "measured": 0.0,
+   "cloud": 260.0,
+   "fitted_22d": 2.118595494806859
+  },
+  {
+   "drop": 166,
+   "chemical": "Water",
+   "level": 7.0,
+   "measured": 0.0,
+   "cloud": 195.0,
+   "fitted_22d": 0.8028933839724189
+  },
+  {
+   "drop": 166,
+   "chemical": "Water",
+   "level": 8.0,
+   "measured": 0.0,
+   "cloud": 165.0,
+   "fitted_22d": 0.15995636665048021
+  },
+  {
+   "drop": 166,
+   "chemical": "Water",
+   "level": 9.0,
+   "measured": 0.0,
+   "cloud": 140.0,
+   "fitted_22d": 0.014951071433720639
+  },
+  {
+   "drop": 166,
+   "chemical": "Water",
+   "level": 10.0,
+   "measured": 0.0,
+   "cloud": 80.0,
+   "fitted_22d": 0.0
+  },
+  {
+   "drop": 183,
+   "chemical": "Water",
+   "level": 0.5,
+   "measured": 810.0,
+   "cloud": 540.0,
+   "fitted_22d": 947.4926498197804
+  },
+  {
+   "drop": 183,
+   "chemical": "Water",
+   "level": 1.0,
+   "measured": 608.0,
+   "cloud": 510.0,
+   "fitted_22d": 731.0589231593882
+  },
+  {
+   "drop": 183,
+   "chemical": "Water",
+   "level": 2.0,
+   "measured": 398.0,
+   "cloud": 470.0,
+   "fitted_22d": 374.8967346813968
+  },
+  {
+   "drop": 183,
+   "chemical": "Water",
+   "level": 3.0,
+   "measured": 105.0,
+   "cloud": 415.0,
+   "fitted_22d": 130.34956848544087
+  },
+  {
+   "drop": 183,
+   "chemical": "Water",
+   "level": 4.0,
+   "measured": 0.0,
+   "cloud": 375.0,
+   "fitted_22d": 43.363879924104545
+  },
+  {
+   "drop": 183,
+   "chemical": "Water",
+   "level": 5.0,
+   "measured": 0.0,
+   "cloud": 320.0,
+   "fitted_22d": 15.065820206935424
+  },
+  {
+   "drop": 183,
+   "chemical": "Water",
+   "level": 6.0,
+   "measured": 0.0,
+   "cloud": 255.0,
+   "fitted_22d": 5.999470979527919
+  },
+  {
+   "drop": 183,
+   "chemical": "Water",
+   "level": 7.0,
+   "measured": 0.0,
+   "cloud": 190.0,
+   "fitted_22d": 2.9070052595782494
+  },
+  {
+   "drop": 183,
+   "chemical": "Water",
+   "level": 8.0,
+   "measured": 0.0,
+   "cloud": 130.0,
+   "fitted_22d": 1.3465381369898783
+  },
+  {
+   "drop": 183,
+   "chemical": "Water",
+   "level": 9.0,
+   "measured": 0.0,
+   "cloud": 100.0,
+   "fitted_22d": 0.5993015539126514
+  },
+  {
+   "drop": 183,
+   "chemical": "Water",
+   "level": 10.0,
+   "measured": 0.0,
+   "cloud": 75.0,
+   "fitted_22d": 0.15710615441072023
+  },
+  {
+   "drop": 184,
+   "chemical": "Water",
+   "level": 0.5,
+   "measured": 1080.0,
+   "cloud": 875.0,
+   "fitted_22d": 1156.8534418787115
+  },
+  {
+   "drop": 184,
+   "chemical": "Water",
+   "level": 1.0,
+   "measured": 803.0,
+   "cloud": 855.0,
+   "fitted_22d": 787.0919818682811
+  },
+  {
+   "drop": 184,
+   "chemical": "Water",
+   "level": 2.0,
+   "measured": 38.0,
+   "cloud": 790.0,
+   "fitted_22d": 167.81886648749332
+  },
+  {
+   "drop": 184,
+   "chemical": "Water",
+   "level": 3.0,
+   "measured": 0.0,
+   "cloud": 570.0,
+   "fitted_22d": 28.199937571976456
+  },
+  {
+   "drop": 184,
+   "chemical": "Water",
+   "level": 4.0,
+   "measured": 0.0,
+   "cloud": 415.0,
+   "fitted_22d": 5.961698617307902
+  },
+  {
+   "drop": 184,
+   "chemical": "Water",
+   "level": 5.0,
+   "measured": 0.0,
+   "cloud": 300.0,
+   "fitted_22d": 1.5258871813992434
+  },
+  {
+   "drop": 184,
+   "chemical": "Water",
+   "level": 6.0,
+   "measured": 0.0,
+   "cloud": 215.0,
+   "fitted_22d": 0.23804265961785628
+  },
+  {
+   "drop": 184,
+   "chemical": "Water",
+   "level": 7.0,
+   "measured": 0.0,
+   "cloud": 145.0,
+   "fitted_22d": 0.0186786884433999
+  },
+  {
+   "drop": 184,
+   "chemical": "Water",
+   "level": 8.0,
+   "measured": 0.0,
+   "cloud": 110.0,
+   "fitted_22d": 0.0
+  },
+  {
+   "drop": 184,
+   "chemical": "Water",
+   "level": 9.0,
+   "measured": 0.0,
+   "cloud": 80.0,
+   "fitted_22d": 0.0
+  },
+  {
+   "drop": 184,
+   "chemical": "Water",
+   "level": 10.0,
+   "measured": 0.0,
+   "cloud": 50.0,
+   "fitted_22d": 0.0
+  },
+  {
+   "drop": 185,
+   "chemical": "Unthickened",
+   "level": 0.5,
+   "measured": 1155.0,
+   "cloud": 890.0,
+   "fitted_22d": 1150.4639430476657
+  },
+  {
+   "drop": 185,
+   "chemical": "Unthickened",
+   "level": 1.0,
+   "measured": 863.0,
+   "cloud": 875.0,
+   "fitted_22d": 790.4756198847318
+  },
+  {
+   "drop": 185,
+   "chemical": "Unthickened",
+   "level": 2.0,
+   "measured": 68.0,
+   "cloud": 805.0,
+   "fitted_22d": 175.72156825459496
+  },
+  {
+   "drop": 185,
+   "chemical": "Unthickened",
+   "level": 3.0,
+   "measured": 0.0,
+   "cloud": 615.0,
+   "fitted_22d": 30.56170343053115
+  },
+  {
+   "drop": 185,
+   "chemical": "Unthickened",
+   "level": 4.0,
+   "measured": 0.0,
+   "cloud": 465.0,
+   "fitted_22d": 6.70749615825931
+  },
+  {
+   "drop": 185,
+   "chemical": "Unthickened",
+   "level": 5.0,
+   "measured": 0.0,
+   "cloud": 295.0,
+   "fitted_22d": 1.8643103809363404
+  },
+  {
+   "drop": 185,
+   "chemical": "Unthickened",
+   "level": 6.0,
+   "measured": 0.0,
+   "cloud": 195.0,
+   "fitted_22d": 0.3135552853682815
+  },
+  {
+   "drop": 185,
+   "chemical": "Unthickened",
+   "level": 7.0,
+   "measured": 0.0,
+   "cloud": 150.0,
+   "fitted_22d": 0.032490283955044524
+  },
+  {
+   "drop": 185,
+   "chemical": "Unthickened",
+   "level": 8.0,
+   "measured": 0.0,
+   "cloud": 105.0,
+   "fitted_22d": 0.0
+  },
+  {
+   "drop": 185,
+   "chemical": "Unthickened",
+   "level": 9.0,
+   "measured": 0.0,
+   "cloud": 70.0,
+   "fitted_22d": 0.0
+  },
+  {
+   "drop": 185,
+   "chemical": "Unthickened",
+   "level": 10.0,
+   "measured": 0.0,
+   "cloud": 65.0,
+   "fitted_22d": 0.0
+  },
+  {
+   "drop": 186,
+   "chemical": "Unthickened",
+   "level": 0.5,
+   "measured": 878.0,
+   "cloud": 530.0,
+   "fitted_22d": 955.7328867875918
+  },
+  {
+   "drop": 186,
+   "chemical": "Unthickened",
+   "level": 1.0,
+   "measured": 675.0,
+   "cloud": 515.0,
+   "fitted_22d": 722.7093238234105
+  },
+  {
+   "drop": 186,
+   "chemical": "Unthickened",
+   "level": 2.0,
+   "measured": 300.0,
+   "cloud": 475.0,
+   "fitted_22d": 330.8666349113129
+  },
+  {
+   "drop": 186,
+   "chemical": "Unthickened",
+   "level": 3.0,
+   "measured": 38.0,
+   "cloud": 435.0,
+   "fitted_22d": 100.4987855258142
+  },
+  {
+   "drop": 186,
+   "chemical": "Unthickened",
+   "level": 4.0,
+   "measured": 8.0,
+   "cloud": 390.0,
+   "fitted_22d": 29.975695128481213
+  },
+  {
+   "drop": 186,
+   "chemical": "Unthickened",
+   "level": 5.0,
+   "measured": 0.0,
+   "cloud": 305.0,
+   "fitted_22d": 9.892223173364528
+  },
+  {
+   "drop": 186,
+   "chemical": "Unthickened",
+   "level": 6.0,
+   "measured": 0.0,
+   "cloud": 215.0,
+   "fitted_22d": 3.821704169351907
+  },
+  {
+   "drop": 186,
+   "chemical": "Unthickened",
+   "level": 7.0,
+   "measured": 0.0,
+   "cloud": 180.0,
+   "fitted_22d": 1.622225361321246
+  },
+  {
+   "drop": 186,
+   "chemical": "Unthickened",
+   "level": 8.0,
+   "measured": 0.0,
+   "cloud": 140.0,
+   "fitted_22d": 0.6832616422471786
+  },
+  {
+   "drop": 186,
+   "chemical": "Unthickened",
+   "level": 9.0,
+   "measured": 0.0,
+   "cloud": 135.0,
+   "fitted_22d": 0.1574677797772572
+  },
+  {
+   "drop": 186,
+   "chemical": "Unthickened",
+   "level": 10.0,
+   "measured": 0.0,
+   "cloud": 100.0,
+   "fitted_22d": 0.03410979435053542
+  },
+  {
+   "drop": 187,
+   "chemical": "Unthickened",
+   "level": 0.5,
+   "measured": 735.0,
+   "cloud": 520.0,
+   "fitted_22d": 982.1999611661405
+  },
+  {
+   "drop": 187,
+   "chemical": "Unthickened",
+   "level": 1.0,
+   "measured": 593.0,
+   "cloud": 510.0,
+   "fitted_22d": 717.3086661094019
+  },
+  {
+   "drop": 187,
+   "chemical": "Unthickened",
+   "level": 2.0,
+   "measured": 203.0,
+   "cloud": 485.0,
+   "fitted_22d": 264.056205057344
+  },
+  {
+   "drop": 187,
+   "chemical": "Unthickened",
+   "level": 3.0,
+   "measured": 0.0,
+   "cloud": 400.0,
+   "fitted_22d": 65.37322202168285
+  },
+  {
+   "drop": 187,
+   "chemical": "Unthickened",
+   "level": 4.0,
+   "measured": 0.0,
+   "cloud": 310.0,
+   "fitted_22d": 16.244506557631173
+  },
+  {
+   "drop": 187,
+   "chemical": "Unthickened",
+   "level": 5.0,
+   "measured": 0.0,
+   "cloud": 280.0,
+   "fitted_22d": 4.676345102098752
+  },
+  {
+   "drop": 187,
+   "chemical": "Unthickened",
+   "level": 6.0,
+   "measured": 0.0,
+   "cloud": 180.0,
+   "fitted_22d": 1.6007201248295138
+  },
+  {
+   "drop": 187,
+   "chemical": "Unthickened",
+   "level": 7.0,
+   "measured": 0.0,
+   "cloud": 155.0,
+   "fitted_22d": 0.5637686922311692
+  },
+  {
+   "drop": 187,
+   "chemical": "Unthickened",
+   "level": 8.0,
+   "measured": 0.0,
+   "cloud": 115.0,
+   "fitted_22d": 0.062134383966000926
+  },
+  {
+   "drop": 187,
+   "chemical": "Unthickened",
+   "level": 9.0,
+   "measured": 0.0,
+   "cloud": 65.0,
+   "fitted_22d": 0.008713510690245108
+  },
+  {
+   "drop": 187,
+   "chemical": "Unthickened",
+   "level": 10.0,
+   "measured": 0.0,
+   "cloud": 60.0,
+   "fitted_22d": 0.0
+  },
+  {
+   "drop": 188,
+   "chemical": "Unthickened",
+   "level": 0.5,
+   "measured": 1200.0,
+   "cloud": 905.0,
+   "fitted_22d": 1138.3762154423348
+  },
+  {
+   "drop": 188,
+   "chemical": "Unthickened",
+   "level": 1.0,
+   "measured": 930.0,
+   "cloud": 885.0,
+   "fitted_22d": 828.3859291328425
+  },
+  {
+   "drop": 188,
+   "chemical": "Unthickened",
+   "level": 2.0,
+   "measured": 128.0,
+   "cloud": 840.0,
+   "fitted_22d": 239.84392695976854
+  },
+  {
+   "drop": 188,
+   "chemical": "Unthickened",
+   "level": 3.0,
+   "measured": 0.0,
+   "cloud": 765.0,
+   "fitted_22d": 51.22815496981303
+  },
+  {
+   "drop": 188,
+   "chemical": "Unthickened",
+   "level": 4.0,
+   "measured": 0.0,
+   "cloud": 680.0,
+   "fitted_22d": 12.694342786842476
+  },
+  {
+   "drop": 188,
+   "chemical": "Unthickened",
+   "level": 5.0,
+   "measured": 0.0,
+   "cloud": 515.0,
+   "fitted_22d": 4.231392388934305
+  },
+  {
+   "drop": 188,
+   "chemical": "Unthickened",
+   "level": 6.0,
+   "measured": 0.0,
+   "cloud": 380.0,
+   "fitted_22d": 1.4643340931185769
+  },
+  {
+   "drop": 188,
+   "chemical": "Unthickened",
+   "level": 7.0,
+   "measured": 0.0,
+   "cloud": 295.0,
+   "fitted_22d": 0.290304322175078
+  },
+  {
+   "drop": 188,
+   "chemical": "Unthickened",
+   "level": 8.0,
+   "measured": 0.0,
+   "cloud": 210.0,
+   "fitted_22d": 0.06096470222090258
+  },
+  {
+   "drop": 188,
+   "chemical": "Unthickened",
+   "level": 9.0,
+   "measured": 0.0,
+   "cloud": 135.0,
+   "fitted_22d": 0.0
+  },
+  {
+   "drop": 188,
+   "chemical": "Unthickened",
+   "level": 10.0,
+   "measured": 0.0,
+   "cloud": 110.0,
+   "fitted_22d": 0.0
+  },
+  {
+   "drop": 190,
+   "chemical": "Water",
+   "level": 0.5,
+   "measured": 720.0,
+   "cloud": 540.0,
+   "fitted_22d": 939.8455637421001
+  },
+  {
+   "drop": 190,
+   "chemical": "Water",
+   "level": 1.0,
+   "measured": 578.0,
+   "cloud": 520.0,
+   "fitted_22d": 724.9519713438718
+  },
+  {
+   "drop": 190,
+   "chemical": "Water",
+   "level": 2.0,
+   "measured": 480.0,
+   "cloud": 485.0,
+   "fitted_22d": 372.260447277273
+  },
+  {
+   "drop": 190,
+   "chemical": "Water",
+   "level": 3.0,
+   "measured": 203.0,
+   "cloud": 430.0,
+   "fitted_22d": 129.83206640828476
+  },
+  {
+   "drop": 190,
+   "chemical": "Water",
+   "level": 4.0,
+   "measured": 23.0,
+   "cloud": 385.0,
+   "fitted_22d": 43.31683304736193
+  },
+  {
+   "drop": 190,
+   "chemical": "Water",
+   "level": 5.0,
+   "measured": 0.0,
+   "cloud": 330.0,
+   "fitted_22d": 15.065367399319632
+  },
+  {
+   "drop": 190,
+   "chemical": "Water",
+   "level": 6.0,
+   "measured": 0.0,
+   "cloud": 265.0,
+   "fitted_22d": 6.02053997555203
+  },
+  {
+   "drop": 190,
+   "chemical": "Water",
+   "level": 7.0,
+   "measured": 0.0,
+   "cloud": 220.0,
+   "fitted_22d": 2.9214619270828854
+  },
+  {
+   "drop": 190,
+   "chemical": "Water",
+   "level": 8.0,
+   "measured": 0.0,
+   "cloud": 175.0,
+   "fitted_22d": 1.351156368069204
+  },
+  {
+   "drop": 190,
+   "chemical": "Water",
+   "level": 9.0,
+   "measured": 0.0,
+   "cloud": 135.0,
+   "fitted_22d": 0.605176880080514
+  },
+  {
+   "drop": 190,
+   "chemical": "Water",
+   "level": 10.0,
+   "measured": 0.0,
+   "cloud": 90.0,
+   "fitted_22d": 0.16235983847895347
+  }
+ ],
+ "recovery": [
+  {
+   "drop": 101,
+   "measured": 37.0,
+   "cloud": 81.05134359353308
+  },
+  {
+   "drop": 102,
+   "measured": 58.0,
+   "cloud": 87.13534738636933
+  },
+  {
+   "drop": 103,
+   "measured": 66.0,
+   "cloud": 73.26073091749268
+  },
+  {
+   "drop": 128,
+   "measured": 67.0,
+   "cloud": 77.0916180236163
+  },
+  {
+   "drop": 129,
+   "measured": 43.0,
+   "cloud": 71.17256349632466
+  },
+  {
+   "drop": 130,
+   "measured": 63.0,
+   "cloud": 68.26160414993588
+  },
+  {
+   "drop": 131,
+   "measured": 68.0,
+   "cloud": 67.86314774186393
+  },
+  {
+   "drop": 132,
+   "measured": 79.0,
+   "cloud": 76.01908090870486
+  },
+  {
+   "drop": 133,
+   "measured": 64.0,
+   "cloud": 75.31524614406277
+  },
+  {
+   "drop": 134,
+   "measured": 73.0,
+   "cloud": 77.21328846451752
+  },
+  {
+   "drop": 159,
+   "measured": 42.0,
+   "cloud": 70.17457219085016
+  },
+  {
+   "drop": 161,
+   "measured": 67.0,
+   "cloud": 69.83995861063639
+  },
+  {
+   "drop": 162,
+   "measured": 58.0,
+   "cloud": 76.36940674346353
+  },
+  {
+   "drop": 163,
+   "measured": 74.0,
+   "cloud": 78.97301247841094
+  },
+  {
+   "drop": 164,
+   "measured": 49.0,
+   "cloud": 76.66141725359724
+  },
+  {
+   "drop": 165,
+   "measured": 65.0,
+   "cloud": 79.44203776507732
+  },
+  {
+   "drop": 166,
+   "measured": 57.0,
+   "cloud": 74.81086314203425
+  },
+  {
+   "drop": 183,
+   "measured": 77.0,
+   "cloud": 69.08201531470738
+  },
+  {
+   "drop": 184,
+   "measured": 69.0,
+   "cloud": 66.96333779562613
+  },
+  {
+   "drop": 185,
+   "measured": 68.0,
+   "cloud": 67.39988137129495
+  },
+  {
+   "drop": 186,
+   "measured": 51.0,
+   "cloud": 68.81144253550691
+  },
+  {
+   "drop": 187,
+   "measured": 65.0,
+   "cloud": 68.99580753368717
+  },
+  {
+   "drop": 188,
+   "measured": 66.0,
+   "cloud": 79.68459028886201
+  },
+  {
+   "drop": 190,
+   "measured": 71.0,
+   "cloud": 78.33577121842423
+  }
+ ],
+ "clouds": [
+  {
+   "drop": 101,
+   "width_ft": 605.0,
+   "peak": 17.377934528448222,
+   "breakup_s": 0.9000000000000005,
+   "breakup_height_m": 46.51506096391312,
+   "mass_radius_m": 0.3833017840316961,
+   "radius_at_breakup_m": 3.8330178403169612,
+   "We": 26417.141900132196,
+   "Bond": 24766.070531373935,
+   "reached_ground_intact": false,
+   "evaporated_fraction": 0.18948656406466924
+  },
+  {
+   "drop": 102,
+   "width_ft": 290.0,
+   "peak": 20.75788233815536,
+   "breakup_s": 0.7000000000000003,
+   "breakup_height_m": 29.59499578221161,
+   "mass_radius_m": 0.28617204599294677,
+   "radius_at_breakup_m": 2.861720459929468,
+   "We": 20681.02740848959,
+   "Bond": 19388.46319545899,
+   "reached_ground_intact": false,
+   "evaporated_fraction": 0.12864652613630667
+  },
+  {
+   "drop": 103,
+   "width_ft": 170.0,
+   "peak": 22.846398055428065,
+   "breakup_s": 0.8600000000000004,
+   "breakup_height_m": 69.74090353994804,
+   "mass_radius_m": 0.37722008201005636,
+   "radius_at_breakup_m": 3.7722008201005637,
+   "We": 27688.48465158333,
+   "Bond": 25957.954360859374,
+   "reached_ground_intact": false,
+   "evaporated_fraction": 0.2673926908250732
+  },
+  {
+   "drop": 128,
+   "width_ft": 415.0,
+   "peak": 19.036178972913845,
+   "breakup_s": 0.6800000000000003,
+   "breakup_height_m": 55.896981860299704,
+   "mass_radius_m": 0.2964457455149929,
+   "radius_at_breakup_m": 2.964457455149929,
+   "We": 23129.88461086015,
+   "Bond": 21684.26682268139,
+   "reached_ground_intact": false,
+   "evaporated_fraction": 0.22908381976383696
+  },
+  {
+   "drop": 129,
+   "width_ft": 570.0,
+   "peak": 19.10514610145858,
+   "breakup_s": 0.7600000000000003,
+   "breakup_height_m": 75.24090478939297,
+   "mass_radius_m": 0.2779733306228888,
+   "radius_at_breakup_m": 2.7797333062288883,
+   "We": 17655.929466969148,
+   "Bond": 16552.433875283576,
+   "reached_ground_intact": false,
+   "evaporated_fraction": 0.2882743650367534
+  },
+  {
+   "drop": 130,
+   "width_ft": 595.0,
+   "peak": 19.857433745854816,
+   "breakup_s": 0.7600000000000003,
+   "breakup_height_m": 84.6704196474871,
+   "mass_radius_m": 0.2837852482985081,
+   "radius_at_breakup_m": 2.837852482985081,
+   "We": 18326.752687487777,
+   "Bond": 17181.330644519792,
+   "reached_ground_intact": false,
+   "evaporated_fraction": 0.31738395850064116
+  },
+  {
+   "drop": 131,
+   "width_ft": 620.0,
+   "peak": 19.24783146977173,
+   "breakup_s": 0.8600000000000004,
+   "breakup_height_m": 88.31636577465441,
+   "mass_radius_m": 0.3871861021588409,
+   "radius_at_breakup_m": 3.8718610215884093,
+   "We": 28862.332605520758,
+   "Bond": 27058.436817675713,
+   "reached_ground_intact": false,
+   "evaporated_fraction": 0.3213685225813607
+  },
+  {
+   "drop": 132,
+   "width_ft": 385.0,
+   "peak": 20.567910384872736,
+   "breakup_s": 0.8200000000000004,
+   "breakup_height_m": 60.526821921981956,
+   "mass_radius_m": 0.3808093168287251,
+   "radius_at_breakup_m": 3.808093168287251,
+   "We": 29267.14707523906,
+   "Bond": 27437.95038303662,
+   "reached_ground_intact": false,
+   "evaporated_fraction": 0.2398091909129514
+  },
+  {
+   "drop": 133,
+   "width_ft": 415.0,
+   "peak": 19.21336151071882,
+   "breakup_s": 0.6600000000000003,
+   "breakup_height_m": 62.17536450100266,
+   "mass_radius_m": 0.28234348495809125,
+   "radius_at_breakup_m": 2.8234348495809125,
+   "We": 21699.5434061835,
+   "Bond": 20343.321943297033,
+   "reached_ground_intact": false,
+   "evaporated_fraction": 0.24684753855937225
+  },
+  {
+   "drop": 134,
+   "width_ft": 355.0,
+   "peak": 21.087990810127607,
+   "breakup_s": 0.8400000000000004,
+   "breakup_height_m": 55.876927178341525,
+   "mass_radius_m": 0.3833017840316961,
+   "radius_at_breakup_m": 3.8330178403169612,
+   "We": 29458.70594994583,
+   "Bond": 27617.536828074215,
+   "reached_ground_intact": false,
+   "evaporated_fraction": 0.22786711535482485
+  },
+  {
+   "drop": 159,
+   "width_ft": 525.0,
+   "peak": 17.756198985653377,
+   "breakup_s": 0.6400000000000002,
+   "breakup_height_m": 77.20854383420036,
+   "mass_radius_m": 0.29088689454782235,
+   "radius_at_breakup_m": 2.9088689454782237,
+   "We": 24081.87245556141,
+   "Bond": 22576.75542708882,
+   "reached_ground_intact": false,
+   "evaporated_fraction": 0.2982542780914984
+  },
+  {
+   "drop": 161,
+   "width_ft": 430.0,
+   "peak": 26.265894651295817,
+   "breakup_s": 0.7600000000000003,
+   "breakup_height_m": 80.16308512510486,
+   "mass_radius_m": 0.3917270055413707,
+   "radius_at_breakup_m": 3.9172700554137068,
+   "We": 34351.578669223876,
+   "Bond": 32204.605002397384,
+   "reached_ground_intact": false,
+   "evaporated_fraction": 0.3016004138936361
+  },
+  {
+   "drop": 162,
+   "width_ft": 550.0,
+   "peak": 18.511622949299024,
+   "breakup_s": 0.6800000000000003,
+   "breakup_height_m": 58.68487570979912,
+   "mass_radius_m": 0.29275157322281053,
+   "radius_at_breakup_m": 2.9275157322281053,
+   "We": 22841.65048996772,
+   "Bond": 21414.047334344737,
+   "reached_ground_intact": false,
+   "evaporated_fraction": 0.2363059325653647
+  },
+  {
+   "drop": 163,
+   "width_ft": 95.0,
+   "peak": 25.06682950773545,
+   "breakup_s": 0.8200000000000004,
+   "breakup_height_m": 51.753423400011044,
+   "mass_radius_m": 0.38788816275742893,
+   "radius_at_breakup_m": 3.8788816275742892,
+   "We": 31181.645208162696,
+   "Bond": 29232.792382652526,
+   "reached_ground_intact": false,
+   "evaporated_fraction": 0.21026987521589058
+  },
+  {
+   "drop": 164,
+   "width_ft": 415.0,
+   "peak": 20.446098386574818,
+   "breakup_s": 0.6800000000000003,
+   "breakup_height_m": 57.80310566678122,
+   "mass_radius_m": 0.2959864954398279,
+   "radius_at_breakup_m": 2.959864954398279,
+   "We": 23442.636618985274,
+   "Bond": 21977.471830298695,
+   "reached_ground_intact": false,
+   "evaporated_fraction": 0.2333858274640277
+  },
+  {
+   "drop": 165,
+   "width_ft": 315.0,
+   "peak": 21.471540447384868,
+   "breakup_s": 0.6400000000000002,
+   "breakup_height_m": 49.17025195302803,
+   "mass_radius_m": 0.2871212096139304,
+   "radius_at_breakup_m": 2.871212096139304,
+   "We": 23081.16758777945,
+   "Bond": 21638.594613543235,
+   "reached_ground_intact": false,
+   "evaporated_fraction": 0.2055796223492269
+  },
+  {
+   "drop": 166,
+   "width_ft": 380.0,
+   "peak": 18.157466540398275,
+   "breakup_s": 0.7800000000000004,
+   "breakup_height_m": 64.795374952173,
+   "mass_radius_m": 0.38928848558888607,
+   "radius_at_breakup_m": 3.8928848558888607,
+   "We": 32700.522609981555,
+   "Bond": 30656.73994685771,
+   "reached_ground_intact": false,
+   "evaporated_fraction": 0.25189136857965744
+  },
+  {
+   "drop": 183,
+   "width_ft": 280.0,
+   "peak": 21.29374039584487,
+   "breakup_s": 0.8800000000000004,
+   "breakup_height_m": 82.97164696778188,
+   "mass_radius_m": 0.3896377799486044,
+   "radius_at_breakup_m": 3.896377799486044,
+   "We": 28599.961148135066,
+   "Bond": 26812.463576376624,
+   "reached_ground_intact": false,
+   "evaporated_fraction": 0.3091798468529262
+  },
+  {
+   "drop": 184,
+   "width_ft": 320.0,
+   "peak": 19.0539858131519,
+   "breakup_s": 0.6600000000000003,
+   "breakup_height_m": 89.86327357359379,
+   "mass_radius_m": 0.28948050325731767,
+   "radius_at_breakup_m": 2.894805032573177,
+   "We": 22586.428507528868,
+   "Bond": 21174.776725808315,
+   "reached_ground_intact": false,
+   "evaporated_fraction": 0.3303666220437387
+  },
+  {
+   "drop": 185,
+   "width_ft": 190.0,
+   "peak": 22.61942479299502,
+   "breakup_s": 0.6800000000000003,
+   "breakup_height_m": 86.72492665029218,
+   "mass_radius_m": 0.28617204599294677,
+   "radius_at_breakup_m": 2.861720459929468,
+   "We": 21661.810995916134,
+   "Bond": 20307.947808671375,
+   "reached_ground_intact": false,
+   "evaporated_fraction": 0.32600118628705044
+  },
+  {
+   "drop": 186,
+   "width_ft": 190.0,
+   "peak": 19.64855462800854,
+   "breakup_s": 0.8400000000000004,
+   "breakup_height_m": 82.35106985823386,
+   "mass_radius_m": 0.3920741274575482,
+   "radius_at_breakup_m": 3.920741274575482,
+   "We": 30591.194052195005,
+   "Bond": 28679.244423932818,
+   "reached_ground_intact": false,
+   "evaporated_fraction": 0.31188557464493083
+  },
+  {
+   "drop": 187,
+   "width_ft": 565.0,
+   "peak": 20.799470569854847,
+   "breakup_s": 0.7800000000000004,
+   "breakup_height_m": 83.11226830162413,
+   "mass_radius_m": 0.38893887753848894,
+   "radius_at_breakup_m": 3.8893887753848895,
+   "We": 33146.36583904116,
+   "Bond": 31074.717974101084,
+   "reached_ground_intact": false,
+   "evaporated_fraction": 0.3100419246631283
+  },
+  {
+   "drop": 188,
+   "width_ft": 65.0,
+   "peak": 20.969586698372407,
+   "breakup_s": 0.7200000000000003,
+   "breakup_height_m": 49.51312796855762,
+   "mass_radius_m": 0.2847423682106743,
+   "radius_at_breakup_m": 2.8474236821067427,
+   "We": 19624.43134723071,
+   "Bond": 18397.904388028794,
+   "reached_ground_intact": false,
+   "evaporated_fraction": 0.20315409711137988
+  },
+  {
+   "drop": 190,
+   "width_ft": 260.0,
+   "peak": 21.32804709747916,
+   "breakup_s": 0.8800000000000004,
+   "breakup_height_m": 52.78425046754391,
+   "mass_radius_m": 0.3927674509477269,
+   "radius_at_breakup_m": 3.927674509477269,
+   "We": 28829.683401950282,
+   "Bond": 27027.82818932839,
+   "reached_ground_intact": false,
+   "evaporated_fraction": 0.21664228781575767
+  }
+ ]
+}

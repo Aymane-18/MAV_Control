@@ -42,5 +42,17 @@
   "scores": "RMS ln((pred+10)/(meas+10)), within a factor of 2, bias by level band; recovered share error",
   "success": "on the primary set, the first-principles model's RMS log error is no worse than 1.2 x that of the fitted 22d model, with no constant fitted"
  },
- "honesty_note": "the designer has seen these data in chapters 22d-22f; the constants above are taken from the cited papers and fixed in this commit before the model is first run on any drop"
+ "honesty_note": "the designer has seen these data in chapters 22d-22f; the constants above are taken from the cited papers and fixed in this commit before the model is first run on any drop",
+ "amendment_1": {
+  "when": "before the model was run on any drop-test data; decided only against published terminal-speed measurements",
+  "drag": "the plan's drag check (Gunn & Kinzer terminal speeds, Honeywell 1973 Table IV) is failed by the Liu et al. deformation factor: it gives speeds 21 % low over 0.5-3 mm (e.g. 3 mm: 611 cm/s against 801 measured). That factor is calibrated for high-Weber spray just after breakup, not free fall. Clift-Gauvin sphere drag alone passes (+3 % mean, +11 % worst at 3 mm, where real drops flatten), so the deformation factor is dropped and sphere drag is used.",
+  "integration": "drag is applied semi-implicitly (u_rel <- u_rel / (1 + k dt)) so small drops stay stable at dt = 0.02 s"
+ },
+ "amendment_2": {
+  "when": "after the frozen model was run on the primary set and failed (RMS log 2.58 against 0.66 for the fitted 22d model); declared before the variant below was scored",
+  "why": "the frozen plan cuts the release into 0.05 s slices and gives each the radius of the discharge area, so the cloud is only about 9 ft across at breakup and nearly all the volume stays in a narrow, uniformly dense core: the 0.5 and 1 gal/100 sq ft lines come out right, the 2-4 gal/100 sq ft lines about ten times too long",
+  "variant_B": "the released load deforms as one mass, as the Honeywell (1973) photographs describe ('the intact fluid mass in large quantity drops ... a 2000-gallon drop from the Aero Union B-17 increased in measured appearance approximately tenfold before breakup'): the breakup radius is 10 x the equivalent-sphere radius of the whole load, and the drops are spread over that disk. Breakup timing, drop sizes, drag and evaporation are unchanged.",
+  "still_unfitted": "no constant is taken from drop-test data; the tenfold factor and the equivalent-sphere radius are both from Honeywell 1973",
+  "scored_the_same_way": true
+ }
 }

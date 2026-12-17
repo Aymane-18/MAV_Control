@@ -1,0 +1,209 @@
+"""
+cloud_model
+    - chapter 22g: predict the cloud a released load forms, and the pattern it
+      leaves on the ground, from first principles. Every constant comes from
+      the literature (see water_release/chap22g_cloud_plan.json, frozen in
+      commit 99d5196); none is fitted to drop-test data.
+
+    Stages, in order:
+      1. release    the load leaves the tank at the flow the record gives, as a
+                    run of liquid masses, one per time slice
+      2. intact     each mass is decelerated by drag (C_D 2.5, Simpkins & Bales
+                    1972) and flattens; it breaks at the Bond-number time
+                    t* = 65 B^-1/4 of the same work
+      3. breakup    the mass becomes drops drawn from the gamma distributions
+                    Legendre (2024) measured for ligament, bag-rim and bag-film
+                    breakup (via Denner 2026)
+      4. flight     the drops fall with Clift-Gauvin drag and the Liu
+                    deformation factor, in wind, losing mass by evaporation
+                    (Beard-Pruppacher Sherwood number, wet-bulb temperature)
+      5. ground     the landed mass becomes coverage on a grid
+
+    mass='slice' follows the frozen plan (each 0.05 s slice is a mass the size
+    of the discharge area); mass='load' is variant B of amendment 2 (the whole
+    load deforms as one mass and widens tenfold before breaking).
+
+    Units are SI inside; the helpers at the end convert to the feet and gallons
+    per 100 square feet the drop tests use.
+"""
+import numpy as np
+
+# ---- constants (all from the cited literature, none fitted here)
+G = 9.80665                 # m/s2
+RHO_A = 1.20                # kg/m3, air at 20 C
+MU_A = 1.81e-5              # Pa s
+D_V = 2.5e-5                # m2/s, water vapour in air
+SC = 0.6                    # Schmidt number
+CD_MASS = 2.5               # drag of the intact liquid mass (Simpkins & Bales 1972)
+T_STAR_BREAK = 65.0         # t* = 65 B^-1/4 (Simpkins & Bales 1972)
+FLATTEN = 9.0               # R(t) = r0 (1 + 9 (t/t_b)^2): about tenfold at breakup (Honeywell 1973)
+TANK_HEAD_M = 1.0           # m, exit head (Swanson et al., via Amorim 2011)
+# Legendre (2024) gamma distributions of drop radius, via Denner (2026)
+MODES = (('ligament', 4.7, 339e-6), ('bag rim', 4.0, 669e-6), ('bag film', 11.0, 319e-6))
+
+FT = 0.3048                 # m per foot
+GAL = 3.785411784e-3        # m3 per US gallon
+KNOT = 0.514444             # m/s
+
+
+def exit_speed(head_m=TANK_HEAD_M):
+    """Bernoulli exit speed (m/s) for a tank head"""
+    return np.sqrt(2 * G * head_m)
+
+
+def mass_radius(q, w_e):
+    """radius (m) of the liquid mass leaving the tank, from the effective discharge area"""
+    return np.sqrt(q / (np.pi * w_e))
+
+
+def breakup_time(U, r0, sigma, rho_l):
+    """time (s) from release to breakup of an intact mass (Simpkins & Bales 1972)"""
+    We = RHO_A * U ** 2 * r0 / sigma
+    B = 0.375 * CD_MASS * We
+    t_star = T_STAR_BREAK * B ** -0.25
+    return t_star * r0 / (U * np.sqrt(RHO_A / rho_l)), We, B
+
+
+def sample_radii(n, rng):
+    """drop radii (m): equal volume shares of the three Legendre modes"""
+    out = []
+    for i, (_, k, r_mean) in enumerate(MODES):
+        m = n // len(MODES) + (1 if i < n % len(MODES) else 0)
+        out.append(rng.gamma(k, r_mean / k, m))
+    return np.concatenate(out)
+
+
+def drag_coeff(Re):
+    """Clift & Gauvin (1971) sphere drag.
+
+    The Liu et al. (1993) deformation factor that Denner (2026) adds is left
+    out: it is calibrated for high-Weber spray just after breakup and fails the
+    plan's terminal-speed check in free fall (21 % low over 0.5-3 mm against
+    Gunn & Kinzer). Sphere drag alone is within 3 % on average, 11 % at 3 mm."""
+    Re = np.maximum(Re, 1e-6)
+    return 24.0 / Re * (1 + 0.15 * Re ** 0.687 + 0.0175 * Re / (1 + 42500 * Re ** -1.16))
+
+
+def p_sat(T):
+    """saturation vapour pressure (Pa), Tetens, T in K"""
+    Tc = T - 273.15
+    return 610.78 * np.exp(17.27 * Tc / (Tc + 237.3))
+
+
+def rho_vs(T):
+    """saturation vapour density (kg/m3)"""
+    return p_sat(T) * 0.018015 / (8.314462 * T)
+
+
+def wet_bulb(T_a, RH):
+    """Stull (2011) wet-bulb temperature (K); T_a in K, RH as a fraction"""
+    th = T_a - 273.15; phi = 100.0 * RH
+    return 273.15 + (th * np.arctan(0.151977 * np.sqrt(phi + 8.313659)) + np.arctan(th + phi)
+                     - np.arctan(phi - 1.676331) + 0.00391838 * phi ** 1.5 * np.arctan(0.023101 * phi) - 4.686035)
+
+
+def sherwood(Re):
+    x = np.sqrt(np.maximum(Re, 0.0)) * SC ** (1 / 3)
+    return np.where(x < 1.4, 2 + 0.316 * Re * SC ** (2 / 3), 1.56 + 0.616 * x)
+
+
+def run(volume_m3, q_m3s, U, height_m, rho_l=1000.0, sigma=0.072, wind=(0.0, 0.0),
+        T_a=293.15, RH=0.3, n_drops=4000, slice_s=0.05, dt=0.02, seed=1, evaporate=True,
+        head_m=TANK_HEAD_M, history=False, mass='slice'):
+    """one drop, from the tank to the ground.
+
+    The aircraft flies along +x at U (m/s); wind is (x, y) m/s; height is the
+    release height above the ground. Returns the landed drops and a summary.
+    """
+    rng = np.random.default_rng(seed)
+    w_e = exit_speed(head_m)
+    r0 = mass_radius(q_m3s, w_e)
+    T = volume_m3 / q_m3s
+    n_slices = max(1, int(round(T / slice_s)))
+    vol_slice = volume_m3 / n_slices
+    per_slice = max(60, n_drops // n_slices)
+    T_wb = wet_bulb(T_a, RH)
+    # --- stage 2: the intact mass. Every slice sees the same history, so it is
+    # computed once; the slices differ only by where the aircraft was.
+    t_b, We0, B = breakup_time(max(U, 1.0), r0, sigma, rho_l)
+    p = np.array([0.0, 0.0, height_m]); v = np.array([U, 0.0, -w_e])
+    t = 0.0
+    while t < t_b and p[2] > 0:
+        R = r0 * (1 + FLATTEN * (t / t_b) ** 2)
+        u_rel = v - np.array([wind[0], wind[1], 0.0])
+        sp = np.linalg.norm(u_rel)
+        k = 3 * CD_MASS * RHO_A * sp * R ** 2 / (8 * rho_l * r0 ** 3)
+        v = (v - np.array([0, 0, G]) * dt + k * dt * np.array([wind[0], wind[1], 0.0])) / (1 + k * dt)
+        p = p + v * dt
+        t += dt
+    if mass == 'load':
+        # the whole load deforms as one mass and widens about tenfold before it
+        # breaks (Honeywell 1973, B-17 2000-gal drop photographs)
+        R_b = (1 + FLATTEN) * (3 * volume_m3 / (4 * np.pi)) ** (1 / 3)
+    else:
+        R_b = r0 * (1 + FLATTEN)
+    dRdt = 2 * (R_b - r0) / t_b
+    hist = dict(breakup_s=float(t), breakup_height_m=float(p[2]), mass_radius_m=float(r0),
+                radius_at_breakup_m=float(R_b), We=float(We0), Bond=float(B),
+                reached_ground_intact=bool(p[2] <= 0))
+    if p[2] <= 0:
+        x = np.array([U * (i + 0.5) * T / n_slices + p[0] for i in range(n_slices)])
+        return dict(x=x, y=np.zeros(n_slices), w=np.full(n_slices, vol_slice), volume_m3=volume_m3,
+                    landed_m3=volume_m3, recovered=1.0, r0_m=float(r0), exit_speed=float(w_e),
+                    release_s=float(T), history=hist)
+    # --- stage 3: drops, all slices at once
+    n = per_slice * n_slices
+    r = sample_radii(n, rng)
+    y = (rng.random(n) * 2 - 1) * R_b
+    x_off = np.repeat(U * (np.arange(n_slices) + 0.5) * T / n_slices, per_slice)
+    w = np.empty(n)
+    for i in range(n_slices):
+        s_ = slice(i * per_slice, (i + 1) * per_slice)
+        w[s_] = r[s_] ** 3 / np.sum(r[s_] ** 3) * vol_slice
+    pos = np.column_stack((p[0] + x_off, p[1] + y, np.full(n, p[2])))
+    vel = np.tile(v, (n, 1)); vel[:, 1] += (y / R_b) * dRdt
+    # --- stage 4: flight
+    wind3 = np.array([wind[0], wind[1], 0.0])
+    alive = np.ones(n, bool)
+    steps = 0
+    while alive.any() and steps < 20000:
+        idx = np.flatnonzero(alive)
+        u_rel = vel[idx] - wind3
+        sp = np.linalg.norm(u_rel, axis=1)
+        Re = 2 * r[idx] * RHO_A * sp / MU_A
+        kk = 3 * drag_coeff(Re) * RHO_A * sp / (8 * rho_l * r[idx])
+        vel[idx] = (vel[idx] - np.array([0, 0, G]) * dt + (kk * dt)[:, None] * wind3) / (1 + kk * dt)[:, None]
+        pos[idx] += vel[idx] * dt
+        if evaporate:
+            dm = 2 * np.pi * (2 * r[idx]) * D_V * sherwood(Re) * (rho_vs(T_wb) - RH * rho_vs(T_a))
+            m = 4 / 3 * np.pi * r[idx] ** 3 * rho_l - np.maximum(dm, 0.0) * dt
+            new_r = np.cbrt(np.maximum(m, 0.0) * 3 / (4 * np.pi * rho_l))
+            w[idx] *= (new_r / np.maximum(r[idx], 1e-12)) ** 3
+            r[idx] = new_r
+        alive[idx[(pos[idx, 2] <= 0) | (r[idx] < 2e-5)]] = False
+        steps += 1
+    keep = (r >= 2e-5) & (pos[:, 2] <= 0)
+    hist['evaporated_fraction'] = float(1 - w[keep].sum() / volume_m3)
+    xs, ys, ws = pos[keep, 0], pos[keep, 1], w[keep]
+    return dict(x=xs, y=ys, w=ws, volume_m3=volume_m3, landed_m3=float(ws.sum()),
+                recovered=float(ws.sum() / volume_m3), r0_m=float(r0), exit_speed=float(w_e),
+                release_s=float(T), history=hist)
+
+
+def coverage_grid(res, dx_ft=5.0, dy_ft=5.0):
+    """coverage (gal per 100 sq ft) on a grid; returns x (ft), y (ft), coverage"""
+    x = res['x'] / FT; y = res['y'] / FT; g = res['w'] / GAL
+    if len(x) == 0:
+        return np.zeros(1), np.zeros(1), np.zeros((1, 1))
+    xi = np.floor((x - x.min()) / dx_ft).astype(int); yi = np.floor((y - y.min()) / dy_ft).astype(int)
+    nx, ny = xi.max() + 1, yi.max() + 1
+    cov = np.zeros((ny, nx))
+    np.add.at(cov, (yi, xi), g)
+    return x.min() + np.arange(nx) * dx_ft, y.min() + np.arange(ny) * dy_ft, cov / (dx_ft * dy_ft) * 100.0
+
+
+def line_lengths(res, levels, dx_ft=5.0, dy_ft=5.0):
+    """total length (ft) covered at or above each level (the measure the drop tests use)"""
+    xs, _, cov = coverage_grid(res, dx_ft, dy_ft)
+    prof = cov.max(axis=0)
+    return {float(c): float((prof >= c).sum() * dx_ft) for c in levels}
