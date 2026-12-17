@@ -1,0 +1,26 @@
+{
+ "title": "Chapter 22d: cloud width and patchiness fitted together, tested on drop-test tables never used",
+ "frozen_before": "the test tables were transcribed; the joint fit does not read any test report",
+ "test_set": {
+  "reports": ["0057-2802-MTDC", "0057-2829-MTDC", "0057-2835-MTDC", "0057-2836-MTDC", "0157-2803-MTDC", "0157-2804-MTDC",
+              "0157-2805-MTDC", "0157-2806-MTDC", "0157-2807-MTDC", "0157-2808-MTDC"],
+  "rows": "Table 2 (water tests producing the longest line) of each report, every coverage level listed",
+  "conditions": "volume, flow, airspeed and height for each row from its own columns, else the ranges stated in the report text; if a report states no flow rate or discharge time, it is dropped and listed",
+  "why_clean": "no table of these reports has been read; their maps were used in chapter 22c, so the joint fit below leaves out every map from these reports"
+ },
+ "fit_data": {
+  "table_rows": "the 44 rows of airtanker_drop_tests.json and the 31 rows of airtanker_drop_tests_unseen.json (both already used)",
+  "maps": "drop_patterns.json maps passing the chapter 22c inclusion rules, from reports not in the test set (the 22c held-out maps included)"
+ },
+ "model": {
+  "cloud": "chapter 22b form: line source lambda = q/U over l = U V/q; across-track Gaussian sigma_w = (a + b h)(q/300)^beta (U/200)^gamma; along-track spread k sigma_w",
+  "patchiness": "coverage x exp(sigma xi - sigma^2/2), xi a unit Gaussian field with correlation lengths Lx along, Ly across (as chapter 22c)",
+  "line_length": "expected total length covered at or above the level (the tables measure the total, chapter 22c), maximised over the conditions the report allows, as before",
+  "computation": "expected total length = sum over x of P(max across track of the patchy coverage >= c), from a precomputed table of that probability against c / centre-line coverage, sigma_w / Ly and sigma"
+ },
+ "objective": "mean squared ln((pred+10)/(meas+10)) over the 75 table rows + the chapter 22c map loss over the fit maps (equal weights)",
+ "search": "sigma in {0, 0.2, ..., 1.2} x Ly in {4, 8} ft, Lx the map-loss best for that pair; a, b, beta, gamma, k by Nelder-Mead from the chapter 22b values for each pair; the pair with the lowest objective is frozen",
+ "comparison_predictors": ["chapter 22b smooth model (frozen)", "chapter 22b with the chapter 22c patchiness stacked on (no refit)", "uniform strip (W from chapter 22b)"],
+ "scores": "within a factor of 2, median relative error, RMS ln((pred+10)/(meas+10)); zero rows counted in the RMS",
+ "success": "the joint model has the lowest RMS log error of the four predictors and a within-factor-2 share at least that of the chapter 22b smooth model"
+}
