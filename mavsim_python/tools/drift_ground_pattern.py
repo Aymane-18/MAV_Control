@@ -116,7 +116,7 @@ def report():
          'Gum-Thickener Study (tools/extract_gum_study.py -> gum_study_drops.json): a CDF S-2T, each drop with its measured flow, '
          'volume, speed, height, wind speed and direction, the share of the liquid recovered on the grid, and line lengths at '
          'every coverage level. Fit: 18 low-viscosity drops (water at dial 2, unthickened retardant at both dials). Test: the '
-         'water drops at dial 2 x2 flow (dial 4), read only after the fit was committed (a1152d6). Drop 190, one of them, was '
+         'water drops at dial setting 4 (about twice the flow), read only after the fit was committed (a1152d6). Drop 190, one of them, was '
          'shown on screen while the appendix layout was inspected; it was taken out of the test beforehand and is reported apart.', '',
          'Added to the frozen chapter 22d model: the landed volume f V with f = exp(-(m0 + m1 w) h / 100), and an across-track '
          'drift spread kappa w_cross h / 100 added in quadrature to the cloud width.', '',
