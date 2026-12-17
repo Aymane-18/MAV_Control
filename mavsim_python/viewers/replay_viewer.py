@@ -86,6 +86,18 @@ class ReplayViewer:
         self.view.addItem(self.drop)
         self.gps_dots = gl.GLScatterPlotItem(pos=np.zeros((1, 3)), size=6, color=(0.2, 0.9, 1.0, 0.9))
         self.gps_dots.setGLOptions('translucent'); self.view.addItem(self.gps_dots)
+        # optional second aircraft: a model prediction flying alongside the record
+        colg = np.column_stack((np.clip(np.outer(k_face, (0.25, 0.55, 1.0)), 0, 1), np.full(len(faces), 0.85)))
+        self.ghost = gl.GLMeshItem(meshdata=gl.MeshData(vertexes=body, faces=faces, faceColors=colg), smooth=False,
+                                   glOptions='translucent')
+        self.ghost.setVisible(False)
+        self.view.addItem(self.ghost)
+        self.ghost_trail = gl.GLLinePlotItem(pos=np.zeros((2, 3)), width=3, color=(0.3, 0.6, 1.0, 0.9), antialias=True)
+        self.ghost_trail.setGLOptions('translucent')
+        self.view.addItem(self.ghost_trail)
+        self.true_seg = gl.GLLinePlotItem(pos=np.zeros((2, 3)), width=3, color=(1.0, 0.55, 0.2, 0.9), antialias=True)
+        self.true_seg.setGLOptions('translucent')
+        self.view.addItem(self.true_seg)
         self.view.opts['center'] = pg.Vector(c[0], c[1], np.mean(h))
         self.view.opts['distance'] = 1.6 * size_m
         self.view.opts['elevation'] = 28
@@ -139,6 +151,22 @@ class ReplayViewer:
                                'border-radius: 6px; font-family: Menlo, monospace; font-size: 12px; }')
         self.hud.move(10, 10)
         self.window.show()
+
+    def show_prediction(self, ned_path, euler, true_path):
+        """model prediction: path so far (N x 3, NED), current attitude
+        (phi, theta, psi), and the recorded path over the same time"""
+        if ned_path is None:
+            self.ghost.setVisible(False)
+            self.ghost_trail.setData(pos=np.zeros((2, 3)), color=(0, 0, 0, 0))
+            self.true_seg.setData(pos=np.zeros((2, 3)), color=(0, 0, 0, 0))
+            return
+        enu = np.column_stack((ned_path[:, 1], ned_path[:, 0], -ned_path[:, 2]))
+        R = R_NED_TO_ENU @ euler_to_rotation(*euler)
+        self.ghost.setTransform(transform_from(R, enu[-1]))
+        self.ghost.setVisible(True)
+        self.ghost_trail.setData(pos=enu, color=(0.3, 0.6, 1.0, 0.9))
+        tr = np.column_stack((true_path[:, 1], true_path[:, 0], -true_path[:, 2]))
+        self.true_seg.setData(pos=tr, color=(1.0, 0.55, 0.2, 0.9))
 
     def update(self, t, trail_seconds=40.0, follow=True, window_s=None, chase_distance=None):
         s, rec = self.s, self.rec

@@ -1,0 +1,71 @@
+Chapter 19: does the model predict real flight?
+
+The aircraft of the chapter 18 flights, a Volantex Ranger 2400, is modelled
+with the book's equations (rigid body, chapter 3; forces and moments,
+chapter 4), its coefficients are identified from real flights, and it is then
+tested on flights it never saw.
+
+Files
+  parameters/ranger2400_parameters.py   mass and geometry (from the paper),
+                                        inertia (estimated from the geometry),
+                                        and where every value comes from
+  models/ranger_dynamics.py             the 6-DOF model, driven by the logged
+                                        servo PWM, motor command, battery
+                                        voltage and wind; integrates many
+                                        flight segments at once
+  flight_data/ranger_split.json         development / evaluation laps, frozen
+                                        and committed before any fitting
+  flight_data/identification.py         output-error identification
+  parameters/ranger2400_identified.json the identified coefficients
+  flight_data/validation.py, tools/validate_ranger.py
+  flight_data/ranger_validation_report.md   the results
+  mavsim_chap19.py                      model (blue) against the real aircraft
+                                        (orange) on an evaluation lap
+
+Method
+  - 59 development laps, 20 evaluation laps (the last quarter, a contiguous
+    block), chosen by a rule fixed before fitting; 31 laps excluded (failed
+    chapter 18 checks, no usable wind estimate, or no GPS).
+  - Equation error (regressing measured forces and moments) was tried first
+    and failed on this data: the gyros are logged in whole deg/s, so
+    differentiated angular accelerations are mostly noise, and the angle of
+    attack cannot be estimated well enough to see the lift curve.
+  - Output error instead: 2735 two-second windows of development flight are
+    simulated from the logged state with the logged inputs and the
+    coefficients chosen to match the recorded rates, attitude and velocity.
+    Priors (geometry / typical values) act as soft penalties; physical sign
+    bounds (stability, damping, positive thrust, servo directions taken from
+    how INAV drives each servo) are hard limits; eight coefficients the data
+    cannot see are kept at their priors.
+  - The start of each window takes the gust from the accelerometers (they
+    measure lift and side force, hence angle of attack and sideslip). Only
+    data available at the start is used.
+  - Actuator delay: 0, 0.06, 0.12, 0.18 s tried on development laps; 0 s fits best.
+
+Results on the 20 withheld laps (1774 starts, open loop, no correction)
+  - Up to about 2 s the fitted model is the best predictor of every quantity
+    except pitch at 2 s: e.g. roll 1.4 deg after 0.5 s and 4.5 deg after 2 s,
+    against 3.1 and 9.1 deg for simply holding the current state.
+  - Roll and angular rates stay better than the baseline out to 10 s, and in
+    the worst cases (90th percentile, i.e. turns) so does position.
+  - Beyond 2-5 s, holding the current state predicts pitch, and the median
+    position, velocity and heading, better: the real aircraft is flown by
+    its autopilot, which keeps it level and on course, while the model,
+    run open loop, accumulates error.
+  - The model with prior coefficients only is far worse (41 deg roll error
+    after 2 s): the flight data is what makes it useful.
+  - Halving the integration step changes the 10 s predictions far less than
+    the errors (see the report).
+
+What this supports, and what it does not
+  - Supported: short-horizon (up to ~2 s) prediction of this aircraft's
+    response to its control inputs, in the conditions flown (cruise
+    10-17 m/s, banks up to ~45 deg, light to moderate wind).
+  - Not supported: long open-loop predictions; absolute values of the
+    moment coefficients (only coefficient / inertia ratios are identifiable,
+    and the inertia is an estimate); behaviour outside the flown envelope
+    (stall, take-off, landing); any other aircraft.
+  - No error limits were agreed before the evaluation, so this chapter
+    reports the errors rather than passing or failing a gate.
+  - Next: close the loop (an INAV-like autopilot around the model) so that
+    longer predictions are compared like for like.
