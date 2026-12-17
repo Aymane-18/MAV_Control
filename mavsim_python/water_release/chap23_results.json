@@ -1,0 +1,2518 @@
+{
+  "plan": "water_release/chap23_wake_plan.json",
+  "n_simulated": 100000,
+  "grid_ft": [
+    2010,
+    225
+  ],
+  "aircraft": {
+    "span_m": 22.12,
+    "empty_kg": 8500.0
+  },
+  "line_lengths": {
+    "nowake_5": {
+      "rms_log": 0.47487337524195156,
+      "within2": 0.902834008097166
+    },
+    "wake_5": {
+      "rms_log": 0.46172933124754645,
+      "within2": 0.8987854251012146
+    },
+    "nowake_15": {
+      "rms_log": 0.7930685869069399,
+      "within2": 0.8178137651821862
+    },
+    "wake_15": {
+      "rms_log": 0.8753206786310137,
+      "within2": 0.805668016194332
+    }
+  },
+  "recovery": {
+    "nowake_all": {
+      "rms_points": 17.173805602734397,
+      "bias_points": 11.906531060052648
+    },
+    "nowake_grid": {
+      "rms_points": 26.06315452594406,
+      "bias_points": -16.232064888234763
+    },
+    "wake_all": {
+      "rms_points": 18.086154241311647,
+      "bias_points": 13.2461527819669
+    },
+    "wake_grid": {
+      "rms_points": 24.938567026698298,
+      "bias_points": -15.931809227968694
+    }
+  },
+  "stage_A_success": false,
+  "stage_B_success": false,
+  "best_recovery": "nowake_all",
+  "rows": [
+    {
+      "drop": 101,
+      "level": 0.5,
+      "measured": 825.0,
+      "nowake_5": 505.0,
+      "wake_5": 500.0,
+      "nowake_15": 495.0,
+      "wake_15": 480.0
+    },
+    {
+      "drop": 101,
+      "level": 1.0,
+      "measured": 638.0,
+      "nowake_5": 470.0,
+      "wake_5": 465.0,
+      "nowake_15": 405.0,
+      "wake_15": 360.0
+    },
+    {
+      "drop": 101,
+      "level": 2.0,
+      "measured": 315.0,
+      "nowake_5": 325.0,
+      "wake_5": 280.0,
+      "nowake_15": 75.0,
+      "wake_15": 75.0
+    },
+    {
+      "drop": 101,
+      "level": 3.0,
+      "measured": 75.0,
+      "nowake_5": 70.0,
+      "wake_5": 80.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 101,
+      "level": 4.0,
+      "measured": 0.0,
+      "nowake_5": 5.0,
+      "wake_5": 10.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 101,
+      "level": 5.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 101,
+      "level": 6.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 101,
+      "level": 7.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 101,
+      "level": 8.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 101,
+      "level": 9.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 101,
+      "level": 10.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 102,
+      "level": 0.5,
+      "measured": 1095.0,
+      "nowake_5": 875.0,
+      "wake_5": 890.0,
+      "nowake_15": 855.0,
+      "wake_15": 870.0
+    },
+    {
+      "drop": 102,
+      "level": 1.0,
+      "measured": 923.0,
+      "nowake_5": 835.0,
+      "wake_5": 830.0,
+      "nowake_15": 705.0,
+      "wake_15": 555.0
+    },
+    {
+      "drop": 102,
+      "level": 2.0,
+      "measured": 195.0,
+      "nowake_5": 250.0,
+      "wake_5": 225.0,
+      "nowake_15": 15.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 102,
+      "level": 3.0,
+      "measured": 38.0,
+      "nowake_5": 30.0,
+      "wake_5": 25.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 102,
+      "level": 4.0,
+      "measured": 0.0,
+      "nowake_5": 5.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 102,
+      "level": 5.0,
+      "measured": 0.0,
+      "nowake_5": 5.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 102,
+      "level": 6.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 102,
+      "level": 7.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 102,
+      "level": 8.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 102,
+      "level": 9.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 102,
+      "level": 10.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 103,
+      "level": 0.5,
+      "measured": 863.0,
+      "nowake_5": 530.0,
+      "wake_5": 535.0,
+      "nowake_15": 525.0,
+      "wake_15": 510.0
+    },
+    {
+      "drop": 103,
+      "level": 1.0,
+      "measured": 578.0,
+      "nowake_5": 505.0,
+      "wake_5": 505.0,
+      "nowake_15": 420.0,
+      "wake_15": 435.0
+    },
+    {
+      "drop": 103,
+      "level": 2.0,
+      "measured": 278.0,
+      "nowake_5": 365.0,
+      "wake_5": 330.0,
+      "nowake_15": 105.0,
+      "wake_15": 90.0
+    },
+    {
+      "drop": 103,
+      "level": 3.0,
+      "measured": 75.0,
+      "nowake_5": 175.0,
+      "wake_5": 100.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 103,
+      "level": 4.0,
+      "measured": 0.0,
+      "nowake_5": 15.0,
+      "wake_5": 15.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 103,
+      "level": 5.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 5.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 103,
+      "level": 6.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 5.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 103,
+      "level": 7.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 103,
+      "level": 8.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 103,
+      "level": 9.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 103,
+      "level": 10.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 128,
+      "level": 0.5,
+      "measured": 1133.0,
+      "nowake_5": 875.0,
+      "wake_5": 875.0,
+      "nowake_15": 840.0,
+      "wake_15": 825.0
+    },
+    {
+      "drop": 128,
+      "level": 1.0,
+      "measured": 855.0,
+      "nowake_5": 820.0,
+      "wake_5": 675.0,
+      "nowake_15": 315.0,
+      "wake_15": 210.0
+    },
+    {
+      "drop": 128,
+      "level": 2.0,
+      "measured": 323.0,
+      "nowake_5": 230.0,
+      "wake_5": 180.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 128,
+      "level": 3.0,
+      "measured": 15.0,
+      "nowake_5": 15.0,
+      "wake_5": 15.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 128,
+      "level": 4.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 128,
+      "level": 5.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 128,
+      "level": 6.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 128,
+      "level": 7.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 128,
+      "level": 8.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 128,
+      "level": 9.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 128,
+      "level": 10.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 129,
+      "level": 0.5,
+      "measured": 1073.0,
+      "nowake_5": 870.0,
+      "wake_5": 855.0,
+      "nowake_15": 675.0,
+      "wake_15": 600.0
+    },
+    {
+      "drop": 129,
+      "level": 1.0,
+      "measured": 525.0,
+      "nowake_5": 645.0,
+      "wake_5": 610.0,
+      "nowake_15": 180.0,
+      "wake_15": 150.0
+    },
+    {
+      "drop": 129,
+      "level": 2.0,
+      "measured": 0.0,
+      "nowake_5": 115.0,
+      "wake_5": 90.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 129,
+      "level": 3.0,
+      "measured": 0.0,
+      "nowake_5": 5.0,
+      "wake_5": 15.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 129,
+      "level": 4.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 129,
+      "level": 5.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 129,
+      "level": 6.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 129,
+      "level": 7.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 129,
+      "level": 8.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 129,
+      "level": 9.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 129,
+      "level": 10.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 130,
+      "level": 0.5,
+      "measured": 1185.0,
+      "nowake_5": 835.0,
+      "wake_5": 830.0,
+      "nowake_15": 645.0,
+      "wake_15": 555.0
+    },
+    {
+      "drop": 130,
+      "level": 1.0,
+      "measured": 713.0,
+      "nowake_5": 570.0,
+      "wake_5": 590.0,
+      "nowake_15": 105.0,
+      "wake_15": 135.0
+    },
+    {
+      "drop": 130,
+      "level": 2.0,
+      "measured": 0.0,
+      "nowake_5": 90.0,
+      "wake_5": 85.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 130,
+      "level": 3.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 130,
+      "level": 4.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 130,
+      "level": 5.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 130,
+      "level": 6.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 130,
+      "level": 7.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 130,
+      "level": 8.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 130,
+      "level": 9.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 130,
+      "level": 10.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 131,
+      "level": 0.5,
+      "measured": 780.0,
+      "nowake_5": 545.0,
+      "wake_5": 530.0,
+      "nowake_15": 480.0,
+      "wake_15": 480.0
+    },
+    {
+      "drop": 131,
+      "level": 1.0,
+      "measured": 525.0,
+      "nowake_5": 455.0,
+      "wake_5": 465.0,
+      "nowake_15": 255.0,
+      "wake_15": 225.0
+    },
+    {
+      "drop": 131,
+      "level": 2.0,
+      "measured": 210.0,
+      "nowake_5": 210.0,
+      "wake_5": 205.0,
+      "nowake_15": 15.0,
+      "wake_15": 30.0
+    },
+    {
+      "drop": 131,
+      "level": 3.0,
+      "measured": 0.0,
+      "nowake_5": 35.0,
+      "wake_5": 30.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 131,
+      "level": 4.0,
+      "measured": 0.0,
+      "nowake_5": 10.0,
+      "wake_5": 5.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 131,
+      "level": 5.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 131,
+      "level": 6.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 131,
+      "level": 7.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 131,
+      "level": 8.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 131,
+      "level": 9.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 131,
+      "level": 10.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 132,
+      "level": 0.5,
+      "measured": 788.0,
+      "nowake_5": 525.0,
+      "wake_5": 525.0,
+      "nowake_15": 510.0,
+      "wake_15": 495.0
+    },
+    {
+      "drop": 132,
+      "level": 1.0,
+      "measured": 653.0,
+      "nowake_5": 505.0,
+      "wake_5": 500.0,
+      "nowake_15": 450.0,
+      "wake_15": 420.0
+    },
+    {
+      "drop": 132,
+      "level": 2.0,
+      "measured": 443.0,
+      "nowake_5": 340.0,
+      "wake_5": 265.0,
+      "nowake_15": 75.0,
+      "wake_15": 60.0
+    },
+    {
+      "drop": 132,
+      "level": 3.0,
+      "measured": 173.0,
+      "nowake_5": 100.0,
+      "wake_5": 25.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 132,
+      "level": 4.0,
+      "measured": 23.0,
+      "nowake_5": 5.0,
+      "wake_5": 5.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 132,
+      "level": 5.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 132,
+      "level": 6.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 132,
+      "level": 7.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 132,
+      "level": 8.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 132,
+      "level": 9.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 132,
+      "level": 10.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 133,
+      "level": 0.5,
+      "measured": 1067.0,
+      "nowake_5": 940.0,
+      "wake_5": 920.0,
+      "nowake_15": 825.0,
+      "wake_15": 765.0
+    },
+    {
+      "drop": 133,
+      "level": 1.0,
+      "measured": 837.0,
+      "nowake_5": 735.0,
+      "wake_5": 640.0,
+      "nowake_15": 180.0,
+      "wake_15": 150.0
+    },
+    {
+      "drop": 133,
+      "level": 2.0,
+      "measured": 279.0,
+      "nowake_5": 150.0,
+      "wake_5": 120.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 133,
+      "level": 3.0,
+      "measured": 0.0,
+      "nowake_5": 5.0,
+      "wake_5": 10.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 134,
+      "level": 0.5,
+      "measured": 840.0,
+      "nowake_5": 540.0,
+      "wake_5": 530.0,
+      "nowake_15": 510.0,
+      "wake_15": 510.0
+    },
+    {
+      "drop": 159,
+      "level": 0.5,
+      "measured": 1013.0,
+      "nowake_5": 920.0,
+      "wake_5": 910.0,
+      "nowake_15": 795.0,
+      "wake_15": 660.0
+    },
+    {
+      "drop": 159,
+      "level": 1.0,
+      "measured": 188.0,
+      "nowake_5": 655.0,
+      "wake_5": 560.0,
+      "nowake_15": 90.0,
+      "wake_15": 60.0
+    },
+    {
+      "drop": 159,
+      "level": 2.0,
+      "measured": 0.0,
+      "nowake_5": 180.0,
+      "wake_5": 155.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 159,
+      "level": 3.0,
+      "measured": 0.0,
+      "nowake_5": 20.0,
+      "wake_5": 20.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 159,
+      "level": 4.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 159,
+      "level": 5.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 159,
+      "level": 6.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 159,
+      "level": 7.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 159,
+      "level": 8.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 159,
+      "level": 9.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 159,
+      "level": 10.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 161,
+      "level": 0.5,
+      "measured": 735.0,
+      "nowake_5": 555.0,
+      "wake_5": 545.0,
+      "nowake_15": 510.0,
+      "wake_15": 525.0
+    },
+    {
+      "drop": 161,
+      "level": 1.0,
+      "measured": 585.0,
+      "nowake_5": 530.0,
+      "wake_5": 520.0,
+      "nowake_15": 390.0,
+      "wake_15": 315.0
+    },
+    {
+      "drop": 161,
+      "level": 2.0,
+      "measured": 270.0,
+      "nowake_5": 290.0,
+      "wake_5": 235.0,
+      "nowake_15": 60.0,
+      "wake_15": 45.0
+    },
+    {
+      "drop": 161,
+      "level": 3.0,
+      "measured": 83.0,
+      "nowake_5": 145.0,
+      "wake_5": 100.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 161,
+      "level": 4.0,
+      "measured": 8.0,
+      "nowake_5": 45.0,
+      "wake_5": 30.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 161,
+      "level": 5.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 161,
+      "level": 6.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 161,
+      "level": 7.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 161,
+      "level": 8.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 161,
+      "level": 9.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 161,
+      "level": 10.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 162,
+      "level": 0.5,
+      "measured": 1028.0,
+      "nowake_5": 855.0,
+      "wake_5": 850.0,
+      "nowake_15": 840.0,
+      "wake_15": 810.0
+    },
+    {
+      "drop": 162,
+      "level": 1.0,
+      "measured": 600.0,
+      "nowake_5": 780.0,
+      "wake_5": 750.0,
+      "nowake_15": 240.0,
+      "wake_15": 135.0
+    },
+    {
+      "drop": 162,
+      "level": 2.0,
+      "measured": 143.0,
+      "nowake_5": 100.0,
+      "wake_5": 105.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 162,
+      "level": 3.0,
+      "measured": 23.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 162,
+      "level": 4.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 162,
+      "level": 5.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 162,
+      "level": 6.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 162,
+      "level": 7.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 162,
+      "level": 8.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 162,
+      "level": 9.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 162,
+      "level": 10.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 163,
+      "level": 0.5,
+      "measured": 825.0,
+      "nowake_5": 520.0,
+      "wake_5": 515.0,
+      "nowake_15": 510.0,
+      "wake_15": 495.0
+    },
+    {
+      "drop": 163,
+      "level": 1.0,
+      "measured": 638.0,
+      "nowake_5": 495.0,
+      "wake_5": 505.0,
+      "nowake_15": 450.0,
+      "wake_15": 435.0
+    },
+    {
+      "drop": 163,
+      "level": 2.0,
+      "measured": 398.0,
+      "nowake_5": 385.0,
+      "wake_5": 395.0,
+      "nowake_15": 135.0,
+      "wake_15": 105.0
+    },
+    {
+      "drop": 163,
+      "level": 3.0,
+      "measured": 248.0,
+      "nowake_5": 185.0,
+      "wake_5": 165.0,
+      "nowake_15": 30.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 163,
+      "level": 4.0,
+      "measured": 98.0,
+      "nowake_5": 15.0,
+      "wake_5": 40.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 163,
+      "level": 5.0,
+      "measured": 15.0,
+      "nowake_5": 5.0,
+      "wake_5": 5.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 163,
+      "level": 6.0,
+      "measured": 8.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 163,
+      "level": 7.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 163,
+      "level": 8.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 163,
+      "level": 9.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 163,
+      "level": 10.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 164,
+      "level": 0.5,
+      "measured": 893.0,
+      "nowake_5": 860.0,
+      "wake_5": 860.0,
+      "nowake_15": 765.0,
+      "wake_15": 765.0
+    },
+    {
+      "drop": 164,
+      "level": 1.0,
+      "measured": 495.0,
+      "nowake_5": 710.0,
+      "wake_5": 680.0,
+      "nowake_15": 285.0,
+      "wake_15": 255.0
+    },
+    {
+      "drop": 164,
+      "level": 2.0,
+      "measured": 60.0,
+      "nowake_5": 185.0,
+      "wake_5": 170.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 164,
+      "level": 3.0,
+      "measured": 0.0,
+      "nowake_5": 10.0,
+      "wake_5": 20.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 164,
+      "level": 4.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 164,
+      "level": 5.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 164,
+      "level": 6.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 164,
+      "level": 7.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 164,
+      "level": 8.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 164,
+      "level": 9.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 164,
+      "level": 10.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 165,
+      "level": 0.5,
+      "measured": 1110.0,
+      "nowake_5": 930.0,
+      "wake_5": 925.0,
+      "nowake_15": 885.0,
+      "wake_15": 855.0
+    },
+    {
+      "drop": 165,
+      "level": 1.0,
+      "measured": 953.0,
+      "nowake_5": 845.0,
+      "wake_5": 755.0,
+      "nowake_15": 375.0,
+      "wake_15": 225.0
+    },
+    {
+      "drop": 165,
+      "level": 2.0,
+      "measured": 248.0,
+      "nowake_5": 170.0,
+      "wake_5": 95.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 165,
+      "level": 3.0,
+      "measured": 15.0,
+      "nowake_5": 10.0,
+      "wake_5": 10.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 165,
+      "level": 4.0,
+      "measured": 8.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 165,
+      "level": 5.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 165,
+      "level": 6.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 165,
+      "level": 7.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 165,
+      "level": 8.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 165,
+      "level": 9.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 165,
+      "level": 10.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 166,
+      "level": 0.5,
+      "measured": 758.0,
+      "nowake_5": 530.0,
+      "wake_5": 530.0,
+      "nowake_15": 510.0,
+      "wake_15": 510.0
+    },
+    {
+      "drop": 166,
+      "level": 1.0,
+      "measured": 585.0,
+      "nowake_5": 500.0,
+      "wake_5": 500.0,
+      "nowake_15": 435.0,
+      "wake_15": 375.0
+    },
+    {
+      "drop": 166,
+      "level": 2.0,
+      "measured": 278.0,
+      "nowake_5": 340.0,
+      "wake_5": 295.0,
+      "nowake_15": 45.0,
+      "wake_15": 30.0
+    },
+    {
+      "drop": 166,
+      "level": 3.0,
+      "measured": 0.0,
+      "nowake_5": 70.0,
+      "wake_5": 60.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 166,
+      "level": 4.0,
+      "measured": 0.0,
+      "nowake_5": 5.0,
+      "wake_5": 5.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 166,
+      "level": 5.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 166,
+      "level": 6.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 166,
+      "level": 7.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 166,
+      "level": 8.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 166,
+      "level": 9.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 166,
+      "level": 10.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 183,
+      "level": 0.5,
+      "measured": 810.0,
+      "nowake_5": 505.0,
+      "wake_5": 500.0,
+      "nowake_15": 480.0,
+      "wake_15": 465.0
+    },
+    {
+      "drop": 183,
+      "level": 1.0,
+      "measured": 608.0,
+      "nowake_5": 450.0,
+      "wake_5": 445.0,
+      "nowake_15": 375.0,
+      "wake_15": 330.0
+    },
+    {
+      "drop": 183,
+      "level": 2.0,
+      "measured": 398.0,
+      "nowake_5": 290.0,
+      "wake_5": 270.0,
+      "nowake_15": 105.0,
+      "wake_15": 60.0
+    },
+    {
+      "drop": 183,
+      "level": 3.0,
+      "measured": 105.0,
+      "nowake_5": 100.0,
+      "wake_5": 110.0,
+      "nowake_15": 15.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 183,
+      "level": 4.0,
+      "measured": 0.0,
+      "nowake_5": 15.0,
+      "wake_5": 5.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 183,
+      "level": 5.0,
+      "measured": 0.0,
+      "nowake_5": 5.0,
+      "wake_5": 5.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 183,
+      "level": 6.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 183,
+      "level": 7.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 183,
+      "level": 8.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 183,
+      "level": 9.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 183,
+      "level": 10.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 184,
+      "level": 0.5,
+      "measured": 1080.0,
+      "nowake_5": 870.0,
+      "wake_5": 870.0,
+      "nowake_15": 855.0,
+      "wake_15": 690.0
+    },
+    {
+      "drop": 184,
+      "level": 1.0,
+      "measured": 803.0,
+      "nowake_5": 655.0,
+      "wake_5": 650.0,
+      "nowake_15": 195.0,
+      "wake_15": 255.0
+    },
+    {
+      "drop": 184,
+      "level": 2.0,
+      "measured": 38.0,
+      "nowake_5": 115.0,
+      "wake_5": 105.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 184,
+      "level": 3.0,
+      "measured": 0.0,
+      "nowake_5": 5.0,
+      "wake_5": 15.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 184,
+      "level": 4.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 184,
+      "level": 5.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 184,
+      "level": 6.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 184,
+      "level": 7.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 184,
+      "level": 8.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 184,
+      "level": 9.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 184,
+      "level": 10.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 185,
+      "level": 0.5,
+      "measured": 1155.0,
+      "nowake_5": 870.0,
+      "wake_5": 860.0,
+      "nowake_15": 840.0,
+      "wake_15": 810.0
+    },
+    {
+      "drop": 185,
+      "level": 1.0,
+      "measured": 863.0,
+      "nowake_5": 740.0,
+      "wake_5": 675.0,
+      "nowake_15": 225.0,
+      "wake_15": 195.0
+    },
+    {
+      "drop": 185,
+      "level": 2.0,
+      "measured": 68.0,
+      "nowake_5": 105.0,
+      "wake_5": 110.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 185,
+      "level": 3.0,
+      "measured": 0.0,
+      "nowake_5": 20.0,
+      "wake_5": 5.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 185,
+      "level": 4.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 185,
+      "level": 5.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 185,
+      "level": 6.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 185,
+      "level": 7.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 185,
+      "level": 8.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 185,
+      "level": 9.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 185,
+      "level": 10.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 186,
+      "level": 0.5,
+      "measured": 878.0,
+      "nowake_5": 510.0,
+      "wake_5": 505.0,
+      "nowake_15": 480.0,
+      "wake_15": 480.0
+    },
+    {
+      "drop": 186,
+      "level": 1.0,
+      "measured": 675.0,
+      "nowake_5": 470.0,
+      "wake_5": 465.0,
+      "nowake_15": 405.0,
+      "wake_15": 360.0
+    },
+    {
+      "drop": 186,
+      "level": 2.0,
+      "measured": 300.0,
+      "nowake_5": 255.0,
+      "wake_5": 265.0,
+      "nowake_15": 120.0,
+      "wake_15": 105.0
+    },
+    {
+      "drop": 186,
+      "level": 3.0,
+      "measured": 38.0,
+      "nowake_5": 110.0,
+      "wake_5": 80.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 186,
+      "level": 4.0,
+      "measured": 8.0,
+      "nowake_5": 30.0,
+      "wake_5": 5.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 186,
+      "level": 5.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 186,
+      "level": 6.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 186,
+      "level": 7.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 186,
+      "level": 8.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 186,
+      "level": 9.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 186,
+      "level": 10.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 187,
+      "level": 0.5,
+      "measured": 735.0,
+      "nowake_5": 515.0,
+      "wake_5": 515.0,
+      "nowake_15": 495.0,
+      "wake_15": 495.0
+    },
+    {
+      "drop": 187,
+      "level": 1.0,
+      "measured": 593.0,
+      "nowake_5": 495.0,
+      "wake_5": 485.0,
+      "nowake_15": 330.0,
+      "wake_15": 255.0
+    },
+    {
+      "drop": 187,
+      "level": 2.0,
+      "measured": 203.0,
+      "nowake_5": 210.0,
+      "wake_5": 205.0,
+      "nowake_15": 15.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 187,
+      "level": 3.0,
+      "measured": 0.0,
+      "nowake_5": 35.0,
+      "wake_5": 30.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 187,
+      "level": 4.0,
+      "measured": 0.0,
+      "nowake_5": 5.0,
+      "wake_5": 5.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 187,
+      "level": 5.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 187,
+      "level": 6.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 187,
+      "level": 7.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 187,
+      "level": 8.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 187,
+      "level": 9.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 187,
+      "level": 10.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 188,
+      "level": 0.5,
+      "measured": 1200.0,
+      "nowake_5": 875.0,
+      "wake_5": 870.0,
+      "nowake_15": 825.0,
+      "wake_15": 840.0
+    },
+    {
+      "drop": 188,
+      "level": 1.0,
+      "measured": 930.0,
+      "nowake_5": 835.0,
+      "wake_5": 830.0,
+      "nowake_15": 690.0,
+      "wake_15": 660.0
+    },
+    {
+      "drop": 188,
+      "level": 2.0,
+      "measured": 128.0,
+      "nowake_5": 315.0,
+      "wake_5": 285.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 188,
+      "level": 3.0,
+      "measured": 0.0,
+      "nowake_5": 25.0,
+      "wake_5": 25.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 188,
+      "level": 4.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 188,
+      "level": 5.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 188,
+      "level": 6.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 188,
+      "level": 7.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 188,
+      "level": 8.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 188,
+      "level": 9.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 188,
+      "level": 10.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 190,
+      "level": 0.5,
+      "measured": 720.0,
+      "nowake_5": 520.0,
+      "wake_5": 505.0,
+      "nowake_15": 480.0,
+      "wake_15": 495.0
+    },
+    {
+      "drop": 190,
+      "level": 1.0,
+      "measured": 578.0,
+      "nowake_5": 460.0,
+      "wake_5": 465.0,
+      "nowake_15": 420.0,
+      "wake_15": 420.0
+    },
+    {
+      "drop": 190,
+      "level": 2.0,
+      "measured": 480.0,
+      "nowake_5": 320.0,
+      "wake_5": 295.0,
+      "nowake_15": 180.0,
+      "wake_15": 120.0
+    },
+    {
+      "drop": 190,
+      "level": 3.0,
+      "measured": 203.0,
+      "nowake_5": 155.0,
+      "wake_5": 120.0,
+      "nowake_15": 60.0,
+      "wake_15": 15.0
+    },
+    {
+      "drop": 190,
+      "level": 4.0,
+      "measured": 23.0,
+      "nowake_5": 25.0,
+      "wake_5": 25.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 190,
+      "level": 5.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 190,
+      "level": 6.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 190,
+      "level": 7.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 190,
+      "level": 8.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 190,
+      "level": 9.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    },
+    {
+      "drop": 190,
+      "level": 10.0,
+      "measured": 0.0,
+      "nowake_5": 0.0,
+      "wake_5": 0.0,
+      "nowake_15": 0.0,
+      "wake_15": 0.0
+    }
+  ],
+  "recoveries": [
+    {
+      "drop": 101,
+      "measured": 37.0,
+      "nowake_all": 81.12316772860311,
+      "nowake_grid": 26.800632891821596,
+      "wake_all": 82.18550869279106,
+      "wake_grid": 30.408585068224188,
+      "width_nowake": 682.2947475544347,
+      "width_wake": 721.2051771212504
+    },
+    {
+      "drop": 102,
+      "measured": 58.0,
+      "nowake_all": 87.1477750450169,
+      "nowake_grid": 81.09012687970782,
+      "wake_all": 88.55960878632854,
+      "wake_grid": 76.12703339265045,
+      "width_nowake": 384.71022710866623,
+      "width_wake": 436.7221623944884
+    },
+    {
+      "drop": 103,
+      "measured": 66.0,
+      "nowake_all": 73.37454607326175,
+      "nowake_grid": 73.17544786297577,
+      "wake_all": 75.13574192831246,
+      "wake_grid": 72.67232213844431,
+      "width_nowake": 260.55349464547334,
+      "width_wake": 306.5776315894426
+    },
+    {
+      "drop": 128,
+      "measured": 67.0,
+      "nowake_all": 77.23014178527285,
+      "nowake_grid": 40.818801494119555,
+      "wake_all": 78.49615613267633,
+      "wake_grid": 42.730926121101945,
+      "width_nowake": 537.9890339551331,
+      "width_wake": 579.0096243046271
+    },
+    {
+      "drop": 129,
+      "measured": 43.0,
+      "nowake_all": 71.35491505872164,
+      "nowake_grid": 18.863307063651686,
+      "wake_all": 72.49013267098535,
+      "wake_grid": 21.666275564683858,
+      "width_nowake": 674.4099550044288,
+      "width_wake": 711.042559340364
+    },
+    {
+      "drop": 130,
+      "measured": 63.0,
+      "nowake_all": 68.44874154685336,
+      "nowake_grid": 15.121552729363813,
+      "wake_all": 69.51941654931106,
+      "wake_grid": 17.337074210689366,
+      "width_nowake": 707.2010521042458,
+      "width_wake": 741.6020399168958
+    },
+    {
+      "drop": 131,
+      "measured": 68.0,
+      "nowake_all": 67.9974922664646,
+      "nowake_grid": 14.834700444696722,
+      "wake_all": 68.98724998359036,
+      "wake_grid": 16.85146798940514,
+      "width_nowake": 708.6644766244456,
+      "width_wake": 749.6843293135504
+    },
+    {
+      "drop": 132,
+      "measured": 79.0,
+      "nowake_all": 76.06427962839908,
+      "nowake_grid": 43.6520585183803,
+      "wake_all": 77.40729805875539,
+      "wake_grid": 44.50789127305882,
+      "width_nowake": 474.4590224582334,
+      "width_wake": 514.7948371671641
+    },
+    {
+      "drop": 133,
+      "measured": 64.0,
+      "nowake_all": 75.42726721629944,
+      "nowake_grid": 37.53196229719883,
+      "wake_all": 76.65214515929047,
+      "wake_grid": 39.72545019342471,
+      "width_nowake": 518.7248273988499,
+      "width_wake": 561.0250813396033
+    },
+    {
+      "drop": 134,
+      "measured": 73.0,
+      "nowake_all": 77.31067643379586,
+      "nowake_grid": 53.183201870240204,
+      "wake_all": 78.77745288462583,
+      "wake_grid": 52.1565159964702,
+      "width_nowake": 436.31954731805104,
+      "width_wake": 477.525408566281
+    },
+    {
+      "drop": 159,
+      "measured": 42.0,
+      "nowake_all": 70.35938652082928,
+      "nowake_grid": 21.92914936975751,
+      "wake_all": 71.41329238345068,
+      "wake_grid": 24.784913477385036,
+      "width_nowake": 625.6424401148721,
+      "width_wake": 658.2561586142162
+    },
+    {
+      "drop": 161,
+      "measured": 67.0,
+      "nowake_all": 69.95980777353981,
+      "nowake_grid": 31.880041533022464,
+      "wake_all": 71.15010792694166,
+      "wake_grid": 33.711542433360734,
+      "width_nowake": 520.5905748837007,
+      "width_wake": 561.732438824028
+    },
+    {
+      "drop": 162,
+      "measured": 58.0,
+      "nowake_all": 76.48107932719807,
+      "nowake_grid": 24.80049346608557,
+      "wake_all": 77.5444126047106,
+      "wake_grid": 28.312529276618065,
+      "width_nowake": 670.7243595284008,
+      "width_wake": 716.0177441957828
+    },
+    {
+      "drop": 163,
+      "measured": 74.0,
+      "nowake_all": 79.04660037290287,
+      "nowake_grid": 78.96015731924024,
+      "wake_all": 80.85896119590677,
+      "wake_grid": 80.76934233702713,
+      "width_nowake": 226.67061402002977,
+      "width_wake": 238.37964023436032
+    },
+    {
+      "drop": 164,
+      "measured": 49.0,
+      "nowake_all": 76.77107644286515,
+      "nowake_grid": 39.497732911141,
+      "wake_all": 78.01423419520881,
+      "wake_grid": 41.64880386224586,
+      "width_nowake": 533.9870848572003,
+      "width_wake": 579.813317042622
+    },
+    {
+      "drop": 165,
+      "measured": 65.0,
+      "nowake_all": 79.5696870405749,
+      "nowake_grid": 59.14116735927137,
+      "wake_all": 80.92216817796599,
+      "wake_grid": 56.26168871145638,
+      "width_nowake": 449.2890247846793,
+      "width_wake": 495.1832160587231
+    },
+    {
+      "drop": 166,
+      "measured": 57.0,
+      "nowake_all": 74.92389027933467,
+      "nowake_grid": 44.41809826118695,
+      "wake_all": 76.218769083861,
+      "wake_grid": 44.85962822358208,
+      "width_nowake": 464.658156211618,
+      "width_wake": 504.92073355414203
+    },
+    {
+      "drop": 183,
+      "measured": 77.0,
+      "nowake_all": 69.20021079160597,
+      "nowake_grid": 55.609845252570445,
+      "wake_all": 70.73352987227057,
+      "wake_grid": 52.30238508853685,
+      "width_nowake": 381.80191874767786,
+      "width_wake": 424.47378250915455
+    },
+    {
+      "drop": 184,
+      "measured": 69.0,
+      "nowake_all": 67.16031543017576,
+      "nowake_grid": 42.728346428611026,
+      "wake_all": 68.42515533343558,
+      "wake_grid": 41.579306828720895,
+      "width_nowake": 421.45849293506456,
+      "width_wake": 463.562198841637
+    },
+    {
+      "drop": 185,
+      "measured": 68.0,
+      "nowake_all": 67.59879407822417,
+      "nowake_grid": 64.3533312658652,
+      "wake_all": 69.07640445245148,
+      "wake_grid": 58.68411359355385,
+      "width_nowake": 302.2796468288683,
+      "width_wake": 348.73661215523725
+    },
+    {
+      "drop": 186,
+      "measured": 51.0,
+      "nowake_all": 68.91266489968699,
+      "nowake_grid": 68.04684155599163,
+      "wake_all": 70.56059068975478,
+      "wake_grid": 66.44918409733984,
+      "width_nowake": 275.2339324617986,
+      "width_wake": 322.1542450966289
+    },
+    {
+      "drop": 187,
+      "measured": 65.0,
+      "nowake_all": 69.1160603224471,
+      "nowake_grid": 18.171083667898802,
+      "wake_all": 70.13366490464182,
+      "wake_grid": 20.143171920053454,
+      "width_nowake": 673.0224376166174,
+      "width_wake": 705.4606261718324
+    },
+    {
+      "drop": 188,
+      "measured": 66.0,
+      "nowake_all": 79.77797122825592,
+      "nowake_grid": 79.77797122825592,
+      "wake_all": 81.54028962017395,
+      "wake_grid": 81.48381360938565,
+      "width_nowake": 215.26353627469032,
+      "width_wake": 225.3331993502136
+    },
+    {
+      "drop": 190,
+      "measured": 71.0,
+      "nowake_all": 78.40019815093432,
+      "nowake_grid": 73.04439101131129,
+      "wake_all": 80.10537547976506,
+      "wake_grid": 69.4626131213325,
+      "width_nowake": 342.99380512087345,
+      "width_wake": 390.09028766142404
+    }
+  ]
+}

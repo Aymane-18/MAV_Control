@@ -4,7 +4,7 @@ test_cloud_model
       constants frozen in commit 99d5196) on the 24 low-viscosity drops of the
       2017 Gum-Thickener Study and compare it with the fitted chapter 22d model.
       Nothing in the cloud model is fitted to any of these data.
-      Writes water_release/chap22g_results.json and chap22_cloud.png.
+      Writes water_release/chap23_cloud_results.json and chap23_cloud.png.
 
     usage: python tools/test_cloud_model.py [--quick]
 """
@@ -23,7 +23,7 @@ import joint_ground_pattern as J
 
 WR = ROOT / 'water_release'
 logerr = D.logerr
-NDROPS = 3000 if '--quick' in sys.argv else 100000   # converged: see the convergence check in chap22g_results.json
+NDROPS = 3000 if '--quick' in sys.argv else 100000   # converged: see the convergence check in chap23_cloud_results.json
 
 
 def predict(d, seed=1, n=NDROPS, mass='slice'):
@@ -67,10 +67,10 @@ def main():
     rec_err = float(np.sqrt(np.mean([(r['measured'] - r['cloud']) ** 2 for r in recs])))
 
     ok = min(sc['cloud_5ft']['rms_log'], sc['cloud_15ft']['rms_log']) <= 1.2 * sc['fitted_22d']['rms_log']
-    out = dict(plan='water_release/chap22g_cloud_plan.json', n_drops=len(low), n_rows=len(rows),
+    out = dict(plan='water_release/chap23_cloud_plan.json', n_drops=len(low), n_rows=len(rows),
                n_simulated_drops=NDROPS, grid_note='line lengths at 5 ft cells and at the 4.6 m (15 ft) cup spacing of the test',
                scores=sc, recovery_rms_points=rec_err, success=bool(ok), rows=rows, recovery=recs, clouds=clouds)
-    json.dump(out, open(WR / 'chap22g_results.json', 'w'), indent=1)
+    json.dump(out, open(WR / 'chap23_cloud_results.json', 'w'), indent=1)
     print('\ncloud 5ft ', {k: round(v, 3) for k, v in sc['cloud_5ft'].items()})
     print('cloud 15ft', {k: round(v, 3) for k, v in sc['cloud_15ft'].items()})
     print('fitted  ', {k: round(v, 3) for k, v in sc['fitted_22d'].items()})
@@ -112,7 +112,7 @@ def main():
         ax.plot(lv_s, b, st, label=nm)
     ax.axhline(0, color='k', lw=1); ax.set_xlabel('coverage level (gal/100 sq ft)'); ax.set_ylabel('mean log error (+ = too long)')
     ax.legend(fontsize=8); ax.grid(alpha=.3); ax.set_title('where each model goes wrong', fontsize=9)
-    fig.tight_layout(); fig.savefig(WR / 'chap22_cloud.png', dpi=110)
+    fig.tight_layout(); fig.savefig(WR / 'chap23_cloud.png', dpi=110)
 
 
 if __name__ == '__main__' and '--report' not in sys.argv:
@@ -121,12 +121,12 @@ if __name__ == '__main__' and '--report' not in sys.argv:
 
 def report():
     """append the chapter 22g section, from the saved results"""
-    res = json.load(open(WR / 'chap22g_results.json'))
+    res = json.load(open(WR / 'chap23_cloud_results.json'))
     sc = res['scores']; cl = res['clouds']
     wid = np.array([c['width_ft'] for c in cl]); bh = np.array([c['breakup_height_m'] / FT for c in cl])
     bs = np.array([c['breakup_s'] for c in cl]); ev = np.array([c['evaporated_fraction'] for c in cl])
     L = ['', '## Chapter 22g: predicting the cloud from first principles', '',
-         'Plan: water_release/chap22g_cloud_plan.json (frozen in commit 99d5196 before the model was run on any drop; the '
+         'Plan: water_release/chap23_cloud_plan.json (frozen in commit 99d5196 before the model was run on any drop; the '
          'whole-load variant used here added in caf7594 before it was scored). The model follows the load from the tank to the '
          'ground: it leaves at the measured flow as a liquid mass, is decelerated and flattened by drag, breaks when the '
          'Bond-number clock of Simpkins & Bales (1972) runs out, becomes drops drawn from the gamma distributions Legendre '
@@ -180,8 +180,8 @@ def report():
          '| Amorim (2011) Part I, Int. J. Wildland Fire 20, 384 | tank exit speed and initial jet radius |',
          '| Amorim (2011) Part II, Int. J. Wildland Fire 20, 394 | Marseille 2000 and Marana 2005 drop conditions; a fitted model reaches 90 % within a factor of 2 |',
          '| USDA FS NTDP 1351-2802 (2017), Gum-Thickener Study | the 24 low-viscosity drops tested here |', '',
-         '![cloud model](chap22_cloud.png)', '']
-    open(WR / 'chap22_report.md', 'a').write('\n'.join(L) + '\n')
+         '![cloud model](chap23_cloud.png)', '']
+    open(WR / 'chap23_report.md', 'a').write('\n'.join(L) + '\n')
 
 
 if '--report' in sys.argv:

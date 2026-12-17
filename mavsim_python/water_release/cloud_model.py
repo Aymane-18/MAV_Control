@@ -2,7 +2,7 @@
 cloud_model
     - chapter 22g: predict the cloud a released load forms, and the pattern it
       leaves on the ground, from first principles. Every constant comes from
-      the literature (see water_release/chap22g_cloud_plan.json, frozen in
+      the literature (see water_release/chap23_cloud_plan.json, frozen in
       commit 99d5196); none is fitted to drop-test data.
 
     Stages, in order:
@@ -107,9 +107,39 @@ def sherwood(Re):
     return np.where(x < 1.4, 2 + 0.316 * Re * SC ** (2 / 3), 1.56 + 0.616 * x)
 
 
+class Wake:
+    """the trailing vortex pair of an elliptically loaded wing (classical
+    lifting-line theory; chapter 23, water_release/chap23_wake_plan.json).
+
+    The pair shed as the aircraft passes a point sinks under its own induction
+    and drags the air, and the cloud, down with it. Nothing here is fitted."""
+
+    def __init__(self, span_m, mass_kg, U, rho_a=RHO_A, core_frac=0.05, decay_s=None):
+        self.b = span_m; self.U = U
+        self.bp = np.pi / 4 * span_m                       # spacing of the rolled-up pair
+        self.r_c = core_frac * span_m
+        self.gamma0 = 4 * mass_kg * G / (np.pi * rho_a * U * span_m)
+        self.w0 = self.gamma0 / (2 * np.pi * self.bp)      # descent speed of the pair
+        self.decay_s = decay_s
+
+    def velocity(self, x, y, z, t, height_m):
+        """air velocity (m/s) induced at points (x, y, z) at time t since release"""
+        age = np.maximum(t - x / self.U, 0.0)              # the pair at this x was shed earlier
+        g = self.gamma0 if self.decay_s is None else self.gamma0 * np.exp(-age / self.decay_s)
+        z_v = np.maximum(height_m - self.w0 * age, self.bp / 2)   # stops descending in ground effect
+        v = np.zeros((len(np.atleast_1d(x)), 3))
+        for sign in (+1.0, -1.0):
+            dy = y - sign * self.bp / 2; dz = z - z_v
+            r2 = dy ** 2 + dz ** 2 + 1e-9
+            swirl = (sign * g) / (2 * np.pi) * (1 - np.exp(-1.256 * r2 / self.r_c ** 2)) / r2
+            v[:, 1] += -swirl * dz                         # counter-rotating: down between the pair
+            v[:, 2] += swirl * dy
+        return v
+
+
 def run(volume_m3, q_m3s, U, height_m, rho_l=1000.0, sigma=0.072, wind=(0.0, 0.0),
         T_a=293.15, RH=0.3, n_drops=4000, slice_s=0.05, dt=0.02, seed=1, evaporate=True,
-        head_m=TANK_HEAD_M, history=False, mass='slice'):
+        head_m=TANK_HEAD_M, history=False, mass='slice', wake=None, record=None):
     """one drop, from the tank to the ground.
 
     The aircraft flies along +x at U (m/s); wind is (x, y) m/s; height is the
@@ -128,12 +158,19 @@ def run(volume_m3, q_m3s, U, height_m, rho_l=1000.0, sigma=0.072, wind=(0.0, 0.0
     t_b, We0, B = breakup_time(max(U, 1.0), r0, sigma, rho_l)
     p = np.array([0.0, 0.0, height_m]); v = np.array([U, 0.0, -w_e])
     t = 0.0
+    frames = [] if record else None
     while t < t_b and p[2] > 0:
+        if record and len(frames) % 1 == 0:
+            frames.append(dict(t=float(t), phase='mass', mass_pos=p.copy(),
+                               mass_radius=float(r0 * (1 + FLATTEN * (t / t_b) ** 2))))
         R = r0 * (1 + FLATTEN * (t / t_b) ** 2)
-        u_rel = v - np.array([wind[0], wind[1], 0.0])
+        air = np.array([wind[0], wind[1], 0.0])
+        if wake is not None:
+            air = air + wake.velocity(np.array([p[0]]), np.array([p[1]]), np.array([p[2]]), t, height_m)[0]
+        u_rel = v - air
         sp = np.linalg.norm(u_rel)
         k = 3 * CD_MASS * RHO_A * sp * R ** 2 / (8 * rho_l * r0 ** 3)
-        v = (v - np.array([0, 0, G]) * dt + k * dt * np.array([wind[0], wind[1], 0.0])) / (1 + k * dt)
+        v = (v - np.array([0, 0, G]) * dt + k * dt * air) / (1 + k * dt)
         p = p + v * dt
         t += dt
     if mass == 'load':
@@ -143,6 +180,8 @@ def run(volume_m3, q_m3s, U, height_m, rho_l=1000.0, sigma=0.072, wind=(0.0, 0.0
     else:
         R_b = r0 * (1 + FLATTEN)
     dRdt = 2 * (R_b - r0) / t_b
+    if record:
+        hist_frames = frames
     hist = dict(breakup_s=float(t), breakup_height_m=float(p[2]), mass_radius_m=float(r0),
                 radius_at_breakup_m=float(R_b), We=float(We0), Bond=float(B),
                 reached_ground_intact=bool(p[2] <= 0))
@@ -150,7 +189,7 @@ def run(volume_m3, q_m3s, U, height_m, rho_l=1000.0, sigma=0.072, wind=(0.0, 0.0
         x = np.array([U * (i + 0.5) * T / n_slices + p[0] for i in range(n_slices)])
         return dict(x=x, y=np.zeros(n_slices), w=np.full(n_slices, vol_slice), volume_m3=volume_m3,
                     landed_m3=volume_m3, recovered=1.0, r0_m=float(r0), exit_speed=float(w_e),
-                    release_s=float(T), history=hist)
+                    release_s=float(T), history=hist, frames=frames)
     # --- stage 3: drops, all slices at once
     n = per_slice * n_slices
     r = sample_radii(n, rng)
@@ -166,14 +205,19 @@ def run(volume_m3, q_m3s, U, height_m, rho_l=1000.0, sigma=0.072, wind=(0.0, 0.0
     wind3 = np.array([wind[0], wind[1], 0.0])
     alive = np.ones(n, bool)
     steps = 0
+    t_fly = float(t)                                   # clock, continued from the intact phase
     while alive.any() and steps < 20000:
         idx = np.flatnonzero(alive)
-        u_rel = vel[idx] - wind3
+        air = np.broadcast_to(wind3, (len(idx), 3))
+        if wake is not None:
+            air = air + wake.velocity(pos[idx, 0], pos[idx, 1], pos[idx, 2], t_fly, height_m)
+        u_rel = vel[idx] - air
         sp = np.linalg.norm(u_rel, axis=1)
         Re = 2 * r[idx] * RHO_A * sp / MU_A
         kk = 3 * drag_coeff(Re) * RHO_A * sp / (8 * rho_l * r[idx])
-        vel[idx] = (vel[idx] - np.array([0, 0, G]) * dt + (kk * dt)[:, None] * wind3) / (1 + kk * dt)[:, None]
+        vel[idx] = (vel[idx] - np.array([0, 0, G]) * dt + (kk * dt)[:, None] * air) / (1 + kk * dt)[:, None]
         pos[idx] += vel[idx] * dt
+        t_fly += dt
         if evaporate:
             dm = 2 * np.pi * (2 * r[idx]) * D_V * sherwood(Re) * (rho_vs(T_wb) - RH * rho_vs(T_a))
             m = 4 / 3 * np.pi * r[idx] ** 3 * rho_l - np.maximum(dm, 0.0) * dt
@@ -182,12 +226,16 @@ def run(volume_m3, q_m3s, U, height_m, rho_l=1000.0, sigma=0.072, wind=(0.0, 0.0
             r[idx] = new_r
         alive[idx[(pos[idx, 2] <= 0) | (r[idx] < 2e-5)]] = False
         steps += 1
+        if record and steps % record == 0 and len(frames) < 2000:
+            sub = np.arange(0, n, max(1, n // 2500))
+            frames.append(dict(t=float(t_fly), phase='drops', pos=pos[sub].copy(),
+                               r=r[sub].copy(), alive=alive[sub].copy()))
     keep = (r >= 2e-5) & (pos[:, 2] <= 0)
     hist['evaporated_fraction'] = float(1 - w[keep].sum() / volume_m3)
     xs, ys, ws = pos[keep, 0], pos[keep, 1], w[keep]
     return dict(x=xs, y=ys, w=ws, volume_m3=volume_m3, landed_m3=float(ws.sum()),
                 recovered=float(ws.sum() / volume_m3), r0_m=float(r0), exit_speed=float(w_e),
-                release_s=float(T), history=hist)
+                release_s=float(T), history=hist, frames=frames)
 
 
 def coverage_grid(res, dx_ft=5.0, dy_ft=5.0):

@@ -1,0 +1,56 @@
+Chapter 23: predicting the cloud
+================================
+Chapter 22 fitted models to airtanker drop tests. This chapter predicts the
+same patterns from published physics, with nothing fitted to drop data, and
+then asks what happens to the liquid that never reaches the ground.
+It uses chapter 22's data as its test set and chapter 22's fitted model as the
+baseline to beat.
+
+  Demo:   python launch_files/chap23/mavsim_chap23.py
+  Report: water_release/chap23_report.md
+  Video:  chap23_cloud_formation.mp4
+
+23.1 The cloud predicted from first principles
+  - water_release/cloud_model.py follows a load from the tank to the ground:
+    release, deformation and drag on the intact mass, breakup on the
+    Bond-number clock of Simpkins & Bales (1972), drop sizes from the gamma
+    distributions of Legendre (2024), then Clift-Gauvin fall through wind with
+    evaporation. No constant is fitted to drop-test data.
+  - Checks before any drop was run: terminal speeds within 3 % of Gunn &
+    Kinzer (the Liu deformation factor had to be dropped, 21 % low in free
+    fall), breakup times 0.6-0.9 s as in the Honeywell film studies.
+  - tools/test_cloud_model.py on the 24 low-viscosity gum-study drops: RMS log
+    error 0.47 and 90 % within a factor of 2 on 5 ft cells, against 0.66 and
+    85 % for the fitted 22d model. On the study's own 15 ft cup spacing, 0.79:
+    the resolution the coverage is averaged over matters as much as the
+    physics, and the two bracket the measurement.
+  - Needs ~100 000 simulated drops per drop test to converge; fewer makes
+    spurious dense cells and the dense lines come out far too long.
+  - What it still cannot do: predict how much of the load reaches the ground
+    (measured 37-79 %, model 67-87 %). Wake entrainment is the likely cause.
+  Run: python tools/test_cloud_model.py [--quick] ; then --report
+  Files: water_release/chap23_cloud_plan.json, cloud_model.py,
+  chap23_cloud_results.json, chap23_cloud.png; literature notes in the report
+
+23.2 Where the rest of the load goes (wake and the finite test grid)
+  - water_release/chap23_wake_plan.json, frozen before either stage ran.
+  - Stage A, the cup grid is 2010 x 225 ft and the model's patterns are
+    215-707 ft wide, so some liquid lands beyond the cups. Counting only what
+    lands on the grid swings the recovered-share error from +12 points (too
+    much lands) to -16 (too little): a real effect, but it overshoots, because
+    the model's patterns are too wide.
+  - Stage B, the wing-tip vortex pair from classical lifting-line theory
+    (circulation 88 m2/s, 17 m apart, sinking 0.8 m/s, about 1.4 m/s of
+    downwash). It widens each pattern by 30-50 ft and changes nothing else.
+    Both stages fail their pre-registered bar.
+  - Conclusion: for an airtanker this size the wake is too weak to lose a
+    third of a load. The remaining suspect is the breakup itself producing
+    more fine spray than the published drop-size distributions say.
+  Run: python tools/test_wake.py [--quick] ; then --report
+  Files: water_release/chap23_wake_plan.json, chap23_results.json
+
+Later chapters
+  - A multi-aircraft firefighting mission (several aircraft coordinating
+    drops on a spreading fire) was considered for this chapter and is held
+    over: it needs the drop model of chapters 22 and 23 as its building
+    block, which is what these two chapters have just built and tested.

@@ -123,24 +123,5 @@ Chapter 22f: fringe loss against uniform loss (cross-validation, not a test)
     The dense-line error is the cloud core, not the loss.
   Files: water_release/chap22f_fringe_plan.json, chap22f_cv.json
 
-Chapter 22g: the cloud predicted from first principles
-  - water_release/cloud_model.py follows a load from the tank to the ground:
-    release, deformation and drag on the intact mass, breakup on the
-    Bond-number clock of Simpkins & Bales (1972), drop sizes from the gamma
-    distributions of Legendre (2024), then Clift-Gauvin fall through wind with
-    evaporation. No constant is fitted to drop-test data.
-  - Checks before any drop was run: terminal speeds within 3 % of Gunn &
-    Kinzer (the Liu deformation factor had to be dropped, 21 % low in free
-    fall), breakup times 0.6-0.9 s as in the Honeywell film studies.
-  - tools/test_cloud_model.py on the 24 low-viscosity gum-study drops: RMS log
-    error 0.47 and 90 % within a factor of 2 on 5 ft cells, against 0.66 and
-    85 % for the fitted 22d model. On the study's own 15 ft cup spacing, 0.79:
-    the resolution the coverage is averaged over matters as much as the
-    physics, and the two bracket the measurement.
-  - Needs ~100 000 simulated drops per drop test to converge; fewer makes
-    spurious dense cells and the dense lines come out far too long.
-  - What it still cannot do: predict how much of the load reaches the ground
-    (measured 37-79 %, model 67-87 %). Wake entrainment is the likely cause.
-  Run: python tools/test_cloud_model.py [--quick] ; then --report
-  Files: water_release/chap22g_cloud_plan.json, cloud_model.py,
-  chap22g_results.json, chap22_cloud.png; literature notes in the report
+The physics-based cloud model built on this chapter's data is chapter 23
+(launch_files/chap23/instructions_chap23.txt).

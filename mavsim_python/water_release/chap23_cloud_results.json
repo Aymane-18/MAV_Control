@@ -1,5 +1,5 @@
 {
- "plan": "water_release/chap22g_cloud_plan.json",
+ "plan": "water_release/chap23_cloud_plan.json",
  "n_drops": 24,
  "n_rows": 247,
  "n_simulated_drops": 100000,
