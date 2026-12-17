@@ -1,5 +1,5 @@
-Chapter 24: agricultural application (tested against one field study)
-=====================================================================
+Chapter 24: agricultural application (three field tests: one passed, two failed)
+=================================================================================
 Chapters 22 and 23 predict where an airtanker's load lands, and 23 leaves one
 thing unresolved: the fine-droplet fraction, which no firefighting dataset can
 pin down. Agriculture is where that fraction is measured, because spray drift
@@ -44,6 +44,28 @@ Test (tools/test_spray_field.py, about 13 minutes on 4 cores)
   - compared with AGDISP, this model keeps more of the fine spray airborne
     and puts less on the ground: it has no turbulence or wind profile.
   Full account: water_release/chap24_report.md, figure chap24_field.png.
+
+Second test, 24b (tools/test_spray_field_b.py, about 25 minutes on 4 cores)
+  The same model, unchanged, on two more fixed-wing sources. Plan frozen in
+  water_release/chap24b_plan.json. It FAILS both:
+
+  A. Spray Drift Task Force (deposit 23 m beyond the field)   stated   model
+       fine spray / control spray                             2.0      2.06   pass
+       release at 6.7 m / at 2.4 m                            2.5      7.9    FAIL
+       control deposit, % of the application rate             7.5      4.5    pass
+  B. Martin & Latheef (2024), Thrush 510G, shape of the deposit
+       correlation with the measured profile                  >= 0.8   0.34   FAIL
+       deposit at 20 m / at the swath edge                    0.35     0.04   FAIL
+
+  What holds across all three tests: the effect of drop size on drift.
+  What does not: the width of the ground deposit and the effect of release
+  height. The model has no turbulence and no wind profile, so every drop of
+  one size follows one path; that is the likely cause, not yet tested.
+  The drone studies in the reference collection were not run: the model has
+  no rotor downwash.
+
+  Videos: chap24_spray_field.mp4 (four passes over a field, illustrative drop
+  sizes) and chap24_field_trial.mp4 (the 24a trial with measured drop sizes).
 
   The demo below still uses an illustrative drop-size spectrum
   (spray_boom.DEFAULT_SPECTRUM), not one of the measured ones.

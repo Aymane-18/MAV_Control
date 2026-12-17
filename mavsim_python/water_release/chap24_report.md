@@ -1,8 +1,10 @@
 # Chapter 24: agricultural application
 
-**Status: tested against one aerial field study. The pre-registered pass mark
-is met.** One of the two results is robust and one is not; both are stated
-below.
+**Status: tested against three fixed-wing field sources. The first test
+(24a, below) meets its pre-registered pass mark. The two that followed (24b,
+at the end of this file) do not.** The effect of drop size on drift is
+reproduced in both; the width of the ground deposit and the effect of release
+height are not.
 
 ## Why this chapter follows chapter 23
 
@@ -145,10 +147,110 @@ deal for where drops land near the swath edge, while for the airtanker drops
 it was negligible. The difference is drop size and release height (3 m against
 30-60 m), not the wake model.
 
-## Limits
+## Limits of 24a
 
 One study, one aircraft, three valid replicate pairs, wind below 3 m/s. Not
 modelled: the wind profile, turbulence, the crop canopy, the propeller wash.
 Wingspan, mass and boom length are assumed. The demo script
 (`launch_files/chap24/mavsim_chap24.py`) and the video still use an
 illustrative drop-size spectrum, not one of the measured ones.
+
+---
+
+# Chapter 24b: two more fixed-wing studies
+
+**Status: the model fails both.** Three of the five pass marks are missed.
+The model was not changed between 24a and 24b and has not been changed since.
+Plan: `water_release/chap24b_plan.json` (committed before any run). Script:
+`tools/test_spray_field_b.py`. Figure: `chap24b_field.png`.
+
+## What was and was not tested
+
+The reference collection holds several more field studies. Most are of
+multirotor drones (Ahrens & Wegener 2026, Butler-Ellis et al. 2025 and the
+drone datasets). Those sprays are driven down by rotor downwash at walking
+speed; this model has a fixed-wing wake only, so running it on them would
+test nothing, and they were left out. Huang & Thomson (2011) reports
+significance tests but no deposit values. That leaves two usable fixed-wing
+sources.
+
+## A. Spray Drift Task Force aerial studies
+
+A Cessna Ag Husky, four passes 13.7 m apart, 4.4 m/s crosswind. The deposit
+curves are published only as figures; the test uses what the 1997 summary
+states in words, at the 23 m station. Drop sizes: Rosin-Rammler through each
+treatment's median and its volume below 141 um. The volume below 105 um was
+held back as a check: 7.9 / 17.7 / 2.7 % from the fit against 7.8 / 17.6 /
+2.0 % published.
+
+| quantity | stated | model | pass band | result |
+|---|---|---|---|---|
+| fine spray / control spray | 2.0 | 2.06 | 1.33 - 3.0 | pass |
+| release at 6.7 m / at 2.4 m | 2.5 | 7.9 | 1.67 - 3.75 | **fail** |
+| control deposit, % of the application rate | 7.5 | 4.5 | 3.75 - 15 | pass |
+
+Also reported: deposit at 7.6 m over deposit at 23 m is 6.1 in the model
+against about 3.5 stated; the coarse spray gives 0.67 of the control
+("substantially less" stated); the longer boom gives 1.18 times the shorter
+("slight decrease with the shorter boom" stated). The model sends 13 % of the
+control beyond the field edge onto the ground and leaves another 10 %
+airborne; the summary states 8 % leaving the field.
+
+Sensitivity: the drop-size ratio holds everywhere (2.0 to 2.4). The height
+ratio fails everywhere (5.9 to 12.7). The control level moves with wind speed
+from 1.8 % (3.4 m/s) to 7.7 % (5.4 m/s).
+
+## B. Martin & Latheef (2024), Thrush 510G
+
+Shape of the ground deposit at twelve stations, treatment without vortex
+generators. Only the median drop size (203 um) is published; the spread was
+taken from the same nozzle body in 24a.
+
+| quantity | measured | model | pass band | result |
+|---|---|---|---|---|
+| correlation of the two profiles | - | 0.34 | at least 0.8 | **fail** |
+| deposit at 20 m / at the swath edge | 0.35 | 0.04 | 0.17 - 0.69 | **fail** |
+
+The model puts its peak 10 m inside the swath, under the aircraft. The field
+found nothing in the upwind half of the swath, a peak 5 m beyond the downwind
+edge, and a fifth of the peak still arriving 20 m out. No sensitivity run
+changes this except removing the wake, which reaches r = 0.83 but makes the
+tail worse (0.01).
+
+Post hoc, and not part of the plan: the paper does not say where the aircraft
+flew relative to the marked swath. Sliding the model profile 10 m downwind
+raises the correlation to 0.80, but the 20 m ratio is still 0.08 against
+0.35. So an unknown flight line could explain the position of the peak. It
+cannot explain the width.
+
+## What the three tests say together
+
+The same defect shows in all of them, in three different forms:
+
+- 24a: against AGDISP, this model keeps fine spray airborne that AGDISP puts
+  on the ground.
+- 24b-A: the deposit falls off too steeply with distance (6.1 against 3.5),
+  and raising the release height changes it far too much.
+- 24b-B: the measured deposit is several times wider than the model's.
+
+In this model every drop of a given size released at a given point follows
+the same path. In the field, turbulence and the wind's increase with height
+spread those paths out: some fine drops are brought down early, which widens
+the ground deposit and reduces what stays airborne. That is the most likely
+single cause, and it is the two things listed under "not modelled" since 24a.
+It is a hypothesis, not a finding: no test here isolates it.
+
+What survives: the effect of drop size. A coarser spray reduces drift by the
+right amount in 24a (tower) and in 24b-A (2.06 against 2.0), with measured
+spectra and nothing fitted. What does not survive: the absolute shape of the
+ground deposit near the swath, and the effect of release height.
+
+## What this means for chapters 22 and 23
+
+Chapter 23's drops are five to ten times larger and its 5 ft-cell agreement
+stands on its own test. But the leading suspect for its missing liquid was
+the fine fraction in a crosswind, and 24b shows this model does not yet
+place that fraction correctly. The next step, if one is taken, is a
+turbulent-dispersion and wind-profile term in `cloud_model.fly`, frozen
+before these three datasets are looked at again, and then re-tested on all
+of chapters 23 and 24.

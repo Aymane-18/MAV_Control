@@ -1,0 +1,35 @@
+{
+ "note": "POST HOC, not part of the plan: the paper does not say where the aircraft flew relative to the swath, so the model profile is slid downwind by the given number of metres and compared again",
+ "shift_m": {
+  "0": {
+   "r": 0.33956492938832694,
+   "peak": -10.0,
+   "r20": 0.038749150237958496,
+   "r50": 0.0
+  },
+  "5": {
+   "r": 0.7385344490684822,
+   "peak": -5.0,
+   "r20": 0.04433066933060226,
+   "r50": 0.0
+  },
+  "10": {
+   "r": 0.7993630967235665,
+   "peak": 1.0,
+   "r20": 0.07970752843482189,
+   "r50": 0.0
+  },
+  "15": {
+   "r": 0.5530653082797632,
+   "peak": 5.0,
+   "r20": null,
+   "r50": null
+  },
+  "20": {
+   "r": 0.14891661854133623,
+   "peak": 10.0,
+   "r20": null,
+   "r50": null
+  }
+ }
+}

@@ -160,7 +160,7 @@ def grab():
     return Image.fromarray(a[:, :im.width() * 3].reshape(im.height(), im.width(), 3).copy()).resize((W, H))
 
 
-def show_drops(slot, name, t, x_off=0.0, big=1.0):
+def show_drops(slot, name, t, x_off=0.0, big=1.0, floor=0.09):
     """every recorded drop at its own time since the boom released it"""
     r = runs[name]
     tau = t - r['t_rel']
@@ -178,7 +178,7 @@ def show_drops(slot, name, t, x_off=0.0, big=1.0):
     c = np.clip(rad / 2.0e-4, 0, 1)
     colr = np.column_stack((0.82 + 0.18 * (1 - c), 0.92 + 0.08 * (1 - c), np.ones(len(p)), 0.40 + 0.45 * c))
     colr[dry] = (1.0, 0.86, 0.55, 0.75)            # dried to its residue, still carrying the dye
-    drop_items[slot].setData(pos=p, color=colr, size=np.clip(rad * 1500, 0.09, 0.32) * big)
+    drop_items[slot].setData(pos=p, color=colr, size=np.maximum(np.clip(rad * 1500, 0.09, 0.32) * big, floor))
 
 
 def show_deposit(slot, name, t, x_off=0.0):
@@ -260,7 +260,7 @@ for name in ('reference', 'DRT'):
         plane.setTransform(transform_from(Rb, np.array([xp, 0.0, HEIGHT + 0.6])))
         boom.setData(pos=np.array([[xp - 1.0, -BOOM * SPAN / 2, HEIGHT], [xp - 1.0, BOOM * SPAN / 2, HEIGHT]]))
         passing = t < T_pass + 1.0
-        show_drops(0, name, t, big=1.0 if passing else 1.5)
+        show_drops(0, name, t, floor=0.09 if passing else min(0.55, 0.09 + 0.25 * (t - T_pass - 1.0)))
         show_deposit(0, name, t)
         if passing:                # low, from the downwind side and a little behind
             tgt = np.array([np.clip(xp, -40, PASS_LEN + 20) - 14, -4.0, 2.5, 62.0, 9.0, 236.0])
@@ -281,7 +281,7 @@ trial_site(GAP, 'coarse drift-reducing nozzles')
 view.addItem(gl.GLTextItem(pos=(20, 18, 2), text='fine reference nozzles', color=(255, 255, 255, 255)))
 cam = None
 t = 0.0
-tgt = np.array([(PASS_LEN + GAP) / 2, -32.0, 0.0, 640.0, 52.0, 270.0])
+tgt = np.array([(PASS_LEN + GAP) / 2, -28.0, 0.0, 980.0, 50.0, 270.0])
 fr_ = RES['reductions']
 fig, ax = plt.subplots(figsize=(5.6, 3.3), facecolor=(0.04, 0.08, 0.05))
 ax.set_facecolor((0.04, 0.08, 0.05)); ax.tick_params(colors='w'); [s_.set_color('w') for s_ in ax.spines.values()]
@@ -298,13 +298,13 @@ chart = Image.open(SCR / '_c24f.png').convert('RGBA')
 n_replay, n_hold = int(8 * FPS), int(8 * FPS)
 for i in range(n_replay + n_hold):
     t = min(T_END - 0.5, (T_END - 0.5) * i / n_replay)
-    show_drops(0, 'reference', t, 0.0, big=3.0); show_drops(1, 'DRT', t, GAP, big=3.0)
+    show_drops(0, 'reference', t, 0.0, big=4.0, floor=2.4); show_drops(1, 'DRT', t, GAP, big=4.0, floor=2.4)
     show_deposit(0, 'reference', t, 0.0); show_deposit(1, 'DRT', t, GAP)
     cam = tgt.copy() if cam is None else cam + 0.08 * (tgt - cam)
     set_cam(cam); app.processEvents()
     hold = i >= n_replay
-    ff.stdin.write(hud(grab(), 'the same pass, two nozzle sets' if not hold else 'tested against the field study, with the pass mark fixed beforehand',
+    ff.stdin.write(hud(grab(), 'the same pass, two nozzle sets' if not hold else 'this trial: both reductions fall inside the measured range',
                        'left: fine reference nozzles.   right: coarse drift-reducing nozzles' if not hold else
-                       'both reductions fall inside the measured range. The near-swath figure is sensitive to boom length and aircraft mass.',
+                       'pass mark fixed beforehand. Two further studies were then failed: deposit width and release height (see the report).',
                        6 if not hold else 1, ['reference', 'DRT'], t, chart if hold else None).tobytes()); frame_no += 1
 ff.stdin.close(); ff.wait(); print('frames', frame_no)
