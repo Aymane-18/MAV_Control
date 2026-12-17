@@ -16,5 +16,11 @@
  },
  "fitting": "m0, m1 by least squares on the recovered fractions of the fit drops; then kappa by least squares on ln((pred+10)/(meas+10)) of the fit drops' line lengths, with m0, m1 held",
  "scores": "on the test drops: RMS ln((pred+10)/(meas+10)) and within a factor of 2 for the line lengths; recovered percent predicted against measured",
- "success": "the drift-and-height model has a lower RMS log error than the frozen chapter 22d model on the test line lengths, and predicts the recovered percent within 15 points for at least 4 of the 6 test drops"
+ "success": "the drift-and-height model has a lower RMS log error than the frozen chapter 22d model on the test line lengths, and predicts the recovered percent within 15 points for at least 4 of the 6 test drops",
+ "amendment_1": {
+  "drop_190": "water drop 190 (dial 4) had its Appendix A line-length row shown on screen while the appendix layout was being inspected. It is excluded from the test and reported separately as seen. Test = water drops 101, 103, 134, 166, 183 (dial 4).",
+  "conditions": "Appendix A lists per drop the measured flow rate, volume, height, speed, wind speed and direction; those are used for every drop (fit and test) in place of the approximate dial values.",
+  "line_lengths": "Appendix A line lengths (ft) at every coverage level it lists, per drop.",
+  "success": "unchanged, on the 5 test drops (recovery: within 15 points for at least 4 of 5)"
+ }
 }
