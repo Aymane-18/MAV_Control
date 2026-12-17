@@ -1,0 +1,21 @@
+{
+ "title": "Chapter 23.4: from the flown trajectory to the ground",
+ "status": "a simulation study. There are no measurements of where a small UAV's water lands, so nothing here can be validated; it has the same standing as chapter 21. Frozen before the comparison was run.",
+ "why": "chapter 21 flies the Ranger 2400 through a water release in the closed loop, and chapters 22-23 land an airtanker's water from a prescribed straight flight; the two were never connected. This section feeds the chapter 21 trajectory into the chapter 23 drop flight and asks whether the aircraft's reaction to the release moves where the water lands.",
+ "release_stage": {
+  "what": "at every time step of the chapter 21 simulation, the water leaving the tank (mdot) is emitted at the outlet position with the aircraft's velocity plus the jet velocity, v_jet = mdot / (rho A Cc), along the outlet direction rotated by the aircraft's attitude",
+  "drop_sizes": "the largest drop that survives the airflow, d_s = We_c sigma / (rho_a u_rel^2) with We_c = 12 (Hinze 1955), u_rel the speed of the jet relative to the air, capped at the Rayleigh size 1.89 d_outlet; diameters drawn from a gamma distribution (k = 4) with mean d_s / 2",
+  "assumption_flagged": "the mean of d_s / 2 and the gamma shape are assumptions, not measurements; the comparison is repeated with the mean halved and doubled",
+  "not_used": "the chapter 23 load-breakup stage (a 1,200-gallon mass flattening and bursting) does not apply to a 4 mm jet or a 0.5 kg dump"
+ },
+ "drop_flight": "water_release.cloud_model.fly, unchanged: Clift-Gauvin drag, the wind of the flight record, wet-bulb evaporation at 20 C and 50 % RH; no wake (a 2.4 m aircraft); flat ground at altitude 0",
+ "cases": "the chapter 21 scenarios on IDF_DS lap 90, leg 3, release 20 s in: jet down (4 mm, 0.2 MPa), gravity dump (3 cm door), jet aft (4 mm, 0.2 MPa; chapter 21 flags this one as leaving the envelope the aircraft model was fitted on)",
+ "trajectories_compared": {
+  "A_coupled": "the aircraft's own simulated path and attitude during its release (chapter 21)",
+  "B_no_reaction": "the same release history emitted from the keep-the-water flight (same autopilot and path, no reaction to the release)",
+  "C_straight": "the same release history emitted from straight, level, constant-speed flight continued from the moment the valve opens (what chapter 23 assumes)"
+ },
+ "measures": "landed share; centroid; length along the track holding 90 % of the landed water; overlap of two patterns = sum over 2 m cells of min(a, b) / total landed; and the same overlap between two random seeds of case A as the noise floor",
+ "reading": "the coupling 'matters' for a scenario if the overlap of A with B (or with C) is below 0.8 while the seed-to-seed overlap is above 0.9",
+ "sampling": "60,000 simulated drops per pattern"
+}
