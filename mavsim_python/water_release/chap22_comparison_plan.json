@@ -1,0 +1,19 @@
+{
+ "created": "2026-12-17T09:33",
+ "question": "does a simple transport model of the released water predict the line length at each coverage level?",
+ "development": [
+  "CDF S-2T Turbo Tracker",
+  "Airspray Electra L-188",
+  "Erickson Air Crane"
+ ],
+ "evaluation": [
+  "Dromader (Transland gate)",
+  "Dromader (Melex gate)",
+  "Snow Air Tractor AT-802F"
+ ],
+ "why_this_split": "fit on the large tankers, test on the small single-engine ones: the direction that matters for a small UAV, and a transfer across aircraft rather than within one",
+ "like_for_like": "each table row is the longest line among the tested drops, so a prediction is the longest predicted line over the stated airspeed range, the stated height range (or the row height when given), and the stated volume (or its range)",
+ "baseline": "uniform strip: the released water covers a strip of fixed width W evenly; one parameter W",
+ "model": "released at the stated flow for volume / flow seconds along the track; each part of the release spreads into a Gaussian on the ground whose across-track width grows with drop height and flow; along-track spread proportional; at most four parameters, fitted on the development rows only",
+ "metrics": "median absolute and median relative error of the line length over the evaluation rows; zero-length rows scored as correct when the predicted length is below 10 ft"
+}

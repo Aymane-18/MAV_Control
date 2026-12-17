@@ -1,0 +1,375 @@
+{
+ "source": "USDA Forest Service, Missoula Technology and Development Center (MTDC), airtanker drop guides \"Ground Pattern Performance of ...\" (public domain). Cup-and-grid drop tests: drops over a grid of bowls, the liquid in each bowl measured, coverage contours drawn.",
+ "observable": "line length (ft): the length of ground covered at or above a coverage level (gal per 100 sq ft). Each table row is the LONGEST line among the tested drops at that coverage level; the individual drop conditions are only partly given.",
+ "collected": "2026-12-17",
+ "material": "water only (foam, gum-thickened retardant and gel are in the reports but not used)",
+ "aircraft": {
+  "Dromader (Transland gate)": {
+   "report": "0057-2834-MTDC, April 2000, Western Pilot Services Dromader",
+   "url": "https://www.govinfo.gov/app/details/GOVPUB-A13-PURL-gpo246826",
+   "type": "single-engine fixed wing (agricultural)",
+   "volume_gal": 500,
+   "volume_note": "tank holds 500 gal, all released at once",
+   "flow_gps": 80,
+   "flow_note": "average flow of the gate (stated)",
+   "airspeed_kn": [
+    74,
+    96
+   ],
+   "height_ft": "per row",
+   "table": "Table 2",
+   "columns": [
+    "coverage",
+    "height_ft",
+    "length_ft"
+   ],
+   "rows": [
+    [
+     0.5,
+     100,
+     1198
+    ],
+    [
+     1.0,
+     40,
+     743
+    ],
+    [
+     2.0,
+     40,
+     100
+    ],
+    [
+     3.0,
+     40,
+     14
+    ],
+    [
+     4.0,
+     40,
+     1
+    ],
+    [
+     6.0,
+     null,
+     0
+    ],
+    [
+     8.0,
+     null,
+     0
+    ],
+    [
+     10.0,
+     null,
+     0
+    ]
+   ]
+  },
+  "Dromader (Melex gate)": {
+   "report": "0057-2834-MTDC",
+   "url": "https://www.govinfo.gov/app/details/GOVPUB-A13-PURL-gpo246826",
+   "type": "single-engine fixed wing (agricultural)",
+   "volume_gal": 500,
+   "flow_gps": 450,
+   "flow_note": "average flow of the gate (stated)",
+   "airspeed_kn": [
+    74,
+    96
+   ],
+   "height_ft": "per row",
+   "table": "Table 5",
+   "columns": [
+    "coverage",
+    "height_ft",
+    "length_ft"
+   ],
+   "rows": [
+    [
+     0.5,
+     80,
+     366
+    ],
+    [
+     1.0,
+     100,
+     339
+    ],
+    [
+     2.0,
+     80,
+     266
+    ],
+    [
+     4.0,
+     80,
+     223
+    ],
+    [
+     6.0,
+     100,
+     163
+    ],
+    [
+     8.0,
+     120,
+     49
+    ],
+    [
+     10.0,
+     120,
+     15
+    ]
+   ],
+   "note": "the table lists 6.0 twice (100 ft: 163 ft, 120 ft: 92 ft); the longest is kept and no 3.0 row is given"
+  },
+  "Snow Air Tractor AT-802F": {
+   "report": "0057-2852-MTDC, September 2000",
+   "url": "https://www.govinfo.gov/app/details/GOVPUB-A13-PURL-gpo246701",
+   "type": "single-engine fixed wing",
+   "volume_gal": 800,
+   "volume_note": "800-gal constant flow tank, drops using all of the liquid",
+   "flow_gps": "per row",
+   "airspeed_kn": [
+    78,
+    87
+   ],
+   "height_ft": [
+    40,
+    113
+   ],
+   "table": "Table 2",
+   "columns": [
+    "coverage",
+    "flow_gps",
+    "length_ft"
+   ],
+   "rows": [
+    [
+     0.5,
+     77,
+     1604
+    ],
+    [
+     1.0,
+     77,
+     1075
+    ],
+    [
+     2.0,
+     277,
+     484
+    ],
+    [
+     3.0,
+     277,
+     339
+    ],
+    [
+     4.0,
+     405,
+     262
+    ],
+    [
+     6.0,
+     405,
+     102
+    ],
+    [
+     8.0,
+     450,
+     28
+    ],
+    [
+     10.0,
+     450,
+     10
+    ]
+   ]
+  },
+  "CDF S-2T Turbo Tracker": {
+   "report": "0657-2848-MTDC, December 2006",
+   "url": "https://www.fs.usda.gov/t-d/pubs/pdfpubs/pdf06572848/pdf06572848dpi72.pdf",
+   "type": "twin-engine fixed wing",
+   "volume_gal": 1200,
+   "volume_note": "rows marked * are normalised to a 1200-gal load; other rows may be partial loads (not stated)",
+   "flow_gps": "per row",
+   "airspeed_kn": [
+    108,
+    135
+   ],
+   "height_ft": [
+    142,
+    291
+   ],
+   "table": "Table 2",
+   "columns": [
+    "coverage",
+    "flow_gps",
+    "length_ft"
+   ],
+   "rows": [
+    [
+     0.5,
+     65,
+     2892
+    ],
+    [
+     1.0,
+     300,
+     930
+    ],
+    [
+     2.0,
+     640,
+     550
+    ],
+    [
+     3.0,
+     640,
+     360
+    ],
+    [
+     4.0,
+     640,
+     220
+    ],
+    [
+     6.0,
+     955,
+     65
+    ],
+    [
+     8.0,
+     955,
+     20
+    ]
+   ]
+  },
+  "Airspray Electra L-188": {
+   "report": "0057-2851-MTDC, September 2000",
+   "url": "https://www.fs.usda.gov/t-d/pubs/pdfpubs/pdf00572851/pdf00572851_72dpi.pdf",
+   "type": "four-engine fixed wing",
+   "volume_gal": [
+    500,
+    1500
+   ],
+   "volume_note": "test volumes below 1500 gal, not stated per drop",
+   "flow_gps": "per row",
+   "airspeed_kn": [
+    111,
+    144
+   ],
+   "height_ft": [
+    133,
+    229
+   ],
+   "table": "Table 2",
+   "columns": [
+    "coverage",
+    "flow_gps",
+    "length_ft"
+   ],
+   "rows": [
+    [
+     0.5,
+     1011,
+     673
+    ],
+    [
+     1.0,
+     1011,
+     566
+    ],
+    [
+     2.0,
+     1011,
+     451
+    ],
+    [
+     3.0,
+     1011,
+     371
+    ],
+    [
+     4.0,
+     1011,
+     264
+    ],
+    [
+     6.0,
+     1011,
+     186
+    ],
+    [
+     8.0,
+     1011,
+     85
+    ]
+   ]
+  },
+  "Erickson Air Crane": {
+   "report": "0057-2850-MTDC, 2000",
+   "url": "https://www.govinfo.gov/app/details/GOVPUB-A13-PURL-gpo246766",
+   "type": "helicopter (S-64) with constant flow tank",
+   "volume_gal": 2000,
+   "flow_gps": "per row",
+   "flow_note": "the table header says door opening (percent) but its values are the three stated flow rates 75, 300, 700 gal/s",
+   "airspeed_kn": [
+    35,
+    91
+   ],
+   "height_ft": [
+    144,
+    262
+   ],
+   "table": "Table 2",
+   "columns": [
+    "coverage",
+    "flow_gps",
+    "length_ft"
+   ],
+   "rows": [
+    [
+     0.5,
+     75,
+     2455
+    ],
+    [
+     1.0,
+     75,
+     2112
+    ],
+    [
+     2.0,
+     300,
+     1329
+    ],
+    [
+     3.0,
+     300,
+     615
+    ],
+    [
+     4.0,
+     300,
+     519
+    ],
+    [
+     6.0,
+     300,
+     396
+    ],
+    [
+     8.0,
+     700,
+     173
+    ]
+   ]
+  }
+ },
+ "not_used": {
+  "Neptune P2V-7 (0057-2848-MTDC)": "conventional compartment tank; its line-length tables are computer-simulated trail drops, not measured",
+  "Aero Flite DC-4 (0057-2867-MTDC)": "same: computer-simulated trail drops"
+ }
+}
