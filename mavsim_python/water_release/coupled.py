@@ -69,7 +69,7 @@ def run(rec, coeffs, t_start, duration, release_at, tank_args, dt=None, log_ever
     model = RangerModel(coeffs)
     K = int(round(duration / dt))
     fz = np.full(n, -P.gravity)
-    out = {k: [] for k in ('t', 'north', 'east', 'alt', 'Va', 'alpha', 'theta', 'phi', 'q', 'elevator', 'throttle',
+    out = {k: [] for k in ('t', 'north', 'east', 'alt', 'Va', 'alpha', 'theta', 'phi', 'psi', 'vn', 've', 'vd', 'q', 'elevator', 'throttle',
                            'water', 'jet_force_z', 'jet_force_x', 'nz', 'mdot', 'wp')}
     for k in range(K + 1):
         t = k * dt
@@ -91,7 +91,8 @@ def run(rec, coeffs, t_start, duration, release_at, tank_args, dt=None, log_ever
             _, Va, al, _ = model.air_data(x, wind)
             out['t'].append(np.full(n, t)); out['north'].append(st['north']); out['east'].append(st['east'])
             out['alt'].append(st['alt']); out['Va'].append(Va); out['alpha'].append(al); out['theta'].append(st['theta'])
-            out['phi'].append(st['phi']); out['q'].append(st['q']); out['elevator'].append(surf[0]); out['throttle'].append(d_t)
+            out['phi'].append(st['phi']); out['psi'].append(st['psi']); out['q'].append(st['q'])
+            out['vn'].append(st['vn']); out['ve'].append(st['ve']); out['vd'].append(st['vd']); out['elevator'].append(surf[0]); out['throttle'].append(d_t)
             out['water'].append(water); out['jet_force_z'].append(F[2]); out['jet_force_x'].append(F[0])
             out['nz'].append(-fz / P.gravity); out['mdot'].append(mdot); out['wp'].append(log['wp'])
         if k == K:
