@@ -31,7 +31,10 @@ Done
 
 Next
 ----
-24  Agricultural application (planned).
+24  Agricultural application (started; mechanism built, NOT validated).
+    The spray boom and the shared drop physics are in place
+    (water_release/spray_boom.py); the droplet spectrum is a placeholder and
+    no test data is in the repository yet. See chap24_report.md.
     Why here: chapters 22 and 23 leave one thing unresolved, the fine-droplet
     fraction, and agriculture is where that fraction is actually measured.
     Spray drift is regulated, so droplet-spectra standards and field drift

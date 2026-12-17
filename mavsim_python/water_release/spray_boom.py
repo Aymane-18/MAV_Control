@@ -1,0 +1,144 @@
+"""
+spray_boom
+    - chapter 24: an agricultural spray boom on an aircraft, and where its
+      spray lands.
+
+    The difference from an airtanker drop (chapters 22 and 23) is only the
+    release. There is no load to deform and burst: liquid leaves a row of
+    nozzles already atomised, and from there the drops fly to the ground with
+    exactly the physics chapter 23 validated (cloud_model.fly: Clift-Gauvin
+    drag, wind, an optional wing wake, wet-bulb evaporation).
+
+    Release stage
+      - each nozzle passes q = Cd A sqrt(2 P / rho) at gauge pressure P
+        (Bernoulli through an orifice, the same hydraulics as chapter 20)
+      - the jet leaves at v = sqrt(2 P / rho), pointed by the nozzle's
+        deflection angle relative to the airflow
+      - the liquid is already drops: their sizes come from the spectrum the
+        caller supplies
+
+    IMPORTANT, read before using the numbers
+      The drop-size spectrum is an INPUT, not a prediction. Published aerial
+      nozzle spectra (ASABE S572 classes; USDA-ARS aerial nozzle models) were
+      not available when this was written, so DEFAULT_SPECTRUM below is a
+      PLACEHOLDER, not measured data. Nothing in this module has been tested
+      against agricultural deposition measurements. Until it is, treat the
+      output as a demonstration of the mechanism, not as a prediction.
+"""
+import numpy as np
+
+from .cloud_model import (fly, RHO_A, G, GAL, FT, KNOT, Wake,
+                          coverage_grid as _coverage_grid)
+
+# A placeholder spectrum: a gamma distribution of radius with a volume median
+# near 200 um, in the general region of a "medium" agricultural spray. It is
+# NOT from a standard or a measurement. Replace it with published data.
+DEFAULT_SPECTRUM = dict(kind='gamma', k=4.0, r_mean=1.0e-4, placeholder=True)
+HECTARE = 1.0e4             # m2
+
+
+# The default orifice (1.9 mm) is chosen only so the demo applies a rate in
+# the range aerial application normally uses (tens of L/ha); it is a nominal
+# setting, not a particular nozzle.
+def orifice_flow(P_pa, area_m2, Cd=0.8, rho_l=1000.0):
+    """flow (m3/s) and jet speed (m/s) through one nozzle orifice"""
+    v = np.sqrt(2 * P_pa / rho_l)
+    return Cd * area_m2 * v, v
+
+
+def sample_spectrum(n, rng, spec=None):
+    """drop radii (m) and the share of volume each carries"""
+    spec = DEFAULT_SPECTRUM if spec is None else spec
+    if spec.get('kind', 'gamma') != 'gamma':
+        raise ValueError('only gamma spectra are implemented; supply k and r_mean')
+    r = rng.gamma(spec['k'], spec['r_mean'] / spec['k'], n)
+    w = r ** 3
+    return r, w / w.sum()
+
+
+def spray(U, height_m, n_nozzles=40, span_m=14.0, P_pa=2.0e5, orifice_m=1.9e-3, Cd=0.8,
+          deflection_deg=0.0, pass_length_m=400.0, spectrum=None, rho_l=1000.0,
+          wind=(0.0, 0.0), T_a=293.15, RH=0.5, n_drops=60000, dt=0.02, seed=1,
+          evaporate=True, wake=None, dt_release=0.05):
+    """one spray pass. The aircraft flies along +x at U, height_m above the crop.
+
+    Returns the landed drops (x, y, mass share), the applied volume, and what
+    fraction of it reached the ground."""
+    rng = np.random.default_rng(seed)
+    A = np.pi * orifice_m ** 2 / 4
+    q1, v_jet = orifice_flow(P_pa, A, Cd, rho_l)
+    q_total = q1 * n_nozzles                       # m3/s off the whole boom
+    T = pass_length_m / U
+    volume = q_total * T
+    n_steps = max(1, int(round(T / dt_release)))
+    per_step = max(40, n_drops // n_steps)
+    n = per_step * n_steps
+    r, vshare = sample_spectrum(n, rng, spectrum)
+    # nozzles evenly along the boom, the pass stepped along the track
+    y = (rng.integers(0, n_nozzles, n) + 0.5) / n_nozzles * span_m - span_m / 2
+    x = np.repeat(U * (np.arange(n_steps) + 0.5) * dt_release, per_step)
+    pos = np.column_stack((x, y, np.full(n, height_m)))
+    # the jet leaves backwards and down relative to the aircraft, then the air
+    # takes it; deflection turns the jet into the airflow
+    th = np.radians(deflection_deg)
+    vel = np.tile(np.array([U - v_jet * np.cos(th), 0.0, -v_jet * np.sin(th)]), (n, 1))
+    w = np.empty(n)
+    for i in range(n_steps):
+        s_ = slice(i * per_step, (i + 1) * per_step)
+        w[s_] = vshare[s_] / vshare[s_].sum() * (volume / n_steps)
+    pos, vel, r, w, keep, _ = fly(pos, vel, r, w, rho_l=rho_l, wind=wind, wake=wake,
+                                  height_m=height_m, dt=dt, evaporate=evaporate, T_a=T_a, RH=RH)
+    return dict(x=pos[keep, 0], y=pos[keep, 1], w=w[keep], applied_m3=volume,
+                landed_m3=float(w[keep].sum()), on_ground=float(w[keep].sum() / volume),
+                flow_m3s=q_total, jet_speed=float(v_jet), pass_s=float(T),
+                rate_l_per_ha=float(1e3 * volume / (pass_length_m * span_m / HECTARE)),
+                spectrum=DEFAULT_SPECTRUM if spectrum is None else spectrum)
+
+
+def swath_profile(res, dy_m=1.0, trim_m=50.0):
+    """deposition across the swath: y (m) and volume per unit area (L/ha).
+
+    The ends of the pass are trimmed, so the profile is the steady part."""
+    x, y, w = res['x'], res['y'], res['w']
+    if len(x) == 0:
+        return np.zeros(1), np.zeros(1)
+    lo, hi = x.min() + trim_m, x.max() - trim_m
+    m = (x >= lo) & (x <= hi)
+    if m.sum() < 10:
+        m = np.ones(len(x), bool); lo, hi = x.min(), x.max()
+    length = max(hi - lo, 1e-6)
+    edges = np.arange(y[m].min() - dy_m, y[m].max() + 2 * dy_m, dy_m)
+    vol, _ = np.histogram(y[m], bins=edges, weights=w[m])
+    area = length * dy_m                                    # m2 per strip
+    return 0.5 * (edges[:-1] + edges[1:]), 1e3 * vol / (area / HECTARE)
+
+
+def swath_metrics(res, dy_m=1.0, cv_target=0.5):
+    """effective swath width and uniformity.
+
+    The effective swath is the width over which deposition stays above
+    cv_target x the mean of the central plateau; the CV is taken over it."""
+    y, dep = swath_profile(res, dy_m)
+    if dep.max() <= 0:
+        return dict(effective_swath_m=0.0, cv=float('nan'), peak_l_per_ha=0.0, centre_m=0.0)
+    peak = dep.max()
+    inside = dep >= cv_target * peak
+    width = inside.sum() * dy_m
+    d = dep[inside]
+    return dict(effective_swath_m=float(width), cv=float(d.std() / d.mean()) if len(d) else float('nan'),
+                peak_l_per_ha=float(peak), centre_m=float(np.average(y, weights=dep)))
+
+
+def downwind_fraction(res, edges_m=(0.0, 10.0, 25.0, 50.0, 100.0, 200.0, 400.0), span_m=14.0):
+    """share of the applied volume landing in bands downwind of the swath edge.
+
+    Downwind is -y here, matching a wind blowing that way."""
+    y, w = res['y'], res['w']
+    edge = -span_m / 2
+    out = {}
+    for a, b in zip(edges_m[:-1], edges_m[1:]):
+        m = (y <= edge - a) & (y > edge - b)
+        out[f'{a:.0f}-{b:.0f} m'] = float(w[m].sum() / res['applied_m3'])
+    out[f'beyond {edges_m[-1]:.0f} m'] = float(w[y <= edge - edges_m[-1]].sum() / res['applied_m3'])
+    out['never landed'] = float(1.0 - res['on_ground'])
+    return out

@@ -152,6 +152,46 @@ class Wake:
         return v
 
 
+def fly(pos, vel, r, w, rho_l=1000.0, wind=(0.0, 0.0), wake=None, height_m=0.0, dt=0.02,
+        evaporate=True, T_a=293.15, RH=0.3, t0=0.0, max_steps=20000, record=None, frames=None):
+    """fly drops to the ground: drag, wind, an optional wake, and evaporation.
+
+    Shared by the airtanker release (run) and the spray boom (spray_boom), so
+    both use exactly the same drop physics. Arrays are modified in place.
+    Returns pos, vel, r, w, a mask of the drops that landed, and the clock."""
+    n = len(r)
+    wind3 = np.array([wind[0], wind[1], 0.0])
+    T_wb = wet_bulb(T_a, RH)
+    alive = np.ones(n, bool)
+    steps = 0
+    t_fly = float(t0)
+    while alive.any() and steps < max_steps:
+        idx = np.flatnonzero(alive)
+        air = np.broadcast_to(wind3, (len(idx), 3))
+        if wake is not None:
+            air = air + wake.velocity(pos[idx, 0], pos[idx, 1], pos[idx, 2], t_fly, height_m)
+        u_rel = vel[idx] - air
+        sp = np.linalg.norm(u_rel, axis=1)
+        Re = 2 * r[idx] * RHO_A * sp / MU_A
+        kk = 3 * drag_coeff(Re) * RHO_A * sp / (8 * rho_l * r[idx])
+        vel[idx] = (vel[idx] - np.array([0, 0, G]) * dt + (kk * dt)[:, None] * air) / (1 + kk * dt)[:, None]
+        pos[idx] += vel[idx] * dt
+        t_fly += dt
+        if evaporate:
+            dm = 2 * np.pi * (2 * r[idx]) * D_V * sherwood(Re) * (rho_vs(T_wb) - RH * rho_vs(T_a))
+            m = 4 / 3 * np.pi * r[idx] ** 3 * rho_l - np.maximum(dm, 0.0) * dt
+            new_r = np.cbrt(np.maximum(m, 0.0) * 3 / (4 * np.pi * rho_l))
+            w[idx] *= (new_r / np.maximum(r[idx], 1e-12)) ** 3
+            r[idx] = new_r
+        alive[idx[(pos[idx, 2] <= 0) | (r[idx] < 2e-5)]] = False
+        steps += 1
+        if record and frames is not None and steps % record == 0 and len(frames) < 2000:
+            sub = np.arange(0, n, max(1, n // 2500))
+            frames.append(dict(t=float(t_fly), phase='drops', pos=pos[sub].copy(),
+                               r=r[sub].copy(), alive=alive[sub].copy()))
+    return pos, vel, r, w, (r >= 2e-5) & (pos[:, 2] <= 0), t_fly
+
+
 def run(volume_m3, q_m3s, U, height_m, rho_l=1000.0, sigma=0.072, wind=(0.0, 0.0),
         T_a=293.15, RH=0.3, n_drops=4000, slice_s=0.05, dt=0.02, seed=1, evaporate=True,
         head_m=TANK_HEAD_M, history=False, mass='slice', wake=None, record=None, modes=None):
@@ -217,35 +257,9 @@ def run(volume_m3, q_m3s, U, height_m, rho_l=1000.0, sigma=0.072, wind=(0.0, 0.0
     pos = np.column_stack((p[0] + x_off, p[1] + y, np.full(n, p[2])))
     vel = np.tile(v, (n, 1)); vel[:, 1] += (y / R_b) * dRdt
     # --- stage 4: flight
-    wind3 = np.array([wind[0], wind[1], 0.0])
-    alive = np.ones(n, bool)
-    steps = 0
-    t_fly = float(t)                                   # clock, continued from the intact phase
-    while alive.any() and steps < 20000:
-        idx = np.flatnonzero(alive)
-        air = np.broadcast_to(wind3, (len(idx), 3))
-        if wake is not None:
-            air = air + wake.velocity(pos[idx, 0], pos[idx, 1], pos[idx, 2], t_fly, height_m)
-        u_rel = vel[idx] - air
-        sp = np.linalg.norm(u_rel, axis=1)
-        Re = 2 * r[idx] * RHO_A * sp / MU_A
-        kk = 3 * drag_coeff(Re) * RHO_A * sp / (8 * rho_l * r[idx])
-        vel[idx] = (vel[idx] - np.array([0, 0, G]) * dt + (kk * dt)[:, None] * air) / (1 + kk * dt)[:, None]
-        pos[idx] += vel[idx] * dt
-        t_fly += dt
-        if evaporate:
-            dm = 2 * np.pi * (2 * r[idx]) * D_V * sherwood(Re) * (rho_vs(T_wb) - RH * rho_vs(T_a))
-            m = 4 / 3 * np.pi * r[idx] ** 3 * rho_l - np.maximum(dm, 0.0) * dt
-            new_r = np.cbrt(np.maximum(m, 0.0) * 3 / (4 * np.pi * rho_l))
-            w[idx] *= (new_r / np.maximum(r[idx], 1e-12)) ** 3
-            r[idx] = new_r
-        alive[idx[(pos[idx, 2] <= 0) | (r[idx] < 2e-5)]] = False
-        steps += 1
-        if record and steps % record == 0 and len(frames) < 2000:
-            sub = np.arange(0, n, max(1, n // 2500))
-            frames.append(dict(t=float(t_fly), phase='drops', pos=pos[sub].copy(),
-                               r=r[sub].copy(), alive=alive[sub].copy()))
-    keep = (r >= 2e-5) & (pos[:, 2] <= 0)
+    pos, vel, r, w, keep, t_fly = fly(pos, vel, r, w, rho_l=rho_l, wind=wind, wake=wake, height_m=height_m,
+                                      dt=dt, evaporate=evaporate, T_a=T_a, RH=RH, t0=float(t),
+                                      record=record, frames=frames)
     hist['evaporated_fraction'] = float(1 - w[keep].sum() / volume_m3)
     xs, ys, ws = pos[keep, 0], pos[keep, 1], w[keep]
     return dict(x=xs, y=ys, w=ws, volume_m3=volume_m3, landed_m3=float(ws.sum()),
