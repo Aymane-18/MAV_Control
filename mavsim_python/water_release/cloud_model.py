@@ -201,7 +201,8 @@ def fly(pos, vel, r, w, rho_l=1000.0, wind=(0.0, 0.0), wake=None, height_m=0.0, 
 
 def run(volume_m3, q_m3s, U, height_m, rho_l=1000.0, sigma=0.072, wind=(0.0, 0.0),
         T_a=293.15, RH=0.3, n_drops=4000, slice_s=0.05, dt=0.02, seed=1, evaporate=True,
-        head_m=TANK_HEAD_M, history=False, mass='slice', wake=None, record=None, modes=None):
+        head_m=TANK_HEAD_M, history=False, mass='slice', wake=None, record=None, modes=None,
+        record_points=2500):
     """one drop, from the tank to the ground.
 
     The aircraft flies along +x at U (m/s); wind is (x, y) m/s; height is the
@@ -266,12 +267,13 @@ def run(volume_m3, q_m3s, U, height_m, rho_l=1000.0, sigma=0.072, wind=(0.0, 0.0
     # --- stage 4: flight
     pos, vel, r, w, keep, t_fly = fly(pos, vel, r, w, rho_l=rho_l, wind=wind, wake=wake, height_m=height_m,
                                       dt=dt, evaporate=evaporate, T_a=T_a, RH=RH, t0=float(t),
-                                      record=record, frames=frames, x_rel=x_off)
+                                      record=record, frames=frames, x_rel=x_off,
+                                      record_points=record_points)
     hist['evaporated_fraction'] = float(1 - w[keep].sum() / volume_m3)
     xs, ys, ws = pos[keep, 0], pos[keep, 1], w[keep]
     return dict(x=xs, y=ys, w=ws, volume_m3=volume_m3, landed_m3=float(ws.sum()),
                 recovered=float(ws.sum() / volume_m3), r0_m=float(r0), exit_speed=float(w_e),
-                release_s=float(T), history=hist, frames=frames)
+                release_s=float(T), history=hist, frames=frames, per_slice=per_slice, n_slices=n_slices)
 
 
 def coverage_grid(res, dx_ft=5.0, dy_ft=5.0):

@@ -8,7 +8,7 @@ baseline to beat.
 
   Demo:   python launch_files/chap23/mavsim_chap23.py
   Report: water_release/chap23_report.md
-  Video:  chap23_cloud_formation.mp4
+  Video:  chap23_cloud_formation.mp4  (launch_files/chap23/record_chap23_video.py)
 
 23.1 The cloud predicted from first principles
   - water_release/cloud_model.py follows a load from the tank to the ground:
