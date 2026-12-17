@@ -1,0 +1,17 @@
+{
+ "title": "Chapter 22f: where the lost liquid comes from: whole load (22e) against a thin layer off every part of the pattern (fringe loss)",
+ "status": "model comparison by cross-validation, NOT a clean test: every low-viscosity drop of the Gum-Thickener Study has been seen (chapter 22d/22e), and no other public source gives the recovered share per drop",
+ "data": "water_release/gum_study_drops.json: the 24 low-viscosity drops (water at dial 2 and 4, unthickened retardant at dial 2 and 4), drop 190 included",
+ "base": "chapter 22d cloud and patchiness, frozen; drift spread left out (fitted negligible in 22e)",
+ "forms": {
+  "uniform (22e)": "landed coverage = f x coverage, f = exp(-(m0 + m1 w) h / 100)",
+  "fringe": "landed coverage = max(coverage - L, 0) at every point, L = (d0 + d1 w) h / 100 gal/100 sq ft: a fixed depth of fine spray is lost per unit of fall; thin fringes vanish, the core keeps most of its liquid. Recovered share = integral of the landed coverage / integral of the coverage (lognormal patchiness integrated exactly)"
+ },
+ "fitting": "each form's two parameters by least squares on the recovered shares only (as in 22e), so line lengths are a prediction for both",
+ "evaluation": {
+  "leave_one_drop_out": "for each of the 24 drops, fit on the other 23, predict its line lengths (every level given) and recovered share",
+  "by_material": "fit on water, predict unthickened; and the reverse",
+  "scores": "RMS ln((pred+10)/(meas+10)) of the held-out line lengths, overall and for levels >= 2; RMS error of the held-out recovered share (points)"
+ },
+ "decision": "the fringe form is preferred if it lowers the leave-one-out RMS log error of the line lengths without raising the recovery error by more than 2 points; whichever way it goes, it still needs a clean test on new data"
+}
