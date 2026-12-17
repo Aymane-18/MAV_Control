@@ -1,0 +1,47 @@
+{
+ "title": "Chapter 22c: patchiness of single-drop ground patterns, measured on the report contour maps",
+ "frozen_before": "any statistic of the digitised maps was computed; only extraction quality views were looked at",
+ "data": {
+  "source": "water_release/drop_patterns.json, written by tools/extract_drop_patterns.py from the USDA Forest Service MTDC drop-guide PDFs",
+  "grid": "nesting depth n (0..8) on a 5 ft (along track) x 2 ft (across) grid; depth n means coverage at least LEVELS[n-1], LEVELS = 0.5, 1, 2, 3, 4, 6, 8, 10 gal/100 sq ft"
+ },
+ "inclusion": {
+  "measured_only": "maps whose caption says computer-simulated are excluded",
+  "extraction_quality": "enclosed_fraction >= 0.9 (share of the bridged contour envelope read as enclosed; open contours leak and lower it)",
+  "calibration": "axis calibration residual < 3 points",
+  "duplicate": "0057-2852 page 5, coverage level setting 4 (Figure 6) is printed with the same image as Figure 5; it is excluded from fitting and testing and used only to check that two readings of one figure give the same statistics"
+ },
+ "split": {
+  "test_reports": ["0057-2849-MTDC", "0057-2864-MTDC", "0057-2865-MTDC", "0057-2866-MTDC"],
+  "fit_reports": "all other reports",
+  "why": "the same four reports were declared unseen in chap22b_test_plan.json; their maps have not been used for anything"
+ },
+ "observables": {
+  "profile": "P(x) = highest level across the track at each along-track position x",
+  "levels_scored": [0.5, 1, 2, 3, 4],
+  "per_level": {
+   "T": "total length where P >= c (ft)",
+   "R": "longest unbroken run where P >= c (ft)",
+   "N": "number of separate runs where P >= c (a run is broken by at least one 5 ft sample below c)",
+   "F": "R / T (1 = one unbroken stretch)"
+  },
+  "scored_when": "T_observed >= 50 ft"
+ },
+ "models": {
+  "smooth": "the envelope E alone (sigma = 0)",
+  "patchy": "coverage = E(x, y) exp(sigma xi - sigma^2 / 2), xi a unit Gaussian random field with Gaussian correlation, lengths Lx (along) and Ly (across); quantised to the contour levels exactly as the maps are",
+  "envelope": "the map's own level field (depth n -> sqrt(L_n L_n+1), top level x 1.25, depth 0 -> 0) smoothed with a Gaussian kernel of 100 ft along and 10 ft across the track, rescaled to the same volume; it carries the map's size and shape but not its patches",
+  "grid_search": {"sigma": [0, 0.2, 0.4, 0.6, 0.8, 1.0, 1.2], "Lx_ft": [10, 20, 40, 80, 160], "Ly_ft": [4, 8, 16]},
+  "realisations": "10 per map when fitting, 40 per map when testing; fixed seeds",
+  "loss": "mean over scored (map, level) of (ln(1+N_sim) - ln(1+N_obs))^2 + (F_sim - F_obs)^2 + (ln((T_sim+25)/(T_obs+25)))^2, with N_sim, F_sim, T_sim the means over realisations"
+ },
+ "test": {
+  "primary": "on the test maps, with sigma, Lx, Ly from the fit maps (no refit): loss of the patchy model against the smooth model",
+  "coverage": "share of scored test (map, level) cases whose N_obs lies within the central 80% of the 40 simulated N",
+  "success": "patchy loss below smooth loss on the test maps, and 80% interval coverage of N at least 0.7"
+ },
+ "secondary": {
+  "table_definition": "for maps whose conditions match a table row of the same report (Snow setting, Dromader gate), compare the table line length with T and with R at each level; descriptive only",
+  "table_rows": "second look, not a clean test (these rows were used before): apply the frozen chap22b smooth model with the fitted patchiness to the 44 chapter 22 rows and the 31 rows of airtanker_drop_tests_unseen.json; line length taken as the expected T or R, whichever the table_definition comparison favours (lower median |ln ratio|); report against the smooth model"
+ }
+}
