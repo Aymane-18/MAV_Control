@@ -28,5 +28,6 @@
   "D": "passes"
  },
  "deliverables": "module and its tests, this validation, an interactive demo, a video, and a report (water_release/chap27_report.md)",
- "correction_after_first_launch": "the first launch computed checks A, B and D and then stopped in the spray runs: throw_kernel read two fields that a mixed-boom result does not carry. The pass length is now passed in. No spray result had been produced. A, B and D do not use the spray runs; their results from the first launch stand and the rerun repeats them unchanged."
+ "correction_after_first_launch": "the first launch computed checks A, B and D and then stopped in the spray runs: throw_kernel read two fields that a mixed-boom result does not carry. The pass length is now passed in. No spray result had been produced. A, B and D do not use the spray runs; their results from the first launch stand and the rerun repeats them unchanged.",
+ "correction_after_first_results": "the first complete run showed a ripple of about 8 % in the deposit along the track. It was numerical: each 0.01 s of flow (0.65 m of travel) was dropped whole into one 0.5 m cell. The released amount is now spread over the distance covered. Before the fix: C1 means 26.65 m east-west and 14.6 m north-south, C2 delay 0.41 s and north-south mean -4.0 m; verdicts as recorded then (C1 not met, C2 met). The what-if numbers of the first run are discarded. A, B and D do not use the deposit. Nothing else is changed and the run is repeated once."
 }

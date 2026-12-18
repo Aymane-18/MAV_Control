@@ -172,7 +172,10 @@ def deposit(flight, flow_L_min, kernel, swath_m, ds=0.5, s_range=None):
     dt = t[1] - t[0]
     lo, hi = s_range or (s[0] + off[0], s[-1] + off[-1])
     grid = np.arange(lo, hi + ds / 2, ds)
-    rel, _ = np.histogram(s, bins=np.append(grid - ds / 2, grid[-1] + ds / 2), weights=flow_L_min / 60.0 * dt)   # litres released per cell
+    # litres released per cell: the running total against distance, read at the cell edges
+    # (dropping each time step whole into one cell leaves a ripple when a step covers more than a cell)
+    total = np.concatenate(([0.0], np.cumsum(0.5 * (flow_L_min[1:] + flow_L_min[:-1]) / 60.0 * dt)))
+    rel = np.diff(np.interp(np.append(grid - ds / 2, grid[-1] + ds / 2), s, total))
     kb = off[1] - off[0]
     assert abs(kb - ds) < 1e-9, 'kernel bin and ds must match'
     n0 = int(round(off[0] / ds))
