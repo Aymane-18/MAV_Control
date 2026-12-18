@@ -133,6 +133,7 @@ def spray(U, height_m, n_nozzles=40, span_m=14.0, P_pa=2.0e5, orifice_m=1.9e-3, 
                 span_m=span_m, height_m=height_m, U=U, n_total=n, per_step=per_step,
                 dt_release=dt_release, t_release=t_rel, crossing=crossing,
                 w_tracer=w_start[keep], w_start=w_start,
+                d_land=2 * r[keep],                   # diameter of each landed drop (m)
                 # where the tracer went, as shares of what was sprayed (they sum to 1)
                 fate=dict(landed=float(w_start[keep].sum() / volume),
                           left_downwind=float(w_start[~keep & (pos[:, 1] - y_offset < (y_stop if y_stop is not None else -np.inf))].sum() / volume),

@@ -1,0 +1,29 @@
+{
+ "title": "Chapter 24g: two trials the model has not seen (Air Tractor 402B, Stoneville, 2008 and 2009)",
+ "written": "before any run of these trials, and before the outcome of the second part of 24f is known",
+ "model": "whatever stands in water_release/physics_config.py at the end of 24f. It is run once. Nothing is changed afterwards on the strength of these results.",
+ "status": "screening, not validation. The notes that came with the data say so: the 2009 figures give only the lowest and highest visible marker at each station across fifteen runs, in a rinse concentration that cannot be converted to a deposit; the 2008 paper gives only droplet sizes on cards, pooled over three heights.",
+ "aircraft": "Air Tractor 402B as in 24a: span 15.57 m, mass 3000 kg, boom 75 % of the span, 31 nozzles",
+ "trial_2009": {
+  "what": "fifteen passes at measured heights of 3.3-5.8 m, 28.5 L/ha, CP-11TT 4020 at 207 kPa and 38 degrees",
+  "assumptions": {
+   "speed": "not given; 65 m/s assumed, 60 and 70 m/s run as sensitivity",
+   "spectrum": "Dv10 179, Dv50 265, Dv90 375 um: the USDA atomisation-model values the 2008 paper prints for the same tip and angle at 262 kPa. The 2009 pressure was 207 kPa, so the real spray was probably slightly coarser.",
+   "wind": "flight line taken as exactly 225 degrees; wind split into crosswind (towards the southeast, the side the stations are on) and along-track parts; measurement height not given, 2 m assumed; z0 0.03 m",
+   "non_volatile": "1.1 % by volume (the surfactant)",
+   "geometry": "swath from station 2 to station 6, aircraft over its middle (9.14 m inside the edge)"
+  },
+  "comparison": "at each station the largest modelled deposit among the fifteen runs against the highest visible marker. One scale factor converts model deposit to ug/L: it is set so that the mean over stations 2-6 agrees. The five stations beyond the edge (4.6, 15.2, 22.4, 29.9, 44.2 m) are then the test.",
+  "pass_mark": "at least four of the five within a factor of two; reported separately for the last four, because the paper calls the first one highly variable",
+  "also_reported": "the ratio of the deposit beyond the edge to that in the swath, station by station; the same with the lowest markers; both sensitivity speeds"
+ },
+ "trial_2008": {
+  "what": "27 passes: three tips (4006, 4012, 4020), three angles, three target heights (3.7, 4.9, 6.1 m), at the speeds, pressures and weather listed",
+  "spectrum": "the USDA atomisation-model Dv10 and Dv90 the paper prints for each tip and angle",
+  "wind": "flight line 270 degrees; wind at 1.5 m (stated); z0 0.03 m",
+  "comparison": "volume median diameter of the drops landing at the seven card positions (within 1 m of each), pooled over the three heights of each tip-angle group as the paper pools them, against the card value",
+  "pass_mark": "at least seven of the nine groups within one standard deviation of the card mean. The standard deviations are wide (46-157 um), so this is a weak test; the rank correlation over the nine groups is reported beside it.",
+  "caveat": "cards under-record small drops and stains need a spread factor; the paper's own atomisation model disagrees with its cards by up to 130 um"
+ },
+ "sampling": "200,000 drops per run"
+}
