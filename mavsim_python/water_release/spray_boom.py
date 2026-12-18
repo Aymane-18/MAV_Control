@@ -93,6 +93,7 @@ def spray(U, height_m, n_nozzles=40, span_m=14.0, P_pa=2.0e5, orifice_m=1.9e-3, 
     T = pass_length_m / U
     volume = q_total * T
     n_steps = max(1, int(round(T / dt_release)))
+    dt_release = T / n_steps                       # whole steps that span the pass exactly (chapter 27b)
     per_step = max(40, n_drops // n_steps)
     n = per_step * n_steps
     r, vshare = sample_spectrum(n, rng, spectrum)
@@ -133,12 +134,29 @@ def spray(U, height_m, n_nozzles=40, span_m=14.0, P_pa=2.0e5, orifice_m=1.9e-3, 
                 span_m=span_m, height_m=height_m, U=U, n_total=n, per_step=per_step,
                 dt_release=dt_release, t_release=t_rel, crossing=crossing,
                 x_release=x[keep],                    # where along the track each landed drop left the boom (m)
+                # every released drop, landed or not, for accounting by release (chapter 27b)
+                x_release_all=x, landed=keep, y_end=pos[:, 1] - y_offset, x_end=pos[:, 0],
                 w_tracer=w_start[keep], w_start=w_start,
                 d_land=2 * r[keep],                   # diameter of each landed drop (m)
                 # where the tracer went, as shares of what was sprayed (they sum to 1)
                 fate=dict(landed=float(w_start[keep].sum() / volume),
                           left_downwind=float(w_start[~keep & (pos[:, 1] - y_offset < (y_stop if y_stop is not None else -np.inf))].sum() / volume),
                           still_airborne=float(w_start[~keep & ~(pos[:, 1] - y_offset < (y_stop if y_stop is not None else -np.inf))].sum() / volume)))
+
+
+def fate_by_release(res, x_band, y_edges):
+    """where the tracer of the drops RELEASED inside x_band (m along the track)
+    ended up, as shares of what those same drops carried at the nozzle:
+    landed in each interval of y_edges (m across the track), landed elsewhere,
+    and not landed. The shares sum to 1 and none can be negative, because the
+    same drops are counted at release and at the end."""
+    rel = (res['x_release_all'] >= x_band[0]) & (res['x_release_all'] < x_band[1])
+    w, landed, y = res['w_start'][rel], res['landed'][rel], res['y_end'][rel]
+    total = w.sum()
+    y_edges = np.asarray(y_edges, float)
+    inside = [float(w[landed & (y >= lo) & (y < hi)].sum() / total) for lo, hi in zip(y_edges[:-1], y_edges[1:])]
+    elsewhere = float(w[landed & ((y < y_edges[0]) | (y >= y_edges[-1]))].sum() / total)
+    return dict(landed_in=inside, landed_elsewhere=elsewhere, not_landed=float(w[~landed].sum() / total), released_m3=float(total))
 
 
 def swath_profile(res, dy_m=1.0, trim_m=50.0):

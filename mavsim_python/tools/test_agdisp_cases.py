@@ -16,7 +16,7 @@ import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, os.fspath(ROOT))
 from water_release import physics_config as PC
-from water_release.spray_boom import spray, rosin_rammler
+from water_release.spray_boom import spray, rosin_rammler, fate_by_release
 from water_release.parallel import run_cases
 
 WR = ROOT / 'water_release'
@@ -51,7 +51,10 @@ def one(span, mass, U, height, boom, nozzles, dv10, dv90, cross, temp_C, RH_pct,
     prof = [float(100 * w[(s >= lo) & (s < hi)].sum() / applied / (hi - lo)) for lo, hi in zip(EDGES[:-1], EDGES[1:])]
     q = np.argsort(y); cw = np.cumsum(w[q]) / w.sum()
     y10, y50, y90 = (float(y[q][np.searchsorted(cw, f)]) for f in (0.1, 0.5, 0.9))
-    return dict(mean_y_m=float((y * w).sum() / w.sum()), y10_m=y10, y50_m=y50, y90_m=y90,
+    # chapter 27b: the same shares counted on the drops released in the band, so that they sum to 100 exactly
+    f = fate_by_release(r, BAND, [-(swath / 2 + GRID), -swath / 2, swath / 2])
+    by_release = dict(efficiency=100 * f['landed_in'][1], downwind=100 * f['landed_in'][0], upwind=100 * f['landed_elsewhere'], airborne=100 * f['not_landed'])
+    return dict(by_release=by_release, mean_y_m=float((y * w).sum() / w.sum()), y10_m=y10, y50_m=y50, y90_m=y90,
                 efficiency=float(block), downwind=float(down), upwind=float(upwind), airborne=float(100 - block - down - upwind),
                 profile_pct_per_m=prof, fate=r['fate'], Dv50_um=1e6 * rosin_rammler(dv10 * 1e-6, dv90 * 1e-6)['Dv50'])
 

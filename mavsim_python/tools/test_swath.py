@@ -31,7 +31,7 @@ SPACINGS = np.arange(4.0, 60.01, 0.25)
 
 
 def one(span, mass, U, boom=0.75, height=3.0, spec=MEDIUM, rate_L_ha=30.0, cross=0.0, head=2.0, temp_C=28.0, RH_pct=60.0,
-        nozzles=40, mixed=False, seed=1, n=None):
+        nozzles=40, mixed=False, seed=1, n=None, _reverse=False):
     """a pattern test: one pass along +x on y = 0, crosswind towards -y. Returns the pattern and what follows from it"""
     wind = (-head, -cross)
     flow = rate_L_ha * 1e-7 * (0.75 * span * 1.3) * U                 # nominal; the pattern is normalised, the amount does not matter
@@ -49,8 +49,15 @@ def one(span, mass, U, boom=0.75, height=3.0, spec=MEDIUM, rate_L_ha=30.0, cross
     y, dep = SW.pattern(r, 0.5, BAND)
     dep = dep / dep.sum() / 0.5 if dep.sum() > 0 else dep            # per metre, integral 1
     out = dict(y=y.tolist(), pattern=dep.tolist(), **SW.pattern_stats(y, dep))
+    # the reversed pass in the same wind, on the ground (chapter 27b): seen from the aircraft the wind is
+    # turned round, so simulate that and mirror it. Without crosswind the aircraft is symmetric and it is the mirror of dep.
+    if cross != 0.0 and not _reverse:
+        rev = SW.mirrored(y, np.array(one(span, mass, U, boom, height, spec, rate_L_ha, -cross, -head, temp_C, RH_pct, nozzles, mixed, seed + 100, n, _reverse=True)['pattern']))
+    else:
+        rev = SW.mirrored(y, dep)
+    out['reverse_pattern'] = rev.tolist()
     for mode in ('racetrack', 'back_and_forth'):
-        c = SW.cv_curve(y, dep, SPACINGS, mode)
+        c = SW.cv_curve(y, dep, SPACINGS, mode, rev)
         out[mode] = dict(cv=c.tolist(), swath_cv15=float(SPACINGS[np.where(c <= 0.15)[0][-1]]) if (c <= 0.15).any() else 0.0,
                          swath_cv20=float(SPACINGS[np.where(c <= 0.20)[0][-1]]) if (c <= 0.20).any() else 0.0)
     return out
@@ -68,7 +75,7 @@ def check_A():
     one_sided = np.where((y > 0) & (y < W), y / W, 0.0)
     r = dict(top_hat_cv_at_W=SW.cv(y, top, W), triangle_cv_at_W=SW.cv(y, tri, W),
              gaussian_cv=g_num.tolist(), gaussian_exact=g_exact.tolist(),
-             one_sided_racetrack=SW.cv(y, one_sided, W), one_sided_back_and_forth=SW.cv(y, one_sided, W, 'back_and_forth'))
+             one_sided_racetrack=SW.cv(y, one_sided, W), one_sided_back_and_forth=SW.cv(y, one_sided, W, 'back_and_forth', SW.mirrored(y, one_sided)))
     r['passed'] = bool(r['top_hat_cv_at_W'] < 0.01 and r['triangle_cv_at_W'] < 0.01 and np.all(np.abs(g_num / g_exact - 1) < 0.02)
                        and abs(r['one_sided_racetrack'] - r['one_sided_back_and_forth']) > 0.05)
     return r

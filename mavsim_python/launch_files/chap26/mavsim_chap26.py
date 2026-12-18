@@ -58,7 +58,7 @@ def fly(_=None):
     y, dep = SW.pattern(r, 0.5, (30.0, 70.0))
     dep = dep / dep.sum() / 0.5
     state.update(y=y, dep=dep, span=span, boom=s_b.val / 100 * span,
-                 cv={m: SW.cv_curve(y, dep, SPACINGS, m) for m in ('racetrack', 'back_and_forth')})
+                 cv={m: SW.cv_curve(y, dep, SPACINGS, m, dep) for m in ('racetrack', 'back_and_forth')})   # symmetric aircraft: the reversed pass lays the same pattern on the ground
     draw()
 
 
@@ -78,13 +78,13 @@ def draw(_=None):
     for k in range(-4, 5):
         d = np.interp(-(y - k * L) if (mode == 'back_and_forth' and k % 2) else (y - k * L), y, dep, left=0, right=0)
         axo.plot(y, d * L, lw=0.8, color='tab:blue', alpha=.5)
-    yy, tot = SW.overlap(y, dep, L, mode)
+    yy, tot = SW.overlap(y, dep, L, mode, dep)
     per = yy[-1] - yy[0] + (yy[1] - yy[0])
     for k in range(-3, 4):
         axo.plot(yy + k * per - per / 2, tot * L, 'k', lw=1.4)
     axo.axhline(1.0, color='tab:green', ls='--', lw=0.8)
     axo.set_xlim(-40, 40); axo.set_ylim(0, 2.2); axo.set_xlabel('across the track (m)'); axo.set_ylabel('deposit / intended rate'); axo.grid(alpha=.3)
-    axo.set_title(f'passes every {L:.1f} m, {mode.replace("_", " ")}: CV {100 * SW.cv(y, dep, L, mode):.0f} %', fontsize=10)
+    axo.set_title(f'passes every {L:.1f} m, {mode.replace("_", " ")}: CV {100 * SW.cv(y, dep, L, mode, dep):.0f} %', fontsize=10)
     for m, colr in (('racetrack', 'tab:blue'), ('back_and_forth', 'tab:orange')):
         c = state['cv'][m]
         axc.plot(SPACINGS, 100 * c, color=colr, lw=2 if m == mode else 1, label=m.replace('_', ' '))

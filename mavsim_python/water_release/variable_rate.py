@@ -95,17 +95,18 @@ def command(flight, presc, swath_m, lead_s=0.5, gps_hz=5.0, latency_s=0.0, phase
     first one at `phase`) the controller knows where the aircraft was latency_s
     ago and its ground speed then, looks ahead lead_s at that speed, reads the
     prescription there and holds the flow until the next fix.
-    interpolate=True: the controller dead-reckons between fixes (acts every step)."""
+    interpolate=True: between fixes the controller dead-reckons, carrying the last
+    reported position forward at the last reported speed (it acts every step but
+    knows nothing newer than the last fix)."""
     t, s, Vg = flight['t'], flight['s'], flight['Vg']
     dt = t[1] - t[0]
-    if interpolate:
-        k = np.arange(len(t))
-    else:
-        tf = np.arange(phase, t[-1] + 1e-9, 1.0 / gps_hz)        # fix times
-        k = np.clip(np.searchsorted(tf, t + 1e-9, side='right') - 1, -1, None)   # latest fix at each time
-        k = np.where(k >= 0, np.round(tf[np.clip(k, 0, None)] / dt).astype(int), -1)
-    j = np.clip(k - int(round(latency_s / dt)), 0, len(t) - 1)   # what that fix reports
+    tf = np.arange(phase, t[-1] + 1e-9, 1.0 / gps_hz)            # fix times
+    k = np.searchsorted(tf, t + 1e-9, side='right') - 1          # latest fix at each time (-1: none yet)
+    kf = np.round(tf[np.clip(k, 0, None)] / dt).astype(int)      # its time step
+    j = np.clip(kf - int(round(latency_s / dt)), 0, len(t) - 1)  # what that fix reports
     s_seen, v_seen = s[j], Vg[j]
+    if interpolate:                                              # carried forward from the fix at its speed; nothing newer is read
+        s_seen = s_seen + v_seen * (t - tf[np.clip(k, 0, None)])
     cmd = required_flow(presc.rate(s_seen + v_seen * lead_s), swath_m, v_seen)
     return np.where(k >= 0, cmd, 0.0)
 

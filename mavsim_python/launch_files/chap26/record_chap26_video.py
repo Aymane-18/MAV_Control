@@ -126,7 +126,7 @@ def chart(spacing):
     fig, ax = plt.subplots(1, 2, figsize=(7.6, 2.9), facecolor=(0.04, 0.08, 0.05))
     for a in ax:
         a.set_facecolor((0.04, 0.08, 0.05)); a.tick_params(colors='w', labelsize=8); [s_.set_color('w') for s_ in a.spines.values()]
-    yy, tot = SW.overlap(YP, PAT, spacing, 'back_and_forth')
+    yy, tot = SW.overlap(YP, PAT, spacing, 'back_and_forth', SW.mirrored(YP, PAT))
     ax[0].plot(np.concatenate((yy, yy + yy[-1] + 0.5)), np.tile(tot * spacing, 2), color=(0.5, 0.85, 1.0))
     ax[0].axhline(1, color='w', ls='--', lw=0.8); ax[0].set_ylim(0, 2.2)
     ax[0].set_xlabel('across the field (m)', color='w', fontsize=8); ax[0].set_ylabel('deposit / intended', color='w', fontsize=8)

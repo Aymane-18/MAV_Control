@@ -1,0 +1,28 @@
+{
+ "title": "Chapter 27b: four faults found in review, repaired, and the affected benchmarks run again",
+ "written": "after the review of chapter 27 and after each fault had been confirmed in the code, before any rerun. The repairs and this plan are committed together; no benchmark has been run with the repaired code.",
+ "faults": {
+  "release_timing": "spray_boom.spray cut the pass into whole 0.05 s steps, so a nominal 100 m pass was released over 99 to 101.5 m depending on speed while the volume was computed for 100 m. One result of chapter 24h came out as -0.196 % airborne. Repair: the step is stretched so that the steps span the pass exactly. Added: fate_by_release, which counts the same drops at release and at the end, so the shares sum to 1 and cannot be negative.",
+  "crosswind_overlap": "swath.overlap mirrored the whole pattern on return passes, wind displacement included. Repair: the reversed pass must be given in ground coordinates; for a crosswind it is simulated with the wind turned round as the aircraft sees it, and mirrored. The chapter 26 what-if that a 1 m/s crosswind cuts the back-and-forth swath from 21.8 to 12.3 m is withdrawn.",
+  "flow_response": "check A of chapter 27 missed its mark at 12.9 %; one start-up sample carries 70.5 % of the squared error. No repair is made and no parameter is added. The timing of the logged command within a sample and the pump start are examined.",
+  "dead_reckoning": "variable_rate.command with interpolate=True read the true simulated position at every step. Repair: between fixes the last reported position is carried forward at the last reported speed."
+ },
+ "reruns": "with the acceptance criteria of each chapter's own plan, unchanged: 24f (the adopted model only, seven marks), 24g, 24h, 25, 26, 27. The original result files stay as the record of what was reported; the reruns are written to water_release/chap27b/.",
+ "rule": "the verdict of each rerun replaces the earlier verdict whichever way it goes. Nothing in the flight model of the drops is changed. No parameter is refitted except where a chapter's plan fits it (the flow lag and the one delay of chapter 27).",
+ "not_rerun": "chapters 24a to 24e and the non-adopted variants of 24f (model stages that were superseded), and 24i (a diagnosis without pass marks).",
+ "flow_investigation": {
+  "kept": "check A is reported again with its original mark and the unchanged model",
+  "diagnostics": "for every change of the logged command in both traces, how far the flow had moved in the same 0.1 s sample; the RMS error leaving out the samples in which the command changed; the RMS error if the time of each change within its sample were known (a bound with one free time per change, not a model); the best any single lag can do when fitted to the held-back pass itself; the level of the first zone after settling in each pass",
+  "not_done": "no new parameter, no change to the pass mark, no dropping of samples from the check"
+ },
+ "delay_investigation": "the 0.41 s between true position and logged command is set against what the papers state. The data hold no position against time, so it can be bounded and attributed only as far as the papers go.",
+ "regression_tests": "tests/test_spray_regression.py (pytest, a few seconds): release spans the pass and each step carries the same volume; shares by release sum to 1 and are not negative; back-and-forth refuses to run without the reversed pattern and does not mirror a wind displacement; dead reckoning reads nothing newer than the last fix; the lag fit recovers a known lag; the deposit has no ripple and conserves volume; a zero command leaves no tail.",
+ "expectation_recorded_beforehand": {
+  "verdicts": "no pass mark changes side in any rerun; numbers move by about 1 to 2 %, more where few drops are counted (far stations)",
+  "airborne": "counted by release, the airborne share of the 24h drift-reducing case is a small positive number",
+  "crosswind": "with the wind fixed on the ground, the back-and-forth swath is within 1.5 m of the racetrack swath at each crosswind",
+  "flow": "check A is unchanged and still not met. Leaving out the samples in which the command changed brings the error well under 10 %; the same-sample movement is spread between 0 and 1, as it would be if the change fell at an unknown time within the sample",
+  "dead_reckoning": "at constant speed the result is the same as before (93 %)",
+  "delay": "not resolved by the existing data"
+ }
+}

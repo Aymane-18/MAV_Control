@@ -78,8 +78,10 @@ def job(kind, study, var, kw):
 def main():
     jobs, keys = [], []
     cols = D['replicates_columns']; reps = [dict(zip(cols, r)) for r in D['replicates'] if r[cols.index('rep')] in D['valid_replicates']]
-    first = json.load(open(WR / 'chap24f_results.json'))['variants'] if '--second' in sys.argv else {}
+    first = json.load(open(WR / 'chap24f_results.json'))['variants'] if ('--second' in sys.argv or '--only' in sys.argv) else {}
     todo = SECOND if '--second' in sys.argv else [v for v in VARIANTS if v not in SECOND]
+    if '--only' in sys.argv:                              # one variant again, the others kept as they are in the file
+        todo = [sys.argv[sys.argv.index('--only') + 1]]
     for var in todo:
         for r in reps:
             keys.append((var, 'fritz', r['treatment'], r['rep']))
