@@ -1,0 +1,33 @@
+{
+ "title": "Chapter 24d: repairing the wake model, then using what the Thrush paper actually reports",
+ "origin": "An external review pointed out that the wake holds its vortex pair at a minimum height of pi b / 8 from the first instant, which for a release at 2.4-3 m puts the vortices about 5 m up, above the aircraft; that the pair has no ground images; and that it is not carried by the crosswind. It also noted that the Thrush paper gives the individual nozzle positions and the wind of every pass, which the 24b run did not use.",
+ "honesty_note": "All three datasets have been seen and the failures are known, so this is a repair followed by a re-test, not a blind test. The formulation below is classical and has no free constant; it is fixed here before any run with it; the pass marks are the original ones; and every result is reported, including any pass that turns into a fail. The model is the one corrected for evaporation (evaporation_correction.md).",
+ "stage_1_wake": {
+  "what": "the trailing pair as two point vortices of circulation +-Gamma0 (unchanged: 4 W / (pi rho U b)), released at the boom height, half-spacing pi b / 8, together with their two mirror images below the ground",
+  "motion": "each vortex moves with the velocity the other three induce on it: d(a)/dt = Gamma a^2 / (4 pi z (a^2 + z^2)), d(z)/dt = -Gamma z^2 / (4 pi a (a^2 + z^2)), a the half-spacing and z the height. This is the classical inviscid result: the pair sinks, slows as it nears the ground and spreads sideways",
+  "crosswind": "the whole system is carried sideways at the crosswind speed",
+  "velocity_field": "the sum of the four vortices, each with the same Lamb-Oseen core as before (0.05 b), so no air passes through the ground",
+  "unchanged": "circulation, core size, instant roll-up, no decay, the way wake age is counted for each drop",
+  "not_included": "decay and bursting of the vortices, vortex rebound from the ground boundary layer, wind shear acting on the pair, propeller slipstream, fuselage and boom wake",
+  "code": "Wake(..., ground_effect=True, crosswind=...) in water_release/cloud_model.py; the old behaviour stays the default so that earlier results can be reproduced",
+  "re_tests": [
+   "24a: the two reductions, same bands (25.8-87.8 and 57.6-94.6), with the plan's sensitivity runs on boom length and mass",
+   "24b-A: fine/control (1.33-3.0), high/low release (1.67-3.75), control deposit (3.75-15 % of rate), with mass and wind sensitivity",
+   "24b-B: profile correlation (at least 0.8) and deposit at 20 m over at the edge (0.17-0.69), with boom and mass sensitivity"
+  ],
+  "chapter_23": "23.2 is not re-run: its releases are at 30-90 m, where neither the old floor nor the ground images act during the fall of the drops"
+ },
+ "stage_2_thrush_details": {
+  "applies_to": "24b-B only, on top of stage 1, and reported separately from it",
+  "nozzles": "the 34 nozzles at the positions the paper lists: left boom positions 1,3,5,8,10,12,14,17,19,21,23,25,27,29,31 of 31; right boom 1,3,4,5,6,8,10,12,14,16,18,20,22,24,26,28,31 of 31; two under the fuselage. The paper does not give the spacing: the 31 positions of each boom are taken evenly from 0.6 m off the centreline to the boom tip (boom still 75 % of the span, assumption), and the two fuselage nozzles at -0.1 m and +0.5 m. The paper does not say which wing was downwind, so both orientations are run and both reported",
+  "wind": "each of the five passes without vortex generators at its own 2 m wind speed; its direction is taken relative to the mean of the five (the paper says the aircraft flew across the prevailing wind but gives no heading), split into crosswind and along-track parts. The five deposit profiles are averaged, as the paper's table is",
+  "runs": [
+   "nozzle layout alone (mean wind), both orientations",
+   "per-pass wind alone (even nozzles)",
+   "both together, both orientations"
+  ],
+  "pass_mark": "the same two criteria; with two orientations, the result is stated for each and the criterion counts as met only if both meet it"
+ },
+ "sampling": "200,000 simulated drops per run",
+ "reading": "The question is how much of the remaining discrepancy is wake physics and how much is how the trial was flown. If stage 1 brings the release-height ratio and the Thrush shape into band, the wake was the problem. If stage 2 is what moves the Thrush shape, it was the experimental detail. If neither does, what remains is in the list under not_included, or in the data."
+}

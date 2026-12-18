@@ -130,13 +130,39 @@ class Wake:
     The pair shed as the aircraft passes a point sinks under its own induction
     and drags the air, and the cloud, down with it. Nothing here is fitted."""
 
-    def __init__(self, span_m, mass_kg, U, rho_a=RHO_A, core_frac=0.05, decay_s=None):
+    def __init__(self, span_m, mass_kg, U, rho_a=RHO_A, core_frac=0.05, decay_s=None,
+                 ground_effect=False, crosswind=0.0):
         self.b = span_m; self.U = U
         self.bp = np.pi / 4 * span_m                       # spacing of the rolled-up pair
         self.r_c = core_frac * span_m
         self.gamma0 = 4 * mass_kg * G / (np.pi * rho_a * U * span_m)
         self.w0 = self.gamma0 / (2 * np.pi * self.bp)      # descent speed of the pair
         self.decay_s = decay_s
+        # ground_effect: the pair starts at the release height and moves with
+        # its two mirror images below the ground (chap24d_plan.json); the
+        # whole system drifts sideways at the crosswind speed (m/s along +y)
+        self.ground_effect = ground_effect
+        self.crosswind = crosswind
+        self._paths = {}
+
+    def _path(self, height_m, t_max=200.0, dt=0.02):
+        """half-spacing and height of the pair against age, in ground effect (RK4)"""
+        key = round(float(height_m), 4)
+        if key not in self._paths:
+            k = self.gamma0 / (4 * np.pi)
+
+            def f(s_):
+                a, z = s_
+                d = a * a + z * z
+                return np.array([k * a * a / (z * d), -k * z * z / (a * d)])
+            n = int(t_max / dt) + 1
+            out = np.empty((n, 2)); s_ = np.array([self.bp / 2, max(float(height_m), 0.2)])
+            for i in range(n):
+                out[i] = s_
+                k1 = f(s_); k2 = f(s_ + 0.5 * dt * k1); k3 = f(s_ + 0.5 * dt * k2); k4 = f(s_ + dt * k3)
+                s_ = s_ + dt / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
+            self._paths[key] = (np.arange(n) * dt, out[:, 0], out[:, 1])
+        return self._paths[key]
 
     def velocity(self, x, y, z, t, height_m, x_rel=None):
         """air velocity (m/s) induced at points (x, y, z), t seconds after release.
@@ -147,8 +173,20 @@ class Wake:
         everything released at t = 0 from x = 0.)"""
         age = np.maximum(t - (x - (0.0 if x_rel is None else x_rel)) / self.U, 0.0)
         g = self.gamma0 if self.decay_s is None else self.gamma0 * np.exp(-age / self.decay_s)
-        z_v = np.maximum(height_m - self.w0 * age, self.bp / 2)   # stops descending in ground effect
         v = np.zeros((len(np.atleast_1d(x)), 3))
+        if self.ground_effect:
+            ta, aa, za = self._path(height_m)
+            a = np.interp(age, ta, aa); z_v = np.interp(age, ta, za)
+            yc = self.crosswind * age
+            for sign in (+1.0, -1.0):
+                for img in (+1.0, -1.0):                   # the vortex, then its mirror image
+                    dy = y - (yc + sign * a); dz = z - img * z_v
+                    r2 = dy ** 2 + dz ** 2 + 1e-9
+                    swirl = (sign * img * g) / (2 * np.pi) * (1 - np.exp(-1.256 * r2 / self.r_c ** 2)) / r2
+                    v[:, 1] += -swirl * dz
+                    v[:, 2] += swirl * dy
+            return v
+        z_v = np.maximum(height_m - self.w0 * age, self.bp / 2)   # stops descending in ground effect
         for sign in (+1.0, -1.0):
             dy = y - sign * self.bp / 2; dz = z - z_v
             r2 = dy ** 2 + dz ** 2 + 1e-9

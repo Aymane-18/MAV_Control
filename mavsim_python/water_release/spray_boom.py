@@ -81,7 +81,7 @@ def spray(U, height_m, n_nozzles=40, span_m=14.0, P_pa=2.0e5, orifice_m=1.9e-3, 
           deflection_deg=0.0, pass_length_m=400.0, spectrum=None, rho_l=1000.0,
           wind=(0.0, 0.0), T_a=293.15, RH=0.5, n_drops=60000, dt=0.02, seed=1,
           evaporate=True, wake=None, dt_release=0.05, record=None, y_offset=0.0,
-          record_points=2500, flow_m3s=None, crossing_y=None, solids=0.0, dt_late=None, y_stop=None, abl=None):
+          record_points=2500, flow_m3s=None, crossing_y=None, solids=0.0, dt_late=None, y_stop=None, abl=None, nozzle_y=None):
     """one spray pass. The aircraft flies along +x at U, height_m above the crop.
 
     Returns the landed drops (x, y, mass share), the applied volume, and what
@@ -100,6 +100,8 @@ def spray(U, height_m, n_nozzles=40, span_m=14.0, P_pa=2.0e5, orifice_m=1.9e-3, 
     # flown on the aircraft's own centre line (the wake is centred there);
     # y_offset moves the finished pass sideways afterwards
     y = (rng.integers(0, n_nozzles, n) + 0.5) / n_nozzles * span_m - span_m / 2
+    if nozzle_y is not None:                       # nozzles at given positions across the track (m)
+        y = np.asarray(nozzle_y, float)[rng.integers(0, len(nozzle_y), n)] + rng.uniform(-0.1, 0.1, n)
     # release times spread evenly through each step, not bunched at its middle
     t_rel = (np.repeat(np.arange(n_steps), per_step) + rng.random(n)) * dt_release
     x = U * t_rel
