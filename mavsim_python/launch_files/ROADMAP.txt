@@ -83,9 +83,19 @@ Next
     The aircraft are already shared: the Thrush and Dromader in the chapter
     22 reports are agricultural sprayers converted for fire work.
 
+25  Mixed-nozzle spray boom (done)
+    A boom described nozzle by nozzle, each nozzle with its own orifice and
+    drop-size spectrum (water_release/mixed_boom.py). Tested on an Air
+    Tractor 802A field trial with two orifice sizes on one boom (Butts et
+    al. 2022). All four checks fixed beforehand are met; at the nine field
+    stations the model and the paper's AGDISP curve both come within a
+    factor of two at six, the model from above and AGDISP from below. The
+    result depends on the boom length, which the paper does not give.
+    Demo, video and report as for the earlier chapters.
+
 Held over
 ---------
-25  Multi-aircraft firefighting mission: several aircraft coordinating drops
+--  Multi-aircraft firefighting mission: several aircraft coordinating drops
     on a spreading fire. It was considered for chapter 23 and moved back
     deliberately: it is a planning and coordination chapter that needs a
     trustworthy single-drop model underneath it, which is what 22, 23 and 24

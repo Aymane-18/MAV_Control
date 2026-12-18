@@ -41,7 +41,7 @@ SPEC = {o: rosin_rammler(g['Dv10_um'] * 1e-6, g['Dv90_um'] * 1e-6) for o, g in G
 SHARES = {o: g['flow_share'] for o, g in G.items()}
 ORIF = sorted(G)
 COL = {0.078: (1.0, 0.62, 0.35), 0.125: (0.55, 0.85, 1.0)}
-NAME = {0.078: 'small orifice (0.078) · 2 of every 3 nozzles · 42 % of the flow', 0.125: 'large orifice (0.125) · 1 of every 3 nozzles · 58 % of the flow'}
+NAME = {0.078: 'small orifice (0.078) · 2 nozzles in 3 · 42 % of flow', 0.125: 'large orifice (0.125) · 1 nozzle in 3 · 58 % of flow'}
 
 ny_, orifice = layout(NNOZ, BOOM * SPAN, [0.078, 0.078, 0.125])
 print('simulating', flush=True)

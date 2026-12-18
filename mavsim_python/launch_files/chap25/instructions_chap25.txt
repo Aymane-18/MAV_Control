@@ -1,0 +1,33 @@
+Chapter 25: a mixed-nozzle spray boom
+=====================================
+
+What it is
+  A spray boom described nozzle by nozzle (water_release/mixed_boom.py), so
+  that nozzles of different sizes can sit side by side. Tested on the Air
+  Tractor 802A trial of Butts et al. (2022): two 0.078 orifices, then one
+  0.125, repeating. The flight model is the one fixed at the end of
+  chapter 24; nothing in it was changed.
+
+Run the demo
+  python3 launch_files/chap25/mavsim_chap25.py
+  Choose the nozzle pattern, set wind, height, boom length and speed, press
+  "run". Left: deposit across the track split by nozzle size, with the field
+  means. Right: where each nozzle size's spray goes, and the spectra.
+
+Run the validation (about 50 minutes on 4 cores)
+  python3 tools/test_mixed_boom.py
+  Plan, frozen beforehand: water_release/chap25_plan.json
+  Writes water_release/chap25_results.json and chap25_mixed_boom.png.
+  Four checks, all met: flow shares from orifice area; composite spectrum;
+  6 of 9 stations within a factor of two of the field (the paper's AGDISP
+  curve also gets 6 of 9); far-to-near ratio 0.147 against 0.157 measured.
+  The station check depends on the boom length, which the paper does not
+  give: 65 % of span gives 8 of 9, 85 % gives 4 of 9.
+
+Record the video
+  xvfb-run -a python3 launch_files/chap25/record_chap25_video.py out.mp4
+  Needs water_release/chap25_results.json. The result is chap25_mixed_boom.mp4
+  at the top of the repository.
+
+Report
+  water_release/chap25_report.md
