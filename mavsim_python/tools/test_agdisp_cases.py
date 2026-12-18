@@ -26,11 +26,18 @@ LEN, BAND, GRID, N = 100.0, (30.0, 70.0), 795.0, PC.N_DROPS
 EDGES = np.array([0, 5, 10, 20, 30, 50, 75, 100, 150, 200, 300, 500, 795.0])
 
 
-def one(span, mass, U, height, boom, nozzles, dv10, dv90, cross, temp_C, RH_pct, rate_L_ha, swath, solids, P_kPa, defl, aircraft, seed=1):
+def one(span, mass, U, height, boom, nozzles, dv10, dv90, cross, temp_C, RH_pct, rate_L_ha, swath, solids, P_kPa, defl, aircraft, seed=1, variant=None):
     """one pass on y = 0, wind towards -y; tracer shares (% of sprayed) by where they end"""
     flow = rate_L_ha * 1e-7 * swath * U
     wind = (0.0, -cross)
     wake, abl = PC.make_model(span, mass, U, wind, aircraft=aircraft, z_ref=2.0, z0=0.0075)
+    v = variant or {}                                     # chapter 24i diagnostics; None is the fixed model
+    if v.get('wake') == 'none':
+        wake = None
+    elif v.get('wake') == 'not_carried':
+        wake = PC.make_wake(span, mass, U, (0.0, 0.0))
+    if 'abl' in v:
+        abl = v['abl']
     r = spray(U=U, height_m=height, n_nozzles=nozzles, span_m=boom * span, P_pa=P_kPa * 1e3, deflection_deg=defl, pass_length_m=LEN,
               spectrum=rosin_rammler(dv10 * 1e-6, dv90 * 1e-6), wind=wind, T_a=273.15 + temp_C, RH=RH_pct / 100.0, n_drops=N,
               wake=wake, abl=abl, flow_m3s=flow, seed=seed, solids=solids, y_stop=-(swath / 2 + GRID), **PC.flight_kwargs())
@@ -42,7 +49,10 @@ def one(span, mass, U, height, boom, nozzles, dv10, dv90, cross, temp_C, RH_pct,
     down = 100 * w[(s >= 0) & (s <= GRID)].sum() / applied
     upwind = 100 * w[s < -swath].sum() / applied
     prof = [float(100 * w[(s >= lo) & (s < hi)].sum() / applied / (hi - lo)) for lo, hi in zip(EDGES[:-1], EDGES[1:])]
-    return dict(efficiency=float(block), downwind=float(down), upwind=float(upwind), airborne=float(100 - block - down - upwind),
+    q = np.argsort(y); cw = np.cumsum(w[q]) / w.sum()
+    y10, y50, y90 = (float(y[q][np.searchsorted(cw, f)]) for f in (0.1, 0.5, 0.9))
+    return dict(mean_y_m=float((y * w).sum() / w.sum()), y10_m=y10, y50_m=y50, y90_m=y90,
+                efficiency=float(block), downwind=float(down), upwind=float(upwind), airborne=float(100 - block - down - upwind),
                 profile_pct_per_m=prof, fate=r['fate'], Dv50_um=1e6 * rosin_rammler(dv10 * 1e-6, dv90 * 1e-6)['Dv50'])
 
 

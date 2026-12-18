@@ -1,0 +1,20 @@
+{
+ "title": "Chapter 24i: why the model and AGDISP differ on the AT-802 cases (crosswind diagnostic)",
+ "written": "after 24h, before any run of this step",
+ "question": "In 24h the model put 42 % and 39 % of the spray downwind of the block where AGDISP 8.28 printed 16 % and 11 %, and showed a quarter of AGDISP's boom-length effect. Which part of the model's handling of the crosswind accounts for the difference?",
+ "status": "diagnostic. Nothing is adopted in this step. The log wind profile and the AGDISP ambient turbulence were already tested against the field criteria in 24f and not adopted; a result here does not reopen that by itself. If a variant accounts for the gap, the report says so and says what an adoption test would have to be.",
+ "cases": "the two AT-802 cases of 24h, primary spectrum, all inputs as in 24h",
+ "variants": {
+  "baseline": "the 24h model (repeat, same seed)",
+  "no_wake": "no wake at all: drops fall through the uniform wind",
+  "wake_not_carried": "the vortex pair stays under the flight line instead of being carried sideways at the wind speed",
+  "log_profile_bare": "log wind profile through 3.58 m/s at 2 m, roughness 0.0075 m (AGDISP default), no turbulence; wake carried at the 2 m wind",
+  "log_profile_canopy": "the same with roughness 0.128 m, i.e. 0.14 times the 0.914 m canopy as the AGDISP manual gives it; the zero-plane displacement (0.7 times the canopy) is not represented",
+  "log_profile_canopy_wake_not_carried": "the two together",
+  "agdisp_ambient": "the 24f implementation of the AGDISP ambient: log profile (0.0075 m) with its turbulence"
+ },
+ "reported": "for each variant and case: share in the block, downwind and airborne; the fall in downwind deposition when the boom is shortened; the mean and the 10-90 % width of the deposit across the track",
+ "reading_rule": "a variant 'accounts for the gap' if it meets both 24h pass marks: downwind deposition within a factor of two of AGDISP in both cases, and a boom effect between 16 and 65 %",
+ "expectation_recorded_beforehand": "a 300 um drop falls at about 1.2 m/s, so from 3.96 m in a 3.58 m/s wind it travels about 10 m sideways without help from the wake; AGDISP's 83 % in a block of +-11.4 m from a boom of +-6.8 m therefore needs the wake's downwash to shorten the fall. Expected: no_wake worse than baseline; wake_not_carried better; the bare log profile little change; the canopy roughness a clear improvement.",
+ "sampling": "200,000 drops per run"
+}
