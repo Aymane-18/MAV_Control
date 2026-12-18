@@ -93,6 +93,14 @@ Next
     result depends on the boom length, which the paper does not give.
     Demo, video and report as for the earlier chapters.
 
+26  Virtual aircraft calibration (done)
+    Pattern test on the simulated aircraft: single-pass pattern, overlap at
+    trial lane spacings, CV, effective swath (water_release/swath.py).
+    Against a Brazilian survey of five aircraft types, 5 of 5 within 25 %,
+    the larger aircraft short by about a quarter; an AT-802A boom pair,
+    ratio 0.68 against 0.625. The result depends on the assumed setup as
+    much as on the aircraft. Report: water_release/chap26_report.md.
+
 Held over
 ---------
 --  Multi-aircraft firefighting mission: several aircraft coordinating drops

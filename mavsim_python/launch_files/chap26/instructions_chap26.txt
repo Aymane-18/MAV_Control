@@ -1,0 +1,31 @@
+What it is
+  A pattern test on the simulated aircraft (water_release/swath.py): the
+  deposit across the track from one pass, overlapped at trial lane
+  spacings, and the widest spacing that keeps the deposit even (the
+  effective swath). The flight model is the one fixed at the end of
+  chapter 24; nothing in it was changed.
+
+Run the demo
+  python3 launch_files/chap26/mavsim_chap26.py
+  Choose the aircraft, boom length, height, wind and flying pattern, press
+  "run". Shows the single-pass pattern, the CV against lane spacing with
+  the 15 % and 20 % limits, and the overlapped deposit at the chosen
+  spacing. At the default 60,000 drops the swath reads about a metre short.
+
+Run the validation (about 70 minutes on 4 cores)
+  python3 tools/test_swath.py
+  Plan, frozen beforehand: water_release/chap26_plan.json
+  Writes water_release/chap26_results.json and chap26_swath.png.
+  Three checks, all met: the overlap algorithm on exact cases; five
+  aircraft types of a Brazilian survey, 5 of 5 within 25 % (the two
+  largest at 0.78 and 0.76, close to the limit); an AT-802A boom pair,
+  ratio 0.68 against 0.625 measured. The result depends on the assumed
+  setup about as much as on the aircraft; see the report.
+
+Record the video
+  xvfb-run -a python3 launch_files/chap26/record_chap26_video.py out.mp4
+  Needs water_release/chap26_results.json. The result is chap26_swath.mp4
+  at the top of the repository.
+
+Report
+  water_release/chap26_report.md

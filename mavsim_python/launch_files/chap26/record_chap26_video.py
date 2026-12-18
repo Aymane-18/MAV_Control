@@ -40,7 +40,6 @@ cmap = plt.get_cmap('RdYlGn')
 def colour(ratio):
     """deposit / intended rate -> colour: red too little, green right, blue too much"""
     r = np.clip(ratio, 0, 2)
-    rgb = np.where((r <= 1)[..., None], np.array(cmap(np.clip(r, 0, 1) * 0.5 + 0.5 * (r > 0.85) * 0.0))[..., :3] if False else 0, 0)
     c = np.zeros(r.shape + (3,))
     lo = r <= 1
     c[lo] = np.array(cmap(0.08 + 0.80 * r[lo]))[:, :3]                 # red -> yellow -> green
