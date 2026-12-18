@@ -777,3 +777,107 @@ this model; that gap is in the paper itself.
 - The failure is informative: with the earlier Thrush results it narrows
   the open problem to far-field transport (beyond about 20 m downwind),
   not to the near-swath deposit, the nozzle spectra or the numerics.
+
+# 24h: the model against published AGDISP predictions
+
+Plan frozen in `chap24h_plan.json` before the runs. This compares two
+models; it is not a validation against measurements. AGDISP itself could
+not be run here: the reference numbers are AGDISP outputs printed by others
+(`agri/agdisp_published_cases.json`, and the `agdisp` entry of
+`agri/fritz2011_aerial.json`). Model fixed as at the end of 24f, run once,
+14 runs, `tools/test_agdisp_cases.py`; results `chap24h_results.json`,
+figure `chap24h_agdisp.png`.
+
+Accounting as AGDISP defines it, in per cent of the active sprayed: landed
+in the spray block (flight line +- half a swath), landed between the
+downwind edge and 795 m, and still aloft.
+
+## Part A: two AT-802 cases (AGDISP 8.28), crosswind 3.6 m/s
+
+| | in block | downwind | airborne |
+|---|---|---|---|
+| **boom 75 %**, AGDISP | 83.0 | 16.0 | 1.01 |
+| model, primary spectrum | 56.1 | 42.3 | 1.56 |
+| model, Fine-to-Medium boundary | 49.5 | 48.1 | 2.42 |
+| model, Medium-to-Coarse boundary | 62.5 | 36.6 | 0.85 |
+| model, plane at canopy top | 67.1 | 32.1 | 0.85 |
+| model, mass 4100 / 6100 kg | 54.2 / 57.5 | 44.4 / 41.0 | 1.48 / 1.56 |
+| **boom 65 %**, AGDISP | 88.3 | 10.8 | 0.91 |
+| model, primary spectrum | 59.9 | 38.8 | 1.31 |
+| model, Fine-to-Medium boundary | 53.0 | 44.9 | 2.13 |
+| model, Medium-to-Coarse boundary | 66.7 | 32.6 | 0.69 |
+| model, plane at canopy top | 71.4 | 28.0 | 0.56 |
+
+- **Downwind level (within a factor of two of AGDISP in both cases): not
+  met.** 42.3 against 16.0 and 38.8 against 10.8, factors of 2.6 and 3.6.
+  No sensitivity brings both cases inside the factor of two; AGDISP's
+  values lie outside the bracket of the two boundary spectra.
+- **Boom effect (AGDISP's downwind deposition falls by 32.6 %; modelled
+  fall between 16 and 65 %): not met.** The model gives 8.5 % (6.6 to 12.7
+  over the sensitivities).
+- Airborne drift, not a pass mark: 1.56 and 1.31 against 1.01 and 0.91,
+  the same order; AGDISP's values lie inside the spectrum bracket.
+
+Where the difference is: of the model's 42 % "downwind", about 26 points
+land within 10 m of the block edge and 32 within 20 m. Beyond 50 m the
+model's deposit is small (under 0.04 % of the sprayed amount per metre).
+So the disagreement is not far-field drift: the model's whole swath is
+carried further downwind in a 3.6 m/s crosswind than AGDISP's, and it
+responds much less to the outer nozzles being removed.
+
+## Part B: the two Fritz 2011 treatments at the paper's AGDISP conditions, crosswind 1.3 m/s
+
+| | downwind, AGDISP | downwind, model | airborne, AGDISP | airborne, model |
+|---|---|---|---|---|
+| reference (fine) | 35.4 | 35.0 | 2.96 | 22.0 |
+| DRT (coarse) | 8.9 | 11.1 | 0.02 | about 0 |
+| reduction | 74.9 % | 68.3 % | 99.3 % | about 100 % |
+
+- **Downwind level (both within a factor of two): met.**
+- **Reduction (within 15 points of 74.9 %): met**, 68.3 %.
+- Airborne drift, not a pass mark: the coarse spray agrees; for the fine
+  spray the model leaves 22 % aloft against AGDISP's 3 %. In the model
+  these are small drops that dry to their non-volatile core and are still
+  in the air after 600 s; nothing brings them down. (The model's coarse
+  value came out at -0.2 %: the middle-of-pass accounting is only good to
+  a few tenths of a point.)
+
+## Reading
+
+- Two of four pass marks met. The expectation recorded beforehand
+  (airborne drift below AGDISP's, downwind deposition of the same order)
+  was wrong on both counts in one case or another: airborne drift is at
+  or above AGDISP's, and downwind deposition is 2.6-3.6 times AGDISP's in
+  the stronger crosswind.
+- The model agrees with AGDISP in a light crosswind (1.3 m/s) and departs
+  from it in a moderate one (3.6 m/s). Two candidate causes, neither
+  tested here and neither to be adopted without a frozen plan: the model
+  carries the vortex pair sideways at the full measured wind and uses that
+  wind at every height, where AGDISP uses a logarithmic profile that is
+  weaker near the ground; and AGDISP's 3 ft canopy treatment is unknown.
+- On the fine spray the two models differ in the opposite sense from the
+  field evidence of 24f and 24g: here the model keeps more aloft than
+  AGDISP, there it kept too little airborne at 20-50 m. Both point at the
+  same missing piece, vertical mixing: turbulence both lifts spray and
+  brings fine drops down to the ground.
+- AGDISP is not the truth either: for the Fritz trial it predicted a
+  74.9 % reduction where the field gave 56.8 +/- 31.0 %, and this model
+  gives 43.0 % under the field conditions.
+
+# Where chapter 24 stands at its end
+
+| check | data | result |
+|---|---|---|
+| nozzle effect, downwind and tower (Fritz 2011) | field | pass, pass |
+| fine/control and control level (Task Force) | field | pass, pass (after decay) |
+| release-height ratio (Task Force) | field | fail |
+| ground profile, correlation and 20 m/edge (Thrush) | field | fail, fail |
+| deposit beyond the edge (Stoneville 2009, unseen) | field, weak | fail beyond 20 m |
+| droplet size on cards (Stoneville 2008, unseen) | field, weak | pass |
+| AT-802 downwind level and boom effect | AGDISP | fail, fail |
+| Fritz downwind level and reduction | AGDISP | pass, pass |
+
+What the model can be used for: the effect of droplet size on near-swath
+deposit and drift, in light to moderate wind, within about 20 m of the
+swath. What it cannot yet do: far-field deposit, the effect of release
+height, the effect of boom length in a crosswind.

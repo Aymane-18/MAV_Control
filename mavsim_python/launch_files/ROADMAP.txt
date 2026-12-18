@@ -62,6 +62,10 @@ Next
     Two unseen Stoneville trials were then run once (24g): droplet size on
     cards agrees (8 of 9 groups), deposit beyond the swath edge does not
     (right to about 20 m, far too small at 30 and 44 m).
+    Against published AGDISP predictions (24h): agreement on the Fritz
+    nozzle comparison in a light crosswind, disagreement on two AT-802
+    boom cases in a 3.6 m/s crosswind (2.6-3.6 times AGDISP's downwind
+    deposition, a much smaller effect of shortening the boom).
     Not attempted: multirotor drones, which need a rotor-downwash model.
     Why here: chapters 22 and 23 leave one thing unresolved, the fine-droplet
     fraction, and agriculture is where that fraction is actually measured.

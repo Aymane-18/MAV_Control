@@ -137,3 +137,11 @@ Seventh step, 24g (python3 tools/test_stoneville.py, about 1 hour on 4 cores)
   groups within one standard deviation (pass, weak test). Deposit beyond
   the swath edge: 3 of 5 stations within a factor of two (fail); the model
   is too low beyond about 20 m. Figure water_release/chap24g_stoneville.png.
+
+Eighth step, 24h (python3 tools/test_agdisp_cases.py, about 20 minutes)
+  The fixed model against published AGDISP outputs (no AGDISP run here):
+  two AT-802 boom cases and the two Fritz treatments. Plan in
+  water_release/chap24h_plan.json. Fritz: downwind level and reduction
+  agree (pass, pass). AT-802: downwind deposition 2.6-3.6 times AGDISP's
+  and the boom-length effect a quarter of AGDISP's (fail, fail).
+  Figure water_release/chap24h_agdisp.png.
