@@ -56,6 +56,9 @@ Next
     the documented constant is adopted (four of seven criteria pass).
     Turbulence inside the wake is the term that matters most, but its
     strength is not documented, so it is reported and not adopted.
+    The documented AGDISP turbulence, propeller jet and swirl were then run
+    (second part of 24f): none is adopted, each loses the Task Force
+    level and none lifts spray up the tower as the field shows.
     Not attempted: multirotor drones, which need a rotor-downwash model.
     Why here: chapters 22 and 23 leave one thing unresolved, the fine-droplet
     fraction, and agriculture is where that fraction is actually measured.

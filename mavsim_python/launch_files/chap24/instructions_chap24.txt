@@ -124,3 +124,8 @@ Sixth step, 24f (tools/retest_physics.py, about 3 hours on 4 cores)
   number the right way but has no documented constant and is not adopted;
   the release-height ratio and the Thrush profile still fail. The field
   tests themselves (test_spray_field*.py) stay at the 24e baseline.
+  Second part (python3 tools/retest_physics.py --second, about 1.5 hours):
+  the documented AGDISP ambient turbulence, propeller jet turbulence and
+  swirl, each on top of decay. None is adopted (all lose the Task Force
+  control level, none gains a criterion). The model in force is given by
+  physics_config.make_model and physics_config.describe.

@@ -16,6 +16,8 @@ DT = 0.01                        # s, time step. One step throughout: the earlie
 DT_LATE = 0.01                   # not converged for the deposit beyond the swath (chap24e_uniform_step.json)
 VORTEX_DECAY_B = 0.56            # m/s, circulation decay in ground effect (AGDISP default; adopted in 24f)
 N_DROPS = 200000                 # simulated drops per spray pass
+AMBIENT = 'uniform'              # wind as measured, same at every height, no turbulence. The documented AGDISP
+                                 # turbulence, propeller jet and swirl were tested in 24f and not adopted.
 
 
 def make_wake(span_m, mass_kg, U, wind=(0.0, 0.0), legacy=False):
@@ -28,3 +30,16 @@ def make_wake(span_m, mass_kg, U, wind=(0.0, 0.0), legacy=False):
 def flight_kwargs(legacy=False):
     """numerical settings for spray_boom.spray"""
     return dict(dt=DT, dt_late=DT_LATE, impact_interp=IMPACT_INTERP and not legacy)
+
+
+def make_model(span_m, mass_kg, U, wind=(0.0, 0.0), aircraft=None, z_ref=None, z0=None):
+    """the wake and the ambient-air description that validation runs use from 24g on.
+    Returns (wake, abl); abl is None while AMBIENT is 'uniform'. aircraft, z_ref and z0
+    are taken so that callers need not change if a later chapter adopts a wind profile."""
+    return make_wake(span_m, mass_kg, U, wind), None
+
+
+def describe():
+    """the model in force, for writing into result files"""
+    return dict(wake=WAKE_MODEL, vortex_decay_b_m_s=VORTEX_DECAY_B, ambient=AMBIENT, impact_interp=IMPACT_INTERP,
+                dt_s=DT, dt_late_s=DT_LATE, n_drops=N_DROPS)
