@@ -1,0 +1,25 @@
+{
+ "source": "Butts, T.R. et al. (2022). Comparison of herbicide spray drift from ground and aerial applications. Scientific Reports 12, 18017. doi:10.1038/s41598-022-22916-4 (CC BY 4.0). Aerial treatment only.",
+ "transcribed_from": "the extracts supplied with the project notes: Table 3, Table 4, Table 1, and readings of Figure 5 (upper panel)",
+ "aircraft": "Air Tractor 802A",
+ "inputs": {"swath_width_m": 21.9, "flight_height_m": 4.6, "pressure_kPa": 345, "airspeed_km_h": 233, "spray_volume_L_ha": 70,
+            "deflection_deg": 0, "nozzle": "CP09 straight stream", "repeating_orifices": [0.078, 0.078, 0.125],
+            "passes": 10, "wind_km_h": 13, "temp_C": 10, "RH_pct": 71, "wind_direction": "perpendicular to the spray line",
+            "tracer": "PTSA 2.0 g/L", "collector": "mylar cards 100 cm2 on the ground"},
+ "geometry": "station distances are measured from a datum one swath (21.9 m) downwind of the flight line; the AGDISP runs in the paper use swath displacement 21.9 m and swath offset 0",
+ "unresolved": "physical boom length and nozzle positions are not given; the full wind-tunnel size distributions are not given, only three percentiles per orifice",
+ "nozzle_groups": [
+  {"orifice": 0.078, "count_per_repeat": 2, "flow_share": 0.419, "Dv10_um": 131, "Dv50_um": 355, "Dv90_um": 666, "below_100um_pct": 6.2, "class": "Medium"},
+  {"orifice": 0.125, "count_per_repeat": 1, "flow_share": 0.581, "Dv10_um": 161, "Dv50_um": 374, "Dv90_um": 647, "below_100um_pct": 3.5, "class": "Coarse"}
+ ],
+ "composite_reported": {"Dv10_um": 148, "Dv50_um": 366, "Dv90_um": 656, "below_100um_pct": 4.7, "class": "Coarse"},
+ "figure5_columns": ["distance_m", "field_mean_pct_of_rate", "field_se_points", "agdisp_8p29_pct_of_rate"],
+ "figure5_note": "approximate readings of the plotted field means and of the solid AGDISP 8.29 curve; about 0.06 points reading allowance for the field symbols and 0.12 for the curve; the standard error at 45 m could not be read",
+ "figure5": [
+  [1, 6.60, 1.36, 3.03], [2, 4.82, 0.83, 2.87], [4, 7.61, 1.61, 2.66], [8, 6.99, 2.04, 2.36], [16, 2.41, 0.60, 1.93],
+  [23, 1.23, 0.32, 1.81], [30.5, 1.47, 0.31, 1.60], [45, 0.64, null, 0.91], [61, 0.74, 0.28, 0.63]
+ ],
+ "table1_mylar_fit": {"form": "c + (d - c)/(1 + (x/e)^b)", "b": 10.63, "c": 1.01, "d": 6.51, "e_m": 14.49,
+                      "distance_to_50pct_reduction_m": 14.49, "distance_to_90pct_reduction_m": 17.82,
+                      "note": "fitted, with wide standard errors; not used as observations"}
+}
