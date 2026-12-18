@@ -18,7 +18,7 @@ import test_agdisp_cases as T
 from water_release import physics_config as PC
 from water_release.parallel import run_cases
 
-NOTURB = (0.0, 0.0, 0.0)
+NOTURB = (1e-6, 1e-6, 1e-6)            # effectively none; exactly zero divides by zero in the time scale
 VARIANTS = {
     'baseline': None,
     'no_wake': dict(wake='none'),

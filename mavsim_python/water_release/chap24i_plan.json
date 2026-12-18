@@ -16,5 +16,6 @@
  "reported": "for each variant and case: share in the block, downwind and airborne; the fall in downwind deposition when the boom is shortened; the mean and the 10-90 % width of the deposit across the track",
  "reading_rule": "a variant 'accounts for the gap' if it meets both 24h pass marks: downwind deposition within a factor of two of AGDISP in both cases, and a boom effect between 16 and 65 %",
  "expectation_recorded_beforehand": "a 300 um drop falls at about 1.2 m/s, so from 3.96 m in a 3.58 m/s wind it travels about 10 m sideways without help from the wake; AGDISP's 83 % in a block of +-11.4 m from a boom of +-6.8 m therefore needs the wake's downwash to shorten the fall. Expected: no_wake worse than baseline; wake_not_carried better; the bare log profile little change; the canopy roughness a clear improvement.",
- "sampling": "200,000 drops per run"
+ "sampling": "200,000 drops per run",
+ "correction_before_results": "The first launch was stopped before any result was read: a turbulence level of exactly zero divides by zero in the wind-profile branch. The profile-only variants now use a level of 1e-6 of the friction velocity. No other change."
 }
