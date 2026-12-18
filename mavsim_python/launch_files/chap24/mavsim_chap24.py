@@ -18,7 +18,8 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.widgets import Slider, Button, CheckButtons
 from scipy.stats import gamma as gamma_dist
-from water_release.cloud_model import KNOT, Wake
+from water_release.cloud_model import KNOT
+from water_release import physics_config as PC
 from water_release.spray_boom import spray, swath_profile, swath_metrics, downwind_fraction, DEFAULT_SPECTRUM
 
 SPAN, EMPTY = 14.0, 3000.0        # a typical ag aircraft: boom span (m), mass (kg)
@@ -42,9 +43,10 @@ def draw(_=None):
     U = s_u.val * KNOT
     vmd_um = s_v.val
     spec = dict(kind='gamma', k=4.0, r_mean=vmd_um * 1e-6 / 2 * 0.74, placeholder=True)
-    wake = Wake(SPAN, EMPTY, U) if chk.get_status()[0] else None
-    res = spray(U=U, height_m=s_h.val, span_m=SPAN, P_pa=s_p.val * 1e5, wind=(0.0, -s_w.val),
-                RH=s_r.val / 100.0, spectrum=spec, n_drops=N_DROPS, wake=wake)
+    wind = (0.0, -s_w.val)
+    wake = PC.make_wake(SPAN, EMPTY, U, wind=wind) if chk.get_status()[0] else None
+    res = spray(U=U, height_m=s_h.val, span_m=SPAN, P_pa=s_p.val * 1e5, wind=wind,
+                RH=s_r.val / 100.0, spectrum=spec, n_drops=N_DROPS, wake=wake, **PC.flight_kwargs())
     y, dep = swath_profile(res)
     m = swath_metrics(res)
     axd.clear(); axw.clear(); axs.clear()
@@ -65,7 +67,7 @@ def draw(_=None):
     rr = np.linspace(0, 4 * spec['r_mean'], 300)
     axs.plot(2e6 * rr, gamma_dist.pdf(rr / spec['r_mean'], spec['k'], scale=1 / spec['k']))
     axs.set_xlabel('drop diameter (um)'); axs.set_yticks([])
-    axs.text(0.02, 0.86, 'drop sizes: PLACEHOLDER, not measured data', transform=axs.transAxes,
+    axs.text(0.02, 0.86, 'drop sizes: illustrative, not a measured spectrum', transform=axs.transAxes,
              fontsize=8.5, color='tab:red')
     fig.canvas.draw_idle()
 

@@ -198,7 +198,8 @@ class Wake:
 
 def fly(pos, vel, r, w, rho_l=1000.0, wind=(0.0, 0.0), wake=None, height_m=0.0, dt=0.02,
         evaporate=True, T_a=293.15, RH=0.3, t0=0.0, max_steps=20000, record=None, frames=None,
-        x_rel=None, record_points=2500, crossing=None, solids=0.0, dt_late=None, y_stop=None, abl=None):
+        x_rel=None, record_points=2500, crossing=None, solids=0.0, dt_late=None, y_stop=None, abl=None,
+        impact_interp=False):
     """fly drops to the ground: drag, wind, an optional wake, and evaporation.
 
     Shared by the airtanker release (run) and the spray boom (spray_boom), so
@@ -207,6 +208,9 @@ def fly(pos, vel, r, w, rho_l=1000.0, wind=(0.0, 0.0), wake=None, height_m=0.0, 
     z_ref (height the wind was measured at, m) and z0 (roughness length, m).
     The wind then follows a log profile and each drop feels turbulence
     (chap24c_plan.json). Without it the wind is uniform and steady.
+    impact_interp places a drop that reaches the ground, or passes the
+    crossing plane, where its path cut that surface inside the step, instead
+    of at the end of the step (chapter 24e).
     Returns pos, vel, r, w, a mask of the drops that landed, and the clock."""
     n = len(r)
     wind3 = np.array([wind[0], wind[1], 0.0])
@@ -264,6 +268,10 @@ def fly(pos, vel, r, w, rho_l=1000.0, wind=(0.0, 0.0), wake=None, height_m=0.0, 
             if hit.any():
                 j = idx[hit]
                 crossing['x'][j] = pos[j, 0]; crossing['z'][j] = pos[j, 2]; crossing['w'][j] = w[j]
+                if impact_interp:                  # back along the step to the plane itself
+                    back = (pos[j, 1] - crossing['y']) / np.minimum(vel[j, 1], -1e-9)
+                    crossing['x'][j] = pos[j, 0] - vel[j, 0] * back
+                    crossing['z'][j] = pos[j, 2] - vel[j, 2] * back
         if evaporate:
             # dm/dt = pi d D Sh (rho_surface - rho_air), Sh on the diameter (2 in still air)
             dm = np.pi * (2 * r[idx]) * D_V * sherwood(Re) * (rho_vs(T_wb) - RH * rho_vs(T_a))
@@ -273,6 +281,13 @@ def fly(pos, vel, r, w, rho_l=1000.0, wind=(0.0, 0.0), wake=None, height_m=0.0, 
                 new_r = np.maximum(new_r, r_core[idx])
             w[idx] *= (new_r / np.maximum(r[idx], 1e-12)) ** 3
             r[idx] = new_r
+        if impact_interp:
+            under = pos[idx, 2] < 0
+            if under.any():                        # back along the step to the ground itself
+                j = idx[under]
+                back = pos[j, 2] / np.minimum(vel[j, 2], -1e-9)
+                pos[j] -= vel[j] * back[:, None]
+                pos[j, 2] = 0.0
         gone = (pos[idx, 2] <= 0) | (r[idx] < r_dead)
         if y_stop is not None:
             gone |= pos[idx, 1] < y_stop
@@ -289,7 +304,7 @@ def fly(pos, vel, r, w, rho_l=1000.0, wind=(0.0, 0.0), wake=None, height_m=0.0, 
 def run(volume_m3, q_m3s, U, height_m, rho_l=1000.0, sigma=0.072, wind=(0.0, 0.0),
         T_a=293.15, RH=0.3, n_drops=4000, slice_s=0.05, dt=0.02, seed=1, evaporate=True,
         head_m=TANK_HEAD_M, history=False, mass='slice', wake=None, record=None, modes=None,
-        record_points=2500, abl=None):
+        record_points=2500, abl=None, impact_interp=False):
     """one drop, from the tank to the ground.
 
     The aircraft flies along +x at U (m/s); wind is (x, y) m/s; height is the
@@ -352,7 +367,7 @@ def run(volume_m3, q_m3s, U, height_m, rho_l=1000.0, sigma=0.072, wind=(0.0, 0.0
     pos = np.column_stack((p[0] + x_off, p[1] + y, np.full(n, p[2])))
     vel = np.tile(v, (n, 1)); vel[:, 1] += (y / R_b) * dRdt
     # --- stage 4: flight
-    pos, vel, r, w, keep, t_fly = fly(pos, vel, r, w, rho_l=rho_l, wind=wind, wake=wake, height_m=height_m, abl=abl,
+    pos, vel, r, w, keep, t_fly = fly(pos, vel, r, w, rho_l=rho_l, wind=wind, wake=wake, height_m=height_m, abl=abl, impact_interp=impact_interp,
                                       dt=dt, evaporate=evaporate, T_a=T_a, RH=RH, t0=float(t),
                                       record=record, frames=frames, x_rel=x_off,
                                       record_points=record_points)

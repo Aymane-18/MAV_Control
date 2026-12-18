@@ -81,7 +81,7 @@ def spray(U, height_m, n_nozzles=40, span_m=14.0, P_pa=2.0e5, orifice_m=1.9e-3, 
           deflection_deg=0.0, pass_length_m=400.0, spectrum=None, rho_l=1000.0,
           wind=(0.0, 0.0), T_a=293.15, RH=0.5, n_drops=60000, dt=0.02, seed=1,
           evaporate=True, wake=None, dt_release=0.05, record=None, y_offset=0.0,
-          record_points=2500, flow_m3s=None, crossing_y=None, solids=0.0, dt_late=None, y_stop=None, abl=None, nozzle_y=None):
+          record_points=2500, flow_m3s=None, crossing_y=None, solids=0.0, dt_late=None, y_stop=None, abl=None, nozzle_y=None, impact_interp=False):
     """one spray pass. The aircraft flies along +x at U, height_m above the crop.
 
     Returns the landed drops (x, y, mass share), the applied volume, and what
@@ -117,7 +117,7 @@ def spray(U, height_m, n_nozzles=40, span_m=14.0, P_pa=2.0e5, orifice_m=1.9e-3, 
     w_start = w.copy()                             # what each drop carried at the nozzle (the tracer)
     frames = [] if record else None
     crossing = dict(y=crossing_y) if crossing_y is not None else None
-    pos, vel, r, w, keep, _ = fly(pos, vel, r, w, rho_l=rho_l, wind=wind, wake=wake, crossing=crossing, abl=abl,
+    pos, vel, r, w, keep, _ = fly(pos, vel, r, w, rho_l=rho_l, wind=wind, wake=wake, crossing=crossing, abl=abl, impact_interp=impact_interp,
                                   height_m=height_m, dt=dt, evaporate=evaporate, T_a=T_a, RH=RH,
                                   record=record, frames=frames, x_rel=x.copy(),
                                   record_points=record_points, solids=solids, dt_late=dt_late, y_stop=y_stop)
@@ -132,7 +132,11 @@ def spray(U, height_m, n_nozzles=40, span_m=14.0, P_pa=2.0e5, orifice_m=1.9e-3, 
                 spectrum=DEFAULT_SPECTRUM if spectrum is None else spectrum, frames=frames,
                 span_m=span_m, height_m=height_m, U=U, n_total=n, per_step=per_step,
                 dt_release=dt_release, t_release=t_rel, crossing=crossing,
-                w_tracer=w_start[keep], w_start=w_start)
+                w_tracer=w_start[keep], w_start=w_start,
+                # where the tracer went, as shares of what was sprayed (they sum to 1)
+                fate=dict(landed=float(w_start[keep].sum() / volume),
+                          left_downwind=float(w_start[~keep & (pos[:, 1] - y_offset < (y_stop if y_stop is not None else -np.inf))].sum() / volume),
+                          still_airborne=float(w_start[~keep & ~(pos[:, 1] - y_offset < (y_stop if y_stop is not None else -np.inf))].sum() / volume)))
 
 
 def swath_profile(res, dy_m=1.0, trim_m=50.0):

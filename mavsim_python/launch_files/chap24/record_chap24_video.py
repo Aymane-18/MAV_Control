@@ -20,7 +20,8 @@ from PIL import Image, ImageDraw, ImageFont
 from stl import mesh as stl_mesh
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from water_release.spray_boom import spray
-from water_release.cloud_model import KNOT, Wake
+from water_release.cloud_model import KNOT
+from water_release import physics_config as PC
 from viewers.city_world_viewer import transform_from, R_NED_TO_ENU
 from tools.rotations import euler_to_rotation
 
@@ -37,7 +38,7 @@ passes = []
 for i in range(N_PASS):
     y0 = ((N_PASS - 1) / 2 - i) * SWATH               # start upwind, work downwind
     r = spray(U=U, height_m=HEIGHT, span_m=SPAN, wind=(0.0, -WIND), RH=0.5, pass_length_m=PASS_LEN,
-              n_drops=80000, wake=Wake(SPAN, EMPTY, U, ground_effect=True, crosswind=-WIND), seed=10 + i, record=REC, y_offset=y0, record_points=16000)
+              n_drops=80000, wake=PC.make_wake(SPAN, EMPTY, U, wind=(0.0, -WIND)), impact_interp=PC.IMPACT_INTERP, seed=10 + i, record=REC, y_offset=y0, record_points=16000)
     fr = r['frames']
     idx = fr[0]['index']
     r['P'] = np.stack([f['pos'] for f in fr]); r['R'] = np.stack([f['r'] for f in fr]); r['A'] = np.stack([f['alive'] for f in fr])

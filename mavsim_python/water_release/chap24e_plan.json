@@ -1,0 +1,45 @@
+{
+ "title": "Chapter 24e: numerical robustness",
+ "purpose": "Before any more physics is added, show that the numbers the field tests are judged on do not depend on the time step, the number of simulated drops, the random seed or how a landing is located. Every failing criterion concerns the deposit beyond the swath, where slow drops are flown with the coarse late time step, so a numerical cause has to be ruled out.",
+ "model": "corrected evaporation, repaired wake (24d), settings from water_release/physics_config.py",
+ "changes_made_first": [
+  "a drop reaching the ground is placed where its path meets the ground inside the step, not at the end of the step; the same for the tower plane (impact_interp)",
+  "every spray pass reports where its tracer went (landed, left the domain downwind, still airborne); the three must sum to 1",
+  "one configuration module for tests, demos and videos; the test scripts take --legacy to reproduce earlier numbers"
+ ],
+ "cases": {
+  "fritz": "reference and drift-reducing nozzles at the conditions AGDISP was run at (1.3 m/s, 28.5 C, 81 % RH)",
+  "sdtf": "control and fine spray at 2.4 m, control at 6.7 m"
+ },
+ "quantities": [
+  "Fritz: in-swath, 0-20 m downwind and tower shares of each nozzle; the two reductions",
+  "Task Force: control deposit at 23 m, fine/control, high/low, deposit at 7.6 m over 23 m"
+ ],
+ "variations": {
+  "baseline": "dt 0.02 s, late dt 0.1 s, 200,000 drops, seed 1, impact interpolation on",
+  "time_step": [
+   0.04,
+   0.01,
+   0.005
+  ],
+  "late_time_step": [
+   0.2,
+   0.05,
+   0.02
+  ],
+  "drops": [
+   50000,
+   100000,
+   400000
+  ],
+  "seeds": [
+   2,
+   3,
+   4,
+   5
+  ],
+  "impact": "interpolation off"
+ },
+ "target": "each quantity within 5 % (relative) of its value at the finest setting of each kind, and a seed-to-seed spread (standard deviation over five seeds) under 5 %. Quantities that miss the target are named, and the setting that meets it is adopted in physics_config.py",
+ "then": "the three field tests are run once more with the adopted settings; that table is the baseline for chapter 24f"
+}

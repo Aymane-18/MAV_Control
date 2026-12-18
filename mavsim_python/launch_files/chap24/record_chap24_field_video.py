@@ -20,7 +20,7 @@ from PIL import Image, ImageDraw, ImageFont
 from stl import mesh as stl_mesh
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 from water_release.spray_boom import spray, rosin_rammler
-from water_release.cloud_model import Wake
+from water_release import physics_config as PC
 from viewers.city_world_viewer import transform_from, R_NED_TO_ENU
 from tools.rotations import euler_to_rotation
 
@@ -48,7 +48,7 @@ for name in ('reference', 'DRT'):
     print('simulating', name, flush=True)
     r = spray(U=U, height_m=HEIGHT, n_nozzles=t['nozzle_count'], span_m=BOOM * SPAN, P_pa=t['pressure_kPa'] * 1e3,
               deflection_deg=90.0, pass_length_m=PASS_LEN, spectrum=spec, wind=(0.0, -WIND), T_a=273.15 + TEMP, RH=RHUM,
-              n_drops=160000, wake=Wake(SPAN, MASS, U, ground_effect=True, crosswind=-WIND), flow_m3s=FLOW, seed=4, solids=SOLIDS, dt_late=0.1,
+              n_drops=160000, wake=PC.make_wake(SPAN, MASS, U, wind=(0.0, -WIND)), flow_m3s=FLOW, seed=4, solids=SOLIDS, **PC.flight_kwargs(),
               y_stop=Y_TOWER - 60.0, record=2, record_points=22000)
     fr = [f for f in r['frames'] if f['t'] <= T_END + 1]
     idx = fr[0]['index']

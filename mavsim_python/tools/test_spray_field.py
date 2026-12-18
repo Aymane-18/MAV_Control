@@ -17,6 +17,9 @@ sys.path.insert(0, os.fspath(ROOT))
 from water_release.spray_boom import spray, rosin_rammler, rr_volume_below
 from water_release.cloud_model import Wake
 from water_release.parallel import run_cases
+from water_release import physics_config as PC
+
+LEGACY = '--legacy' in sys.argv      # the wake and impact handling of the first published runs
 
 WR = ROOT / 'water_release'
 D = json.load(open(WR / 'agri' / 'fritz2011_aerial.json'))
@@ -30,16 +33,20 @@ TOWER_S, TOWER_H = 50.0, 12.5
 SOLIDS = 0.0025                                  # 0.25 % v/v non-volatile adjuvant in the tank mix
 
 
-def one(treatment, wind_speed, angle_deg, temp_C, RH_pct, wake=True, boom=BOOM, mass=MASS, n=N, seed=1, abl=None, gwake=False):
+def one(treatment, wind_speed, angle_deg, temp_C, RH_pct, wake=True, boom=BOOM, mass=MASS, n=N, seed=1, abl=None, gwake=None,
+        dt=PC.DT, dt_late=PC.DT_LATE, impact_interp=None):
     """one pass; returns in-swath, downwind (0-20 m) and 50 m tower shares, % of applied"""
     t = D['treatments'][treatment]
     spec = rosin_rammler(t['Dv10_um'] * 1e-6, t['Dv90_um'] * 1e-6)
     a = np.radians(angle_deg)
     wind = (wind_speed * np.sin(a), -wind_speed * np.cos(a))        # along track, across (downwind is -y)
+    gwake = (not LEGACY) if gwake is None else gwake
+    impact_interp = (PC.IMPACT_INTERP and not LEGACY) if impact_interp is None else impact_interp
     r = spray(U=U, height_m=H, n_nozzles=t['nozzle_count'], span_m=boom * SPAN, P_pa=t['pressure_kPa'] * 1e3,
               deflection_deg=90.0, pass_length_m=LEN, spectrum=spec, wind=wind, T_a=273.15 + temp_C, RH=RH_pct / 100.0,
               n_drops=n, wake=Wake(SPAN, mass, U, ground_effect=gwake, crosswind=wind[1] if gwake else 0.0) if wake else None, flow_m3s=FLOW, seed=seed,
-              crossing_y=-(SWATH / 2 + TOWER_S), solids=SOLIDS, dt_late=0.1, y_stop=-(SWATH / 2 + 300.0), abl=abl)
+              crossing_y=-(SWATH / 2 + TOWER_S), solids=SOLIDS, dt=dt, dt_late=dt_late, y_stop=-(SWATH / 2 + 300.0), abl=abl,
+              impact_interp=impact_interp)
     applied = FLOW / U * (BAND[1] - BAND[0])                        # m3 put down on that length of swath
     x, y, w = r['x'], r['y'], r['w_tracer']                       # the study measures dye, not water
     band = (x >= BAND[0]) & (x < BAND[1])
@@ -52,7 +59,7 @@ def one(treatment, wind_speed, angle_deg, temp_C, RH_pct, wake=True, boom=BOOM, 
                 downwind=float(w[band & (s >= 0) & (s < 20)].sum() / applied * 100),
                 beyond_20=float(w[band & (s >= 20)].sum() / applied * 100),
                 tower=float(r['w_start'][tow].sum() / applied * 100),
-                on_ground=float(100 * w.sum() / r['applied_m3']), profile=prof)
+                on_ground=float(100 * w.sum() / r['applied_m3']), profile=prof, fate=r['fate'])
 
 
 def reduction(ref, drt):
