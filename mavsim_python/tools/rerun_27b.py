@@ -38,7 +38,7 @@ def dirty():
 def flow_investigation():
     from water_release import variable_rate as VR
     D = json.load(open(WR / 'agri' / 'thomson_at402b_variable_rate.json'))['flow_profiles']
-    tr = {k: (0.1 * np.arange(len(v['command_L_min'])), np.array(v['command_L_min'], float), np.array(v['actual_L_min'], float)) for k, v in D.items()}
+    tr = {k: (0.1 * np.arange(len(v['command_L_min'])), np.array(v['command_L_min'], float), np.array(v['actual_L_min'], float)) for k, v in D.items() if k != 'note'}
     t6, c6, a6 = tr['fig6']; t7, c7, a7 = tr['fig7']
     tau, delay, _ = VR.fit_lag(t6, c6, a6)
     out = dict(tau_s=tau, delay_s=delay, changes=[])
