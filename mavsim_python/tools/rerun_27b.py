@@ -24,6 +24,17 @@ def git(*a):
     return subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True).stdout
 
 
+def dirty():
+    """files under water_release (outside chap27b) that differ from the commit: [(flag, path)]"""
+    top = Path(git('rev-parse', '--show-toplevel').strip())
+    out = []
+    for line in git('status', '--porcelain', '--untracked-files=all', 'water_release').splitlines():
+        f = top / line[3:].strip()
+        if OUT not in f.parents:
+            out.append((line[:2].strip(), f))
+    return out
+
+
 def flow_investigation():
     from water_release import variable_rate as VR
     D = json.load(open(WR / 'agri' / 'thomson_at402b_variable_rate.json'))['flow_profiles']
@@ -76,20 +87,17 @@ def main():
     json.dump(flow_investigation(), open(OUT / 'flow_investigation.json', 'w'), indent=1)
     print('flow investigation written', flush=True)
     for name in names:
-        assert not git('status', '--porcelain', 'water_release').strip(), 'water_release must be clean before a rerun'
+        assert not dirty(), 'water_release must be clean before a rerun'
         print('==', name, flush=True)
         p = subprocess.run([sys.executable, *RUNS[name]], cwd=ROOT, capture_output=True, text=True)
         (OUT / f'chap{name}_rerun.log').write_text(p.stdout + ('\n--- stderr ---\n' + p.stderr[-4000:] if p.returncode else ''))
         print(p.stdout[-1500:], flush=True)
-        for line in git('status', '--porcelain', 'water_release').splitlines():
-            f = ROOT / line[3:].strip()
-            if OUT in f.parents or f == OUT:
-                continue
+        for flag, f in dirty():
             shutil.copy(f, OUT / f.name)
-            if line.startswith('??'):
+            if flag == '??':
                 f.unlink()
             else:
-                git('checkout', '--', os.fspath(f.relative_to(ROOT)))
+                git('checkout', '--', os.fspath(f))
         if p.returncode:
             print('FAILED', name, p.stderr[-2000:], flush=True)
 
