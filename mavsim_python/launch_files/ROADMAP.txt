@@ -59,6 +59,9 @@ Next
     The documented AGDISP turbulence, propeller jet and swirl were then run
     (second part of 24f): none is adopted, each loses the Task Force
     level and none lifts spray up the tower as the field shows.
+    Two unseen Stoneville trials were then run once (24g): droplet size on
+    cards agrees (8 of 9 groups), deposit beyond the swath edge does not
+    (right to about 20 m, far too small at 30 and 44 m).
     Not attempted: multirotor drones, which need a rotor-downwash model.
     Why here: chapters 22 and 23 leave one thing unresolved, the fine-droplet
     fraction, and agriculture is where that fraction is actually measured.

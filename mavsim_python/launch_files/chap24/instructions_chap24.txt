@@ -129,3 +129,11 @@ Sixth step, 24f (tools/retest_physics.py, about 3 hours on 4 cores)
   swirl, each on top of decay. None is adopted (all lose the Task Force
   control level, none gains a criterion). The model in force is given by
   physics_config.make_model and physics_config.describe.
+
+Seventh step, 24g (python3 tools/test_stoneville.py, about 1 hour on 4 cores)
+  Two Air Tractor 402B trials at Stoneville that the model had not seen
+  (water_release/agri/huang2011_stoneville.json), run once with the model
+  fixed. Plan in water_release/chap24g_plan.json. Card droplet size: 8 of 9
+  groups within one standard deviation (pass, weak test). Deposit beyond
+  the swath edge: 3 of 5 stations within a factor of two (fail); the model
+  is too low beyond about 20 m. Figure water_release/chap24g_stoneville.png.

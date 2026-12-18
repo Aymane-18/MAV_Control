@@ -710,3 +710,70 @@ Fresh checks (not pass marks):
   matters (the random walk in place of the variance equations, the two
   assumptions above), or AGDISP would miss these data too. 24h, against
   published AGDISP numbers, is the test that can separate the two.
+
+# 24g: two trials the model had not seen (Stoneville, Air Tractor 402B)
+
+Plan frozen in `chap24g_plan.json` before the runs and before the second
+part of 24f was known. Data transcribed in `agri/huang2011_stoneville.json`
+(Huang & Thomson 2011). Run once with the model fixed at the end of 24f
+(`physics_config.describe()`), 72 passes, `tools/test_stoneville.py`;
+results in `chap24g_results.json`, figure `chap24g_stoneville.png`.
+
+This is screening, not validation, as the plan says: the 2009 trial gives
+only the lowest and highest marker at each station over fifteen runs, in a
+concentration that cannot be converted to a deposit, and its flight speed
+is not given; the 2008 trial gives only droplet sizes on cards.
+
+## 2009: deposit beyond the swath edge
+
+One scale factor is set inside the swath; the five stations beyond the edge
+are the test. Model highest value over the fifteen runs, divided by the
+highest measured marker:
+
+| distance beyond edge, m | 4.6 | 15.2 | 22.4 | 29.9 | 44.2 | within x2 |
+|---|---|---|---|---|---|---|
+| 65 m/s (assumed speed) | 0.98 | 0.74 | 0.65 | 0.28 | 0.03 | 3 of 5 |
+| 60 m/s | 0.97 | 0.94 | 0.46 | 0.25 | 0.05 | 2 of 5 |
+| 70 m/s | 1.02 | 0.57 | 0.49 | 0.37 | 0.03 | 2 of 5 |
+
+**Pass mark (four of five within a factor of two): not met.** The model is
+right at the edge and to about 20 m, then falls away much faster than the
+field: a quarter to a third of the measured value at 30 m, a few per cent
+at 44 m. Caveat on the last station: the measured highest marker there
+(1.86) is above those at 22 and 30 m (1.0, 0.8), so one run out of fifteen
+carried an unusual amount that far.
+
+This is the same defect the Thrush profile shows (deposit at 20 m and
+beyond far too small) and the Thrush tower shows (no spray above 5 m at
+50 m). Three independent datasets now agree that the model keeps too
+little spray airborne beyond about 20 m.
+
+## 2008: droplet size on the cards
+
+| tip | angle | cards, um (sd) | released Dv50 | model on cards | within one sd |
+|---|---|---|---|---|---|
+| 4006 | 38 | 207 (46) | 247 | 256 | no |
+| 4006 | 53 | 218 (69) | 240 | 238 | yes |
+| 4006 | 23 | 294 (93) | 271 | 284 | yes |
+| 4012 | 38 | 249 (56) | 263 | 256 | yes |
+| 4012 | 53 | 273 (54) | 252 | 232 | yes |
+| 4012 | 23 | 373 (157) | 288 | 278 | yes |
+| 4020 | 38 | 266 (79) | 265 | 275 | yes |
+| 4020 | 53 | 264 (67) | 258 | 267 | yes |
+| 4020 | 23 | 415 (145) | 282 | 317 | yes |
+
+**Pass mark (seven of nine within one standard deviation): met, 8 of 9;
+rank correlation 0.68.** This is a weak pass, as the plan warned. The
+modelled size on the cards stays within about 35 um of the released median,
+so the test mostly confirms that the released spectra are reasonable and
+that the model does not distort them on the way down. The cards at the
+23 degree angle read 90-130 um coarser than both the atomisation model and
+this model; that gap is in the paper itself.
+
+## Reading
+
+- One of two pass marks met, the weaker one.
+- Nothing is changed on the strength of these results.
+- The failure is informative: with the earlier Thrush results it narrows
+  the open problem to far-field transport (beyond about 20 m downwind),
+  not to the near-swath deposit, the nozzle spectra or the numerics.
