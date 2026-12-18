@@ -1,0 +1,25 @@
+{
+ "title": "Chapter 25: a mixed-nozzle boom, tested on the Air Tractor 802A trial of Butts et al. (2022)",
+ "written": "after chapter 24i, before any run of this chapter",
+ "what_is_new": "water_release/mixed_boom.py: a boom described nozzle by nozzle, each nozzle with its own orifice and drop-size spectrum; groups are flown through the same air and merged, each drop remembering its nozzle size.",
+ "model": "physics_config as at the end of chapter 24 (ground-effect wake, vortex decay 0.56 m/s, uniform wind, no turbulence). Run once. Nothing is changed afterwards on the strength of these results.",
+ "data": "water_release/agri/butts2022_at802a.json: field means (ten single passes) and the paper's AGDISP 8.29 curve at nine stations, both read from Figure 5, in per cent of the application rate at that location. Stations are measured from a datum 21.9 m downwind of the flight line.",
+ "taken_from_the_source": "64.7 m/s, height 4.6 m, 345 kPa, deflection 0, 70 L/ha on a 21.9 m swath, crosswind 3.61 m/s perpendicular, 10 C, 71 % RH; orifices repeating 0.078 / 0.078 / 0.125; flow shares 0.419 and 0.581; three percentiles of each orifice's spectrum",
+ "assumptions": {
+  "aircraft": "span 18.06 m, mass 5100 kg (from memory, as in 24h); 6100 kg as sensitivity",
+  "boom": "not given: 75 % of the span with 60 nozzles evenly spaced (20 repeats of the pattern); 65 % and 85 % as sensitivity",
+  "spectra": "Rosin-Rammler curves through each orifice's Dv10 and Dv90 (the full wind-tunnel distributions are not published)",
+  "nonvolatile": "1 % by volume (tank mix not fully specified)",
+  "wind_height": "not given; the model uses one wind at all heights"
+ },
+ "checks": {
+  "A_flow_shares": "shares from the orifice areas against the published 0.419 / 0.581. Pass: within 0.03.",
+  "B_composite": "Dv10, Dv50, Dv90 of the flow-weighted mixture of the two fitted spectra against the published composite 148 / 366 / 656 um. Pass: all three within 5 %. The Dv50 of each fitted curve against the measured 355 and 374 um is reported.",
+  "C_field": "deposit at the nine stations (windows of +-0.5 m up to 4 m, +-1 m beyond; middle 40 m of a 100 m pass; 600,000 drops) against the field means. Pass: at least 6 of 9 within a factor of two. The paper's AGDISP curve is scored the same way beside it: by these readings it gets 6 of 9.",
+  "D_shape": "ratio of the mean deposit over stations 23-61 m to that over 1-8 m: field 0.157, AGDISP 0.453. Pass: model between 0.08 and 0.31 (a factor of two of the field)."
+ },
+ "what_if_runs": "same aircraft, flow and weather, not compared with data: every nozzle 0.078, every nozzle 0.125, and one spectrum fitted to the published composite percentiles on every nozzle. Reported: deposit integrated from the datum to 61 m, and airborne beyond 61 m, in per cent of the sprayed amount; and where each orifice's spray lands in the mixed run.",
+ "diagnostic": "the mixed boom without any wake, for the downwash question left by 24i. Not a pass mark.",
+ "expectation_recorded_beforehand": "from chapter 24: near stations about right, far stations too low. So C probably passes on the near stations and fails on the far ones; D probably below the band. The mixed boom should behave almost exactly like the composite spectrum, since the two orifices' spectra are close (Dv50 355 and 374 um).",
+ "deliverables": "module and its tests, this validation, an interactive 3D demo, a video, and a report (water_release/chap25_report.md)"
+}
