@@ -545,3 +545,89 @@ Other numbers from the same runs:
   leaves its band, 82.6 %). It says the wake's effect on the spray is too
   strong or lasts too long as modelled, which is what vortex decay and
   wake turbulence would change. That is the subject of 24f.
+
+---
+
+# 24f: missing wake physics, one term at a time
+
+Plan frozen in `chap24f_plan.json` before the runs. Each term is run alone
+against the 24e baseline on ten runs (Fritz valid replicates, both nozzles;
+Task Force control, fine, high; Thrush with a 50 m tower). Pass marks
+unchanged. Script: `tools/retest_physics.py`; results:
+`chap24f_results.json`, `chap24f_retest.png`.
+
+## The terms
+
+| Term | Constant | Status |
+|---|---|---|
+| Vortex decay, Gamma0 exp(-b t / s) | b = 0.56 m/s (AGDISP default in ground effect) | documented |
+| Log wind profile with turbulence (24c) | Fritz wind at 2.5 m; Thrush z0 = 0.0078 m from its 2 m and 10 m winds | documented |
+| Propeller swirl | strength from AGDISP defaults; lasting 1 s or 5 s | exploratory |
+| Turbulence inside the wake | 0.1 or 0.3 of the local wake speed | exploratory |
+
+The AGDISP manual gives default values but no equations, so the last two
+have no documented constant and were run as brackets only.
+
+## Result
+
+| Variant | Fritz down / tower, % | TF fine/ctl | TF high/low | TF control, % | Thrush r | Thrush 20 m/edge | Passes |
+|---|---|---|---|---|---|---|---|
+| measured or stated | 56.8 / 76.1 | 2.0 | 2.5 | 7.5 | (0.8) | 0.35 | |
+| baseline | 35.6 / 93.3 | 2.15 | 6.68 | 3.1 | 0.59 | 0.04 | 3 |
+| decay | 43.0 / 93.3 | 2.08 | 5.61 | 4.4 | 0.60 | 0.05 | 4 |
+| wind profile | 36.8 / 92.5 | 2.04 | 6.53 | 3.3 | 0.42 | 0.06 | 3 |
+| decay + wind profile | 43.2 / 93.0 | 2.23 | 7.37 | 3.4 | 0.47 | 0.05 | 3 |
+| propeller 1 s | 37.6 / 93.3 | 2.09 | 5.86 | 3.7 | 0.61 | 0.04 | 3 |
+| propeller 5 s | 38.3 / 92.7 | 2.19 | 6.13 | 3.6 | 0.60 | 0.03 | 3 |
+| wake turbulence 0.1 | 50.9 / 92.8 | 2.17 | 4.90 | 4.6 | 0.58 | 0.08 | 4 |
+| wake turbulence 0.3 | 53.3 / 91.9 | 1.91 | 4.06 | 5.9 | 0.61 | 0.08 | 4 |
+
+Fresh checks (no pass mark):
+
+| Variant | Fritz reference at tower, reps 2-4, % | Thrush tower 2 m / 5 m | Thrush tower 10 m / 5 m |
+|---|---|---|---|
+| measured | 20.7, 8.9, 8.8 | 0.79 | 0.66 |
+| baseline | 20.9, 31.9, 26.9 | 1.17 | 0.00 |
+| decay | 23.5, 35.1, 41.5 | 1.88 | 0.00 |
+| wind profile | 17.0, 29.5, 28.0 | 1.95 | 0.00 |
+| decay + wind profile | 21.4, 31.8, 37.6 | 2.11 | 0.02 |
+| wake turbulence 0.1 | 14.5, 19.1, 24.1 | 2.87 | 0.01 |
+| wake turbulence 0.3 | 12.7, 15.3, 20.3 | 2.14 | 0.21 |
+
+## Reading
+
+- **Vortex decay** helps a little, more than was expected beforehand (the
+  plan recorded an expectation of little change). It brings the Task Force
+  control deposit into band (4.4 %) and loses no passing criterion, so under
+  the plan's rule it is adopted: `physics_config.VORTEX_DECAY_B = 0.56`. It
+  makes the Fritz tower shares worse.
+- **The measured wind profile** changes no verdict, makes the Thrush
+  correlation worse (0.42) and, combined with decay, cancels the decay's
+  gain on the Task Force level. It stays an option per study, since it needs
+  each study's measurement height.
+- **Propeller swirl**, as modelled, does almost nothing.
+- **Turbulence inside the wake** is the only term that moves every weak
+  number the right way: the Fritz downwind reduction (53 against 57
+  measured), the Fritz tower shares, the height ratio (6.7 to 4.1), the
+  control level (3.1 to 5.9 %), and spray reaching 10 m on the Thrush tower
+  (0 to 0.21 of the 5 m value). It does not bring the height ratio or the
+  Thrush profile into band at either setting. Its constant is not
+  documented, so it is not adopted.
+- **The tower is the clearest evidence.** The field finds two thirds as
+  much spray at 10 m height as at 5 m, 50 m downwind of a 3 m release. The
+  model, without turbulence in the wake, finds none. Something lifts or
+  mixes the spray upwards that the model lacks. No variant reproduces the
+  2 m / 5 m ratio either: the model's plume is always densest near the
+  ground.
+- **The Thrush ground profile does not respond to any term** (correlation
+  0.42-0.61, deposit at 20 m at most 0.08 of the edge against 0.35). That
+  failure is not explained by anything tried in 24c-24f.
+
+## Where chapter 24 stands after 24f
+
+- Four of seven criteria now pass with documented constants only (decay).
+- Still failing: the release-height ratio, and both Thrush criteria.
+- The pointer for further work is vertical mixing in the wake. To fix its
+  strength without fitting, the AGDISP source papers are needed (Bilanin et
+  al. 1989; Teske, Thistle & Ice 2003; Teske & Thistle 2003); they are not
+  in hand.

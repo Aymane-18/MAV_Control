@@ -114,3 +114,13 @@ Fifth step, 24e (numerical checks; baseline about 2.5 hours on 4 cores)
   and impact handling converged; the 0.1 s late step was not, so one 0.01 s
   step is adopted. Same three criteria pass and four fail as in 24d (control
   at 23 m now 3.1 % of rate). See section 24e of water_release/chap24_report.md.
+
+Sixth step, 24f (tools/retest_physics.py, about 3 hours on 4 cores)
+  One missing wake term at a time against the 24e baseline: vortex decay,
+  measured wind profile, propeller swirl, turbulence inside the wake. Plan
+  frozen in water_release/chap24f_plan.json. Outcome: decay (0.56 m/s, the
+  AGDISP default) brings the Task Force control deposit into band and is
+  adopted in physics_config; turbulence inside the wake moves every weak
+  number the right way but has no documented constant and is not adopted;
+  the release-height ratio and the Thrush profile still fail. The field
+  tests themselves (test_spray_field*.py) stay at the 24e baseline.
