@@ -2,7 +2,7 @@
 tested against (Fritz et al. 2011), flown twice in the simulation, once with
 the fine reference nozzles and once with the coarse drift-reducing nozzles.
 
-Both passes use the measured drop-size spectra and the conditions the paper's
+Both passes use the repaired wake of chapter 24d, the measured drop-size spectra and the conditions the paper's
 own model run used (1.3 m/s crosswind, 28.5 C, 81 % RH). The aircraft pass is
 shown in real time; the slow drift that follows is shown four times faster and
 labelled so. Each drop is drawn at its own time since the boom released it.
@@ -29,7 +29,7 @@ SCR = Path(os.environ.get('TMPDIR', '/tmp'))
 W, H, FPS = 1600, 900, 25
 ROOT = Path(__file__).resolve().parents[2]
 D = json.load(open(ROOT / 'water_release' / 'agri' / 'fritz2011_aerial.json'))
-RES = json.load(open(ROOT / 'water_release' / 'chap24_results.json'))
+RES = json.load(open(ROOT / 'water_release' / 'chap24d_results.json'))['24a']      # repaired wake, corrected evaporation
 C = D['common']
 U, HEIGHT, SWATH = C['airspeed_m_s'], C['release_height_m'], 20.0
 SPAN, MASS, BOOM = 15.57, 3000.0, 0.75
@@ -48,7 +48,7 @@ for name in ('reference', 'DRT'):
     print('simulating', name, flush=True)
     r = spray(U=U, height_m=HEIGHT, n_nozzles=t['nozzle_count'], span_m=BOOM * SPAN, P_pa=t['pressure_kPa'] * 1e3,
               deflection_deg=90.0, pass_length_m=PASS_LEN, spectrum=spec, wind=(0.0, -WIND), T_a=273.15 + TEMP, RH=RHUM,
-              n_drops=160000, wake=Wake(SPAN, MASS, U), flow_m3s=FLOW, seed=4, solids=SOLIDS, dt_late=0.1,
+              n_drops=160000, wake=Wake(SPAN, MASS, U, ground_effect=True, crosswind=-WIND), flow_m3s=FLOW, seed=4, solids=SOLIDS, dt_late=0.1,
               y_stop=Y_TOWER - 60.0, record=2, record_points=22000)
     fr = [f for f in r['frames'] if f['t'] <= T_END + 1]
     idx = fr[0]['index']
@@ -282,7 +282,7 @@ view.addItem(gl.GLTextItem(pos=(20, 18, 2), text='fine reference nozzles', color
 cam = None
 t = 0.0
 tgt = np.array([(PASS_LEN + GAP) / 2, -28.0, 0.0, 980.0, 50.0, 270.0])
-fr_ = RES['reductions']
+fr_ = dict(field=D['field_reduction_percent'], model=RES['reductions']['base'])
 fig, ax = plt.subplots(figsize=(5.6, 3.3), facecolor=(0.04, 0.08, 0.05))
 ax.set_facecolor((0.04, 0.08, 0.05)); ax.tick_params(colors='w'); [s_.set_color('w') for s_ in ax.spines.values()]
 xs = np.arange(2)

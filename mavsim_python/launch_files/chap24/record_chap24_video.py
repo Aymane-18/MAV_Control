@@ -4,8 +4,8 @@ Shown in real time. Each droplet appears when the boom releases it (the
 simulation flies a whole pass at once, so the replay offsets every droplet by
 its own release time). Scene units are metres.
 
-The drop-size spectrum is a PLACEHOLDER: chapter 24 is not yet validated, and
-the video says so on screen.
+The drop-size spectrum is illustrative, not a measured one, and the video
+says so on screen. The wake is the repaired one of chapter 24d.
 
 usage: xvfb-run -a python launch_files/chap24/record_chap24_video.py out.mp4
 """
@@ -37,7 +37,7 @@ passes = []
 for i in range(N_PASS):
     y0 = ((N_PASS - 1) / 2 - i) * SWATH               # start upwind, work downwind
     r = spray(U=U, height_m=HEIGHT, span_m=SPAN, wind=(0.0, -WIND), RH=0.5, pass_length_m=PASS_LEN,
-              n_drops=80000, wake=Wake(SPAN, EMPTY, U), seed=10 + i, record=REC, y_offset=y0, record_points=16000)
+              n_drops=80000, wake=Wake(SPAN, EMPTY, U, ground_effect=True, crosswind=-WIND), seed=10 + i, record=REC, y_offset=y0, record_points=16000)
     fr = r['frames']
     idx = fr[0]['index']
     r['P'] = np.stack([f['pos'] for f in fr]); r['R'] = np.stack([f['r'] for f in fr]); r['A'] = np.stack([f['alive'] for f in fr])
@@ -133,7 +133,7 @@ def hud(img, title, sub, pass_i, extra=None):
     d.text((28, 19), 'CHAPTER 24 · SPRAYING A FIELD', fill='white', font=F(21, True))
     d.text((28, 50), f'{U_KN:.0f} kn · boom {HEIGHT:.0f} m above the crop · {SPAN:.0f} m boom, {SWATH:.0f} m between passes · '
            f'{WIND:.1f} m/s crosswind · real time', fill=(212, 230, 214), font=F(13))
-    d.text((28, 74), 'drop flight: the physics tested in chapter 23.   drop sizes: PLACEHOLDER, chapter 24 is not yet validated',
+    d.text((28, 74), 'drop sizes here are illustrative, not a measured spectrum; the field tests of chapter 24 use measured ones',
            fill=(255, 170, 150), font=F(12, True))
     d.rounded_rectangle((14, H - 92, 900, H - 14), radius=10, fill=(8, 18, 10, 195))
     d.text((28, H - 84), title, fill='white', font=F(20, True))
