@@ -176,6 +176,27 @@ class Wake:
             self._paths[key] = (np.arange(n) * dt, out[:, 0], out[:, 1], zs)
         return self._paths[key]
 
+    def agdisp_turbulence(self, x, y, z, t, height_m, x_rel=None):
+        """what the AGDISP turbulence closure needs from the wake (chapter 24f, second part):
+        the distance to the nearest of the two vortices, and the turbulence the
+        propeller jet adds, q2 = 0.2034 u_axial^2 (MOD 6.0 Eqs. 23-32; 8.29 Agbkg).
+        self.jet = dict(R, dU) switches the jet on."""
+        age = np.maximum(t - (x - (0.0 if x_rel is None else x_rel)) / self.U, 0.0)
+        ta, aa, za, zs = self._path(height_m)
+        tau = age
+        if self.decay_b:
+            s_ = self.b / 2
+            tau = s_ / self.decay_b * (1 - np.exp(-self.decay_b * age / s_))
+        a = np.interp(tau, ta, aa); z_v = np.interp(tau, ta, za); yc = self.crosswind * age
+        r_v = np.minimum(np.hypot(y - (yc + a), z - z_v), np.hypot(y - (yc - a), z - z_v))
+        q2 = np.zeros(len(r_v))
+        jet = getattr(self, 'jet', None)
+        if jet:
+            xj = 11.785 * jet['R'] + self.U * age
+            e = 15.174 * np.hypot(y - yc, z - np.interp(tau, ta, zs)) / xj
+            q2 = 0.2034 * (11.785 * jet['R'] * jet['dU'] / xj / (1 + 0.25 * e * e) ** 2) ** 2
+        return r_v, q2
+
     def velocity(self, x, y, z, t, height_m, x_rel=None):
         """air velocity (m/s) induced at points (x, y, z), t seconds after release.
 
@@ -201,7 +222,13 @@ class Wake:
             if self.prop:
                 pr = self.prop
                 dy = y - yc; dz = z - np.interp(tau, ta, zs)
-                om = pr['omega'] * np.exp(-age / pr['tau']) * np.exp(-((dy ** 2 + dz ** 2) / pr['R'] ** 2) ** 3)
+                if 'v_tip' in pr:
+                    # AGDISP MOD 6.0 Eq. 33 and the 8.29 code: solid-body swirl out to a disc
+                    # that widens with the jet, tip speed falling as the square of the radius
+                    Rn = (11.785 * pr['R'] + self.U * age) / 11.785
+                    om = pr['v_tip'] * (pr['R'] / Rn) ** 2 / Rn * ((dy ** 2 + dz ** 2) <= Rn ** 2)
+                else:
+                    om = pr['omega'] * np.exp(-age / pr['tau']) * np.exp(-((dy ** 2 + dz ** 2) / pr['R'] ** 2) ** 3)
                 v[:, 1] += -om * dz                         # clockwise seen from behind
                 v[:, 2] += om * dy
             for sign in (+1.0, -1.0):
@@ -250,6 +277,10 @@ def fly(pos, vel, r, w, rho_l=1000.0, wind=(0.0, 0.0), wake=None, height_m=0.0, 
         sig = u_star * np.array(abl.get('sigma_over_ustar', (2.4, 1.9, 1.25)))
         rng_t = np.random.default_rng(abl.get('seed', 7))
         fl = rng_t.standard_normal((n, 3)) * sig          # fluctuation along wind, across, vertical
+        agd = abl.get('model') == 'agdisp'
+        if agd:
+            q2_amb = 0.845 * (w_ref / np.log(z_ref / z0)) ** 2
+            fl = rng_t.standard_normal((n, 3)) * np.sqrt(q2_amb / 3.0)
     wturb = wake is not None and getattr(wake, 'turb_frac', 0.0) > 0
     if wturb:
         rng_w = np.random.default_rng(11); fw = np.zeros((n, 3))
@@ -270,7 +301,21 @@ def fly(pos, vel, r, w, rho_l=1000.0, wind=(0.0, 0.0), wake=None, height_m=0.0, 
         if dt_late is not None and t_fly - t0 > 5.0:
             dt = dt_late
         idx = np.flatnonzero(alive)
-        if turb:
+        if turb and agd:
+            # AGDISP closure as a random walk: q2 = ambient + propeller jet, each component
+            # q2/3, eddy scale min(0.65 z, 0.6 r to a vortex), time scale half of
+            # scale / (slip + 0.375 q)  (MOD 6.0 Eqs. 12-15, 27, 39; 8.29 Agbkg)
+            zz = np.maximum(pos[idx, 2], 0.0)
+            air = wind3[None, :] * (np.log((zz + z0) / z0) / ln_ref)[:, None]
+            lam = 0.65 * np.maximum(zz, 0.1); q2 = np.full(len(idx), q2_amb)
+            if wake is not None and wake.ground_effect:
+                r_v, q2p = wake.agdisp_turbulence(pos[idx, 0], pos[idx, 1], pos[idx, 2], t_fly, height_m, None if x_rel is None else x_rel[idx])
+                lam = np.minimum(lam, np.maximum(0.6 * r_v, 0.05)); q2 = q2 + q2p
+            qq = np.sqrt(q2)
+            a_ = np.exp(-dt * 2 * (np.linalg.norm(vel[idx] - air, axis=1) + 0.375 * qq) / lam)[:, None]
+            fl[idx] = a_ * fl[idx] + (np.sqrt(1 - a_[:, 0] ** 2) * qq / np.sqrt(3.0))[:, None] * rng_t.standard_normal((len(idx), 3))
+            air = air + fl[idx]
+        elif turb:
             zz = np.maximum(pos[idx, 2], 0.0)
             air = wind3[None, :] * (np.log((zz + z0) / z0) / ln_ref)[:, None]
             slip = np.linalg.norm(vel[idx] - air, axis=1)

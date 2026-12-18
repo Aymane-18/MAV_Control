@@ -25,6 +25,8 @@ D = TA.D
 AIRCRAFT = {15.57: (27.31, 1.37, 2000.0, 507e3), 12.70: (19.05, 1.09, 2400.0, 231e3), 14.48: (33.9, 1.37, 2080.0, 597e3)}
 ABL = dict(fritz=dict(z_ref=2.5, z0=0.03), sdtf=dict(z_ref=3.0, z0=0.015), thrush=dict(z_ref=2.0, z0=0.0078))
 VARIANTS = {'baseline': {}, 'decay': dict(decay=True), 'wind profile': dict(abl=True), 'decay + wind profile': dict(decay=True, abl=True),
+            'AGDISP ambient': dict(decay=True, agd=True), 'AGDISP ambient + propeller jet': dict(decay=True, agd=True, jet=True),
+            'AGDISP ambient + jet + swirl': dict(decay=True, agd=True, jet=True, swirl=True),
             'propeller 1 s': dict(prop=1.0), 'propeller 5 s': dict(prop=5.0), 'wake turbulence 0.1': dict(wturb=0.1), 'wake turbulence 0.3': dict(wturb=0.3)}
 
 
@@ -33,6 +35,16 @@ def swirl(span, U):
     P = min(0.5 * RHO_A * U ** 2 * S * 0.1 * U / 0.8, rated)
     Q = P / (rpm * 2 * np.pi / 60)
     return R, 2 * Q / (np.pi * RHO_A * U * R ** 4)
+
+
+def agdisp_prop(span, U):
+    """MOD 6.0 Eqs. 30 and 33: slipstream speed excess and tip swirl, C_D 0.1, efficiency 0.8"""
+    S, R, rpm, _ = AIRCRAFT[span]
+    dU = 0.5 * U * (-1 + np.sqrt(1 + 0.1 * S / (np.pi * R ** 2)))
+    return R, dU, U ** 3 * 0.1 * S / (np.pi * 0.8 * (rpm * 2 * np.pi / 60) * R ** 3 * (U + dU))
+
+
+SECOND = [v for v in VARIANTS if v.startswith('AGDISP')]
 
 
 def job(kind, study, var, kw):
@@ -47,17 +59,28 @@ def job(kind, study, var, kw):
             extra['prop'] = dict(R=R, omega=om, z_off=0.0, tau=v['prop'])
         if v.get('wturb'):
             extra['turb_frac'] = v['wturb']
-        return Wake(span, mass, U, **k, **extra)
+        if v.get('swirl'):
+            R, dU, vt = agdisp_prop(round(span, 2), U)
+            extra['prop'] = dict(R=R, v_tip=vt, z_off=0.0)
+        w = Wake(span, mass, U, **k, **extra)
+        if v.get('jet'):
+            R, dU, vt = agdisp_prop(round(span, 2), U)
+            w.jet = dict(R=R, dU=dU)
+        return w
     TA.Wake = TB.Wake = make
     if v.get('abl'):
         kw = dict(kw, abl=ABL[study])
+    if v.get('agd'):
+        kw = dict(kw, abl=dict(ABL[study], model='agdisp'))
     return (TA.one if kind == 'a' else TB.one)(**kw)
 
 
 def main():
     jobs, keys = [], []
     cols = D['replicates_columns']; reps = [dict(zip(cols, r)) for r in D['replicates'] if r[cols.index('rep')] in D['valid_replicates']]
-    for var in VARIANTS:
+    first = json.load(open(WR / 'chap24f_results.json'))['variants'] if '--second' in sys.argv else {}
+    todo = SECOND if '--second' in sys.argv else [v for v in VARIANTS if v not in SECOND]
+    for var in todo:
         for r in reps:
             keys.append((var, 'fritz', r['treatment'], r['rep']))
             jobs.append(dict(kind='a', study='fritz', var=var, kw=dict(treatment=r['treatment'], wind_speed=r['wind_m_s'], angle_deg=r['angle_off_ideal_deg'],
@@ -69,6 +92,10 @@ def main():
     res = dict(zip(keys, run_cases(job, jobs, progress=lambda i, n: print(f'  {i}/{n}', flush=True) if i % 10 == 0 else None)))
     out = dict(plan='water_release/chap24f_plan.json', swirl_rad_s={str(s): swirl(s, u)[1] for s, u in ((15.57, TA.U), (12.70, 48.0), (14.48, TB.B['speed_m_s']))}, variants={})
     for var in VARIANTS:
+        if var not in todo:
+            if var in first:
+                out['variants'][var] = first[var]
+            continue
         e = {}
         for k in ('downwind', 'tower'):
             vals = [TA.reduction(res[(var, 'fritz', 'reference', i)][k], res[(var, 'fritz', 'DRT', i)][k]) for i in D['valid_replicates']]
@@ -96,20 +123,20 @@ def main():
                            sdtf_control_pct=7.5, thrush_ratio_20_0=0.35, thrush_ratio_50_0=0.043, thrush_peak_m=5.0, thrush_tower_2_over_5=37.24 / 47.35, thrush_tower_10_over_5=31.4 / 47.35)
     json.dump(out, open(WR / 'chap24f_results.json', 'w'), indent=1)
 
-    names = list(VARIANTS); V = out['variants']; M = out['measured']
+    names = [n for n in VARIANTS if n in out['variants']]; V = out['variants']; M = out['measured']
     panels = [('fritz_reduction_downwind', 'Fritz: reduction downwind (%)', (25.8, 87.8)), ('sdtf_high_over_low', 'Task Force: high / low release', (1.67, 3.75)),
               ('sdtf_control_pct', 'Task Force: control at 23 m (% of rate)', (3.75, 15)), ('thrush_r', 'Thrush: profile correlation', (0.8, 1.0)),
               ('thrush_ratio_20_0', 'Thrush: 20 m / edge', (0.175, 0.70)), ('thrush_tower_10_over_5', 'Thrush tower: 10 m / 5 m (no pass mark)', None)]
     fig, axs = plt.subplots(2, 3, figsize=(17, 9))
     for ax, (k, title, band) in zip(axs.ravel(), panels):
         vals = [V[n][k] or 0 for n in names]
-        ax.barh(range(len(names)), vals, color=['tab:gray'] + ['tab:blue'] * 3 + ['tab:orange'] * 4)
+        ax.barh(range(len(names)), vals, color=['tab:gray' if n == 'baseline' else 'tab:green' if n in SECOND else 'tab:orange' if n[:4] in ('prop', 'wake') else 'tab:blue' for n in names])
         if band:
             ax.axvspan(band[0], band[1], color='tab:green', alpha=.15)
         if k in M:
             ax.axvline(M[k], color='k', ls='--')
         ax.set_yticks(range(len(names))); ax.set_yticklabels(names, fontsize=8); ax.invert_yaxis(); ax.set_title(title, fontsize=10); ax.grid(alpha=.3, axis='x')
-    fig.suptitle('Chapter 24f: one wake term at a time (green: pass band; dashed: measured or stated; blue: documented constants; orange: exploratory brackets)')
+    fig.suptitle('Chapter 24f: one wake term at a time (green: pass band; dashed: measured or stated; blue: documented constants; dark green: AGDISP turbulence closure; orange: exploratory brackets)')
     fig.tight_layout(); fig.savefig(WR / 'chap24f_retest.png', dpi=110)
 
 

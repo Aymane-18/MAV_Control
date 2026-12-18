@@ -38,7 +38,15 @@
  },
  "runs": {
   "each_variant": "Fritz valid replicates 2, 3, 4 with both nozzles (6 runs); Task Force control low, fine low, control high (3 runs); Thrush base case with a 50 m tower (1 run)",
-  "variants": ["decay", "wind_profile", "decay + wind_profile", "propeller 1 s", "propeller 5 s", "wake_turbulence 0.1", "wake_turbulence 0.3"],
+  "variants": [
+   "decay",
+   "wind_profile",
+   "decay + wind_profile",
+   "propeller 1 s",
+   "propeller 5 s",
+   "wake_turbulence 0.1",
+   "wake_turbulence 0.3"
+  ],
   "baseline": "the same ten runs at the baseline, repeated here so that the Thrush tower exists for it too"
  },
  "pass_marks": "unchanged: Fritz reductions 25.8-87.8 % downwind and 57.6-94.6 % at the tower; Task Force fine/control 1.33-3.0, high/low 1.67-3.75, control at 23 m 3.75-15 % of rate; Thrush correlation at least 0.8 and 20 m / edge 0.175-0.70",
@@ -48,5 +56,27 @@
   "hewitt_fig5": "left for the write-up: the digitised release-height figure has no usable distances (its own notes say so), so only the direction of the height effect is compared"
  },
  "adoption_rule": "A literature-fixed term goes into the central configuration if it does not turn a passing criterion into a failing one. An exploratory term is never adopted here; if a bracket moves the failing criteria into band, that is reported as a pointer to what should be measured or sourced, nothing more.",
- "expectation_recorded_beforehand": "A check of the wake's velocity field shows the vortex pair in ground effect already loses most of its influence near the swath within about 10 s because it spreads apart; a decay with an e-folding time of about 14 s is therefore expected to change little."
+ "expectation_recorded_beforehand": "A check of the wake's velocity field shows the vortex pair in ground effect already loses most of its influence near the swath within about 10 s because it spreads apart; a decay with an e-folding time of about 14 s is therefore expected to change little.",
+ "second_part": {
+  "written": "after the first part's results, before any run of this part",
+  "why": "The first part had to bracket the propeller and wake-turbulence terms because no constants were in hand. The AGDISP mathematical manual (USDA Forest Service, AGDISP MOD 6.0), the Program WIND vortex-decay study (MTDC 89-30) and the AGDISP 8.29 source have since been obtained. This part replaces the two exploratory brackets by the documented formulation. The brackets stay in the record as exploratory.",
+  "turbulence_closure": {
+   "level": "q2 = ambient + propeller jet; each velocity component has variance q2/3 (MOD 6.0 Eqs. 12-13)",
+   "ambient": "q2 = 0.845 [V(z_r) / ln(z_r/z0)]^2, with the log wind profile V(z) = V(z_r) ln(z/z0)/ln(z_r/z0) (Eqs. 38-39). Measurement heights and roughness as in the first part.",
+   "propeller_jet": "q2 = 0.2034 u_axial^2 (Eq. 27); u_axial = 11.785 R dU / x / (1 + (15.174 r/x)^2/4)^2; dU/U = (-1 + sqrt(1 + C_D S/(pi R^2)))/2 with C_D = 0.1 (Eqs. 23-32 and Agbkg.for); x = 11.785 R + U t (virtual origin such that the jet starts at the propeller radius and speed; inferred, the manual says only 'corrected for the virtual origin')",
+   "eddy_scale": "Lambda = min(0.65 z, 0.6 r), r the distance to the nearer vortex (manual p. 2-8; the vortex limit is from the 8.29 code)",
+   "time_scale": "tau_t = Lambda / (V_rel + 0.375 q) (Eq. 15). AGDISP carries a variance about a mean path; here each drop does a random walk, with an Ornstein-Uhlenbeck fluctuation of variance q2/3 and time scale tau_t/2, which gives the same long-time spread as Eqs. 3-5 and 12-14",
+   "no_vortex_turbulence": "AGDISP 8.29 has no turbulence source from the vortices themselves; they only shorten the eddy scale. None is added here."
+  },
+  "swirl": "Eq. 33: tip swirl V_tip = U^3 C_D S / (pi eta Omega R^3 (U + dU)), efficiency 0.8, solid-body rotation out to a disc of radius x/11.785 that widens with the jet, tip speed falling as the square of that radius (Ageqn.for). This replaces the 1 s / 5 s bracket.",
+  "decay": "unchanged: 0.56 m/s over the wing semispan (the form Program WIND fitted: mean 0.56, standard deviation 0.32 m/s over 132 runs, three of the five aircraft helicopters). The 8.29 code divides by the current half-separation of the pair instead; not used.",
+  "own_assumptions": "the jet and swirl axis is on the centreline at the boom height, carried sideways by the crosswind and down by the vortex pair; aircraft data as in the first part (Ag Husky and Thrush values from memory)",
+  "variants": [
+   "decay + AGDISP ambient",
+   "decay + AGDISP ambient + propeller jet",
+   "decay + AGDISP ambient + propeller jet + swirl"
+  ],
+  "runs": "the same ten runs per variant",
+  "adoption_rule": "the first part's rule, applied to the fullest variant that loses no criterion that 'decay' alone passes. If adopted it becomes the model that 24g and 24h are run with, once, without further change."
+ }
 }
