@@ -55,7 +55,7 @@ def spray_mixed(nozzle_y, orifice, spectra, flow_m3s, shares=None, n_drops=20000
                          flow_m3s=flow_m3s * share, n_drops=max(2000, int(round(n_drops * share))), seed=seed + j, **kw)
     cat = lambda key: np.concatenate([parts[o][key] for o in parts])
     applied = sum(p['applied_m3'] for p in parts.values())
-    return dict(x=cat('x'), y=cat('y'), w=cat('w'), w_tracer=cat('w_tracer'), d_land=cat('d_land'),
+    return dict(x=cat('x'), y=cat('y'), w=cat('w'), w_tracer=cat('w_tracer'), d_land=cat('d_land'), x_release=cat('x_release'),
                 group=np.concatenate([np.full(len(parts[o]['x']), o) for o in parts]),
                 applied_m3=applied, shares=shares, groups=parts,
                 fate={k: float(sum(parts[o]['fate'][k] * parts[o]['applied_m3'] for o in parts) / applied) for k in ('landed', 'left_downwind', 'still_airborne')})

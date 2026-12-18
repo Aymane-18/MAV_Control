@@ -1,0 +1,31 @@
+{
+ "title": "Chapter 27: a variable-rate pass, from the flight to the deposit",
+ "written": "after chapter 26, before any run of this chapter. The data files had been read and their layout was known; no fit or simulation had been run. Hand estimates made while designing the checks are stated under each check.",
+ "what_is_new": "water_release/variable_rate.py: a point-mass flight along the track, position fixes at a fixed rate with a latency, a controller that looks ahead by a lead time and commands flow = rate x swath x ground speed, a boom flow that follows with a delay and a first-order lag, and the deposit along the track through a throw distribution taken from the spray model.",
+ "model": "spray: physics_config as at the end of chapter 24, with the mixed boom of chapter 25. Nothing in it is changed. New parameters of this chapter: the flow delay and time constant (fitted in A on one trace), and one system delay (fitted in C2 on one day's passes).",
+ "data": "water_release/agri/thomson_at402b_variable_rate.json. It holds flow against time for two passes, integrals for six passes, the position of spray onset for fifteen passes, and zone integrals from a later test. It holds nothing about the flight (no trajectory, attitude, height or wind speed) and no deposit amounts.",
+ "what_cannot_be_tested": "the flight model, and the amount laid on the ground. The flight enters the published tests only as a constant ground speed. The roadmap called this chapter flight-dynamics-coupled prediction; the coupling is built and exercised, but only the controller, the flow and the onset position are compared with measurements.",
+ "checks": {
+  "A_flow_response": "fit the delay and time constant on the Figure 6 trace; predict the Figure 7 trace from its logged command. Pass: RMS error over the samples with a non-zero command no more than 10 % of the mean command, and the ratio of the areas (actual over command) within 2 percentage points of the ratio in the digitised trace.",
+  "B_rate_timing": "six passes: commanded area against prescribed area. Model: 5 Hz fixes with a random phase, nothing else. Pass: modelled mean absolute timing error within a factor of two of the published 3.50 %. The mean signed error (published -3.04 %) and the range (-9.1 to 1.4 %) are reported beside it.",
+  "C1_onset_without_calibration": "where spray first shows on cards 2 m apart, with the quoted receiver latency for each direction (7.9 m north-south, -4.5 m east-west), the lag of A, the lead of 0.5 s and the model's throw. Pass: the modelled mean signed error within 6.4 m (half the distance flown between fixes) of the measured mean in both directions (-3.8 m east-west, -2.8 m north-south).",
+  "C2_onset_after_one_calibration": "fit one system delay so that the modelled mean matches the east-west passes (56 L/ha); predict the north-south passes (28 L/ha, another day) with it. Pass: within 6.4 m of -2.8 m. The spread is reported beside it, not as a pass mark, because it can be worked out beforehand: fixes 12.8 m apart give a standard deviation of 3.7 m, against about 7 and 5 m measured.",
+  "D_zones_2008": "the 'before' zone means of the later test: the lag of A applied to a command rebuilt from the required areas, zone by zone error against the published error. Pass: the sign agrees in at least 6 of 8 zones and the mean absolute difference is no more than 4 percentage points. This check is not blind: a hand estimate with a time constant of 0.1 s was made while designing it and gave the right pattern."
+ },
+ "setup": {
+  "aircraft": "span 15.54 m, 3600 kg (from memory), boom 75 % of span (not given), 57 nozzles in the repeating pattern 0.125, 0.125, 0.078",
+  "spray": "spectra of the two CP-09 orifices as measured by Butts et al. (2022) for another aircraft (chapter 25); flow shares from the orifice areas; boom pressure from the flow through the total orifice area with a discharge coefficient of 0.8 (73 kPa at 28 L/ha, 293 kPa at 56 L/ha); the change of drop size with pressure is ignored",
+  "conditions_assumed": "release height 3 m, crosswind 3 m/s, no wind along the track, 25 C, 50 % RH. North-south ground speed taken as 64 m/s.",
+  "onset": "first card at which the deposit, averaged over one swath across the track, reaches 10 % of the full rate",
+  "sensitivities": "height 2 and 4.6 m; crosswind 1 and 5 m/s; onset threshold 2 % and 50 %; zero receiver latency"
+ },
+ "what_if_runs": "not compared with data, using the delay of C2: the four-zone pass with fixes at 5, 10 and 20 Hz and with dead reckoning between fixes; lead times from 0.3 to 0.7 s; zones of 40, 81 and 162 m; a pass that flies into a 5 m/s headwind or tailwind part way along, with the flow following ground speed and with the flow held; wind along the track of 3 m/s either way in the throw.",
+ "expectation_recorded_beforehand": {
+  "A": "passes; the misfit is largest at the start of the pass, where the paper says the two traces differ (pump starting from rest)",
+  "B": "fails low: fixes at 5 Hz alone give about 1 to 2 %, and cannot give a mean of -3 %",
+  "C1": "fails: the model starts the spray 10 to 25 m before the boundary. The known pieces (fix interval, quoted latency, flow lag, throw) do not add up to the 0.5 s lead the authors found necessary",
+  "C2": "passes, and says little: the two days differ by 1 m",
+  "D": "passes"
+ },
+ "deliverables": "module and its tests, this validation, an interactive demo, a video, and a report (water_release/chap27_report.md)"
+}

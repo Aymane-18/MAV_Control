@@ -1,0 +1,476 @@
+{
+ "source": "Thomson, Smith and Hanks (2009), Transactions of the ASABE 52(3), 715-722; and Thomson, Huang, Hanks, Martin and Smith (2010), Computers and Electronics in Agriculture 73, 99-104. Transcribed from the numerical extracts and notes supplied with the papers.",
+ "what_is_missing": "no raw 10 Hz records, no trajectories, no attitude, no height, no wind speeds, no deposit amounts. The flight itself cannot be checked against these data.",
+ "system": {
+  "aircraft": "Air Tractor 402B",
+  "guidance": "Satloc M3, WAAS, position at 5 Hz",
+  "controller": "AutoCal II driving a hydraulic spray pump",
+  "lead_s": 0.5,
+  "nozzles": "57 CP-09: 19 with 0.078 in orifice, 38 with 0.125 in",
+  "flowmeter_Hz": 10,
+  "zone_length_m": 81,
+  "swath_m_derived": 18.3,
+  "swath_note": "from the captions: 28 L/ha at 67.9 m/s is 209 L/min"
+ },
+ "gps_latency_quoted": {
+  "note": "Smith and Thomson (2005), quoted in the 2009 paper, same receiver: dynamic position latency along the track",
+  "north_south_m": 7.9,
+  "east_west_m": -4.5,
+  "sign_assumed": "positive = the logged position is behind the aircraft"
+ },
+ "boundary_passes": {
+  "note": "where water-sensitive cards 2 m apart first showed spray, read from the bar labels of Figures 4 and 5. Error = boundary minus onset in the direction of travel as the paper signs it: negative = spray began after the boundary.",
+  "east_west": {
+   "date": "2005-10-13",
+   "rate_L_ha": 56,
+   "ground_speed_m_s": 63.9,
+   "wind": "from N-NE, speed not given",
+   "errors_m": [
+    -8,
+    -4,
+    -2,
+    0,
+    0,
+    2,
+    4,
+    -18,
+    0,
+    -12
+   ]
+  },
+  "north_south": {
+   "date": "2005-10-26",
+   "rate_L_ha": 28,
+   "ground_speed_m_s": null,
+   "wind": "from the east, speed not given",
+   "errors_m": [
+    6,
+    -8,
+    -2,
+    -4,
+    -6
+   ]
+  }
+ },
+ "flow_passes": {
+  "note": "Tables 1 and 2: areas under flow against time, (L/min) x s, six passes in alternating directions over 28, 47, 56, 37 L/ha",
+  "measured": [
+   1517,
+   1373,
+   1458,
+   1402,
+   1480,
+   1481
+  ],
+  "commanded": [
+   1506,
+   1349,
+   1429,
+   1416,
+   1472,
+   1474
+  ],
+  "prescribed": [
+   1485,
+   1485,
+   1490,
+   1483,
+   1490,
+   1485
+  ],
+  "controller_error_pct": [
+   0.7,
+   1.8,
+   2.1,
+   -1.0,
+   0.5,
+   0.4
+  ],
+  "timing_error_pct": [
+   1.4,
+   -9.1,
+   -4.1,
+   -4.5,
+   -1.2,
+   -0.7
+  ],
+  "published_means": {
+   "controller_abs": 1.08,
+   "controller": 0.75,
+   "timing_abs": 3.5,
+   "timing": -3.04
+  }
+ },
+ "flow_profiles": {
+  "note": "Figures 6 and 7, digitised from the vector lines; one point every 0.1 s; approximate",
+  "fig6": {
+   "direction": "south_to_north",
+   "ground_speed_m_s": 67.9,
+   "rates_L_ha": [
+    28,
+    47,
+    56,
+    37
+   ],
+   "command_L_min": [
+    0,
+    0,
+    0,
+    0,
+    207.8,
+    207.8,
+    207.8,
+    207.8,
+    207.8,
+    207.8,
+    207.8,
+    207.8,
+    207.8,
+    207.8,
+    207.8,
+    346.6,
+    346.6,
+    346.6,
+    346.6,
+    346.6,
+    346.6,
+    346.6,
+    346.6,
+    346.6,
+    346.6,
+    346.6,
+    346.6,
+    346.6,
+    346.6,
+    409.5,
+    409.5,
+    409.5,
+    409.5,
+    409.5,
+    409.5,
+    409.5,
+    409.5,
+    409.5,
+    409.5,
+    274.1,
+    274.1,
+    274.1,
+    274.1,
+    274.1,
+    274.1,
+    274.1,
+    274.1,
+    274.1,
+    274.1,
+    274.1,
+    274.1,
+    274.1,
+    274.1,
+    0,
+    0,
+    0,
+    0
+   ],
+   "actual_L_min": [
+    0,
+    0,
+    0,
+    0,
+    123.3,
+    157.8,
+    188.8,
+    201.7,
+    201.7,
+    198.3,
+    201.7,
+    198.3,
+    201.7,
+    207.8,
+    207.8,
+    217.2,
+    331.0,
+    331.0,
+    331.0,
+    352.6,
+    362.1,
+    371.6,
+    371.6,
+    371.6,
+    362.1,
+    352.6,
+    352.6,
+    346.6,
+    346.6,
+    390.5,
+    400.0,
+    400.0,
+    400.0,
+    409.5,
+    409.5,
+    409.5,
+    409.5,
+    390.5,
+    400.0,
+    352.6,
+    289.7,
+    289.7,
+    289.7,
+    277.6,
+    274.1,
+    268.1,
+    274.1,
+    277.6,
+    277.6,
+    277.6,
+    283.6,
+    283.6,
+    277.6,
+    249.1,
+    0,
+    0,
+    0
+   ]
+  },
+  "fig7": {
+   "direction": "north_to_south",
+   "ground_speed_m_s": 64.3,
+   "rates_L_ha": [
+    37,
+    56,
+    47,
+    28
+   ],
+   "command_L_min": [
+    0,
+    0,
+    0,
+    0,
+    261.8,
+    261.8,
+    261.8,
+    261.8,
+    261.8,
+    261.8,
+    261.8,
+    261.8,
+    261.8,
+    261.8,
+    394.8,
+    394.8,
+    394.8,
+    394.8,
+    394.8,
+    394.8,
+    394.8,
+    394.8,
+    394.8,
+    394.8,
+    327.0,
+    327.0,
+    327.0,
+    327.0,
+    327.0,
+    327.0,
+    327.0,
+    327.0,
+    327.0,
+    327.0,
+    327.0,
+    327.0,
+    327.0,
+    327.0,
+    197.4,
+    197.4,
+    197.4,
+    197.4,
+    197.4,
+    197.4,
+    197.4,
+    197.4,
+    197.4,
+    197.4,
+    197.4,
+    197.4,
+    0,
+    0,
+    0,
+    0,
+    0
+   ],
+   "actual_L_min": [
+    0,
+    0,
+    0,
+    0,
+    215.8,
+    255.9,
+    259.3,
+    281.0,
+    296.1,
+    283.6,
+    290.2,
+    283.6,
+    281.0,
+    274.3,
+    330.4,
+    391.4,
+    391.4,
+    391.4,
+    400.7,
+    400.7,
+    400.7,
+    400.7,
+    391.4,
+    391.4,
+    354.6,
+    330.4,
+    339.6,
+    330.4,
+    327.0,
+    327.0,
+    327.0,
+    327.0,
+    317.8,
+    317.8,
+    317.8,
+    311.2,
+    317.8,
+    311.2,
+    268.5,
+    209.9,
+    203.3,
+    206.6,
+    203.3,
+    197.4,
+    188.2,
+    182.3,
+    182.3,
+    182.3,
+    188.2,
+    188.2,
+    173.1,
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "zones_2010": {
+  "note": "18 August 2008, each number a mean of three runs; (L/min) x s per zone; 'before' and 'after' a change to the controller. Zone order taken as the order of travel; the durations that follow from the required areas then add up to the length of the pass.",
+  "before": {
+   "south_to_north": {
+    "rates_L_ha": [
+     28,
+     47,
+     56,
+     37
+    ],
+    "measured": [
+     158,
+     522,
+     449,
+     360
+    ],
+    "required": [
+     190,
+     527,
+     463,
+     337
+    ],
+    "error_pct": [
+     -16.7,
+     -0.9,
+     -3.1,
+     6.7
+    ]
+   },
+   "north_to_south": {
+    "rates_L_ha": [
+     37,
+     56,
+     47,
+     28
+    ],
+    "measured": [
+     311,
+     515,
+     346,
+     289
+    ],
+    "required": [
+     339,
+     554,
+     343,
+     274
+    ],
+    "error_pct": [
+     -8.4,
+     -7.2,
+     0.9,
+     5.6
+    ]
+   }
+  },
+  "after": {
+   "south_to_north": {
+    "rates_L_ha": [
+     28,
+     47,
+     56,
+     37
+    ],
+    "measured": [
+     164,
+     325,
+     439,
+     355
+    ],
+    "required": [
+     160,
+     332,
+     439,
+     346
+    ],
+    "error_pct": [
+     2.5,
+     -2.2,
+     0.0,
+     2.5
+    ]
+   },
+   "north_to_south": {
+    "rates_L_ha": [
+     37,
+     56,
+     47,
+     28
+    ],
+    "measured": [
+     245,
+     517,
+     393,
+     254
+    ],
+    "required": [
+     277,
+     553,
+     385,
+     228
+    ],
+    "error_pct": [
+     -11.6,
+     -6.6,
+     2.0,
+     11.4
+    ]
+   }
+  },
+  "published_mean_abs_error_pct": {
+   "sn_before": 6.9,
+   "sn_after": 1.8,
+   "ns_before": 5.5,
+   "ns_after": 7.9
+  }
+ }
+}

@@ -132,6 +132,7 @@ def spray(U, height_m, n_nozzles=40, span_m=14.0, P_pa=2.0e5, orifice_m=1.9e-3, 
                 spectrum=DEFAULT_SPECTRUM if spectrum is None else spectrum, frames=frames,
                 span_m=span_m, height_m=height_m, U=U, n_total=n, per_step=per_step,
                 dt_release=dt_release, t_release=t_rel, crossing=crossing,
+                x_release=x[keep],                    # where along the track each landed drop left the boom (m)
                 w_tracer=w_start[keep], w_start=w_start,
                 d_land=2 * r[keep],                   # diameter of each landed drop (m)
                 # where the tracer went, as shares of what was sprayed (they sum to 1)
