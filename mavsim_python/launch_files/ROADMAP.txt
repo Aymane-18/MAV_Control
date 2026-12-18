@@ -101,6 +101,15 @@ Next
     ratio 0.68 against 0.625. The result depends on the assumed setup as
     much as on the aircraft. Report: water_release/chap26_report.md.
 
+27  Variable-rate pass, from the flight to the deposit (done)
+    Flight, position fixes, look-ahead controller, boom flow and the throw
+    of the spray, chained (water_release/variable_rate.py). Against the Air
+    Tractor 402B trials of Thomson et al.: three of five checks not met
+    (flow lag on the pass held back, timing from 5 Hz fixes alone, spray
+    onset with nothing fitted); 0.41 s of delay between position and
+    command is fitted, not explained. No measurements exist for the flight
+    or for the amount on the ground. Report: water_release/chap27_report.md.
+
 Held over
 ---------
 --  Multi-aircraft firefighting mission: several aircraft coordinating drops

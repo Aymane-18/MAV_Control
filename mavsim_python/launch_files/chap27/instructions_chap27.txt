@@ -1,0 +1,33 @@
+What it is
+  One variable-rate spray pass, from the flight to the deposit
+  (water_release/variable_rate.py): a point-mass flight, position fixes, a
+  controller that looks ahead by a lead time, the boom flow that follows,
+  and the spray's throw along the track. Tested on the Air Tractor 402B
+  trials of Thomson et al. (2009, 2010). The spray model is the one fixed
+  at the end of chapter 24; nothing in it was changed.
+
+Run the demo
+  python3 launch_files/chap27/mavsim_chap27.py
+  Needs water_release/chap27_results.json. Sliders for airspeed, zone
+  length, lead time, fixes per second and a wind change; everything
+  responds at once. Shows ground speed and height, commanded and actual
+  flow, and the prescription against what reaches the ground.
+
+Run the validation (about 4 minutes on 4 cores)
+  python3 tools/test_variable_rate.py
+  Plan, frozen beforehand: water_release/chap27_plan.json
+  Writes water_release/chap27_results.json and chap27_variable_rate.png.
+  Five checks. Not met: the flow lag on the pass held back (12.9 % against
+  10 %); rate-change timing from 5 Hz fixes alone (0.9 % against 3.5 %);
+  spray onset with nothing fitted (15 to 27 m early). Met: onset on the
+  second day after fitting one delay on the first; the zone-by-zone
+  pattern of the 2008 test. The flight and the amount on the ground have
+  no measurements to compare with.
+
+Record the video
+  xvfb-run -a python3 launch_files/chap27/record_chap27_video.py out.mp4
+  Needs water_release/chap27_results.json. The result is
+  chap27_variable_rate.mp4 at the top of the repository.
+
+Report
+  water_release/chap27_report.md
