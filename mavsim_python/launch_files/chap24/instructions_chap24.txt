@@ -145,3 +145,9 @@ Eighth step, 24h (python3 tools/test_agdisp_cases.py, about 20 minutes)
   agree (pass, pass). AT-802: downwind deposition 2.6-3.6 times AGDISP's
   and the boom-length effect a quarter of AGDISP's (fail, fail).
   Figure water_release/chap24h_agdisp.png.
+
+Ninth step, 24i (python3 tools/diagnose_crosswind.py, about 30 minutes)
+  Diagnostic on the two AT-802 cases: no wake, wake not carried by the
+  wind, log wind profile (bare ground and canopy roughness), AGDISP
+  ambient. Plan in water_release/chap24i_plan.json. No variant closes the
+  gap to AGDISP; nothing adopted. Figure water_release/chap24i_crosswind.png.

@@ -881,3 +881,66 @@ What the model can be used for: the effect of droplet size on near-swath
 deposit and drift, in light to moderate wind, within about 20 m of the
 swath. What it cannot yet do: far-field deposit, the effect of release
 height, the effect of boom length in a crosswind.
+
+# 24i: crosswind diagnostic on the AT-802 cases
+
+Plan frozen in `chap24i_plan.json` before the runs. Diagnostic only;
+nothing is adopted. Question: which part of the model's handling of the
+crosswind accounts for the gap to AGDISP found in 24h? Seven variants on
+the two AT-802 cases, primary spectrum, `tools/diagnose_crosswind.py`;
+results `chap24i_results.json`, figure `chap24i_crosswind.png`.
+
+One correction before any result was read: the first launch was stopped
+because a turbulence level of exactly zero divides by zero in the
+wind-profile branch; the profile-only variants use a negligible level
+instead (recorded in the plan).
+
+| variant | boom 75 %: block / downwind / airborne | boom 65 %: block / downwind / airborne | fall in downwind, 75 to 65 % | median landing point, boom 75 % |
+|---|---|---|---|---|
+| AGDISP 8.28 | 83.0 / 16.0 / 1.01 | 88.3 / 10.8 / 0.91 | 32.6 % | - |
+| baseline (24h model) | 56.1 / 42.3 / 1.56 | 59.9 / 38.8 / 1.31 | 8.5 % | 10.1 m downwind |
+| no wake | 36.3 / 61.6 / 2.06 | 36.8 / 61.1 / 2.06 | 0.8 % | 13.8 m |
+| wake not carried sideways | 46.1 / 52.0 / 1.95 | 45.9 / 52.1 / 1.93 | -0.3 % | 12.3 m |
+| log profile, bare ground | 58.8 / 39.3 / 1.91 | 62.4 / 36.1 / 1.52 | 8.2 % | 9.6 m |
+| log profile, canopy roughness | 60.7 / 37.8 / 1.55 | 64.1 / 34.8 / 1.16 | 8.0 % | 9.4 m |
+| canopy roughness + wake not carried | 47.7 / 50.6 / 1.68 | 47.6 / 50.7 / 1.69 | -0.2 % | 11.8 m |
+| AGDISP ambient as in 24f | 57.0 / 39.2 / 3.78 | 60.4 / 36.4 / 3.23 | 7.2 % | 9.7 m |
+
+## Reading
+
+- **No variant accounts for the gap** (the rule: both 24h pass marks met).
+  The best, the log profile with canopy roughness, moves downwind
+  deposition from 42.3 to 37.8 % against AGDISP's 16.0 %.
+- **The crosswind handling is not the cause.** Neither candidate named at
+  the end of 24h explains it: the wind profile changes the result by a
+  few points, and leaving the vortex pair under the flight line makes it
+  worse, not better.
+- **What the numbers show instead.** The block edge is 11.4 m downwind of
+  the flight line, and the model's median landing point is 10 m downwind:
+  the whole swath is displaced by about its own half-width. Without any
+  wake the displacement is 13.8 m, close to the 10 m or so a 300 um drop
+  travels while falling 4 m at its own settling speed in this wind. The
+  model's wake therefore shortens the fall only a little (13.8 to 10.1 m).
+  For AGDISP to keep 83 % in the block its spray must reach the ground in
+  roughly half the time. The difference between the two models on this
+  case is in how fast the wake carries spray down, not in the wind.
+- **The boom effect comes from the carried wake.** It is 8 % with the wake
+  carried by the wind and zero without a wake or with the wake held in
+  place: the outer nozzles matter only because the downwind vortex takes
+  their spray.
+- Expectations recorded beforehand: right that no wake is worse and that
+  the bare profile changes little; wrong that holding the wake in place
+  would help (it hurts) and that canopy roughness would be a clear
+  improvement (it is small).
+
+## What follows from it
+
+- This is a model-to-model difference on one published case with three
+  assumed inputs (spectrum, aircraft mass, canopy). It does not show which
+  model is right. The field data seen so far do not side with a stronger
+  downwash in general: runs without any wake fitted two datasets better in
+  24e.
+- The downwash question can be put to measurements in chapter 25: Butts et
+  al. (2022) give field deposit and an AGDISP 8.29 curve at the same nine
+  stations for an AT-802A in a 3.6 m/s crosswind.
+- No change to the model.

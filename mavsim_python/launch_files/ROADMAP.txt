@@ -66,6 +66,8 @@ Next
     nozzle comparison in a light crosswind, disagreement on two AT-802
     boom cases in a 3.6 m/s crosswind (2.6-3.6 times AGDISP's downwind
     deposition, a much smaller effect of shortening the boom).
+    A diagnostic (24i) showed the wind handling is not the cause: the two
+    models differ in how fast the wake carries spray to the ground.
     Not attempted: multirotor drones, which need a rotor-downwash model.
     Why here: chapters 22 and 23 leave one thing unresolved, the fine-droplet
     fraction, and agriculture is where that fraction is actually measured.
