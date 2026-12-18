@@ -1,0 +1,25 @@
+{
+ "note": "Published summaries of pattern tests. No pass-by-collector data are included in any of them.",
+ "antuniassi2022": {
+  "source": "Antuniassi et al. (2022), Avaliacao da faixa de deposicao em funcao do volume de calda aplicada por aeronaves agricolas, Revista AvAg: 125 setups on 62 aircraft in Brazil, June 2020 to March 2021",
+  "method": "46 m collector line across the track, passes flown into the wind, effective swath at an overlap coefficient of variation of at most 20 %",
+  "columns": ["aircraft", "span_m", "configurations", "mean_swath_all_rates_m", "mean_swath_up_to_10_L_ha_m"],
+  "aircraft": [
+   ["Cessna AG-188", 12.7, 22, 17.7, 19.3],
+   ["Embraer Ipanema 202", 11.07, 41, 18.6, 19.8],
+   ["Embraer Ipanema 203", 13.3, 13, 21.6, 21.9],
+   ["Air Tractor AT-402A", 15.54, 11, 26.9, 29.3],
+   ["Air Tractor AT-502B", 15.85, 38, 27.9, 30.2]
+  ],
+  "not_given": "nozzles, drop sizes, boom lengths, heights, speeds and weather of the individual setups"
+ },
+ "illinois2019": {
+  "source": "Illinois Pesticide Review newsletter, November/December 2019: one Air Tractor 802A example with straight-stream nozzles at 0 degrees",
+  "pairs": [{"boom_pct_wingspan": 75, "effective_swath_ft": 80}, {"boom_pct_wingspan": 50, "effective_swath_ft": 50}],
+  "not_given": "weather, height, speed, the CV limit used, uncertainty"
+ },
+ "not_used": {
+  "huang_thomson_2020": "AT-402B water-sensitive-paper means at seven stations for nine nozzle settings. Not used as a test: the cards give stain coverage, not deposit; the nine orifice sizes are named only small, medium and large; and the wind direction as printed (from 328 degrees) would be a tailwind for a pass the text describes as into the wind, so the side the pattern should shift to cannot be fixed without looking at the data.",
+  "thomson_2014": "AT-402B canopy study: card coverage at three heights, pooled over runs with no wind record per run. Coverage is not deposit."
+ }
+}

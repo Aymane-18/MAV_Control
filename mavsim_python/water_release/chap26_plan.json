@@ -1,0 +1,23 @@
+{
+ "title": "Chapter 26: calibrating the simulated aircraft with a pattern test",
+ "written": "after chapter 25, before any run of this chapter",
+ "what_is_new": "water_release/swath.py: the single-pass pattern across the track, its overlap at a trial lane spacing flown racetrack or back-and-forth, the coefficient of variation of the sum, and the effective swath (the widest spacing whose CV is within a limit).",
+ "model": "physics_config as at the end of chapter 24. Run once. Nothing is changed afterwards on the strength of these results.",
+ "data": "water_release/agri/swath_calibration.json. Both sources are summaries: the Brazilian survey gives one mean effective swath per aircraft type over many unknown setups, the Illinois note gives one pair of numbers without conditions. They can show whether the model's effective swath is of the right size and scales the right way; they cannot validate a particular setup.",
+ "checks": {
+  "A_algorithm": "exact cases: a top-hat pattern of width W has CV 0 at spacing W; a triangle of base 2W has CV 0 at spacing W; a Gaussian of standard deviation s at spacing L has CV sqrt(2) exp(-2 pi^2 s^2 / L^2) to within 2 % for L up to 4 s; a one-sided pattern gives a different CV flown back-and-forth than racetrack. Pass: all four.",
+  "B_survey": "the five aircraft types of the Brazilian survey, each simulated with one generic setup, effective swath at CV 20 % against the survey mean over all rates. Pass: at least 4 of 5 within 25 % of the survey mean. Also reported: the ratio of swath to wing span (survey 1.39 to 1.76) and the rank correlation across the five.",
+  "C_boom": "the Illinois AT-802A pair: boom 75 % of span gave 80 ft (24.4 m), 50 % gave 50 ft (15.2 m), a ratio of 0.625. Pass: modelled ratio between 0.50 and 0.78, and both swaths within 25 %."
+ },
+ "generic_setup_for_B": {
+  "stated": "none of this is in the survey; it is one plausible setup per type, the same for all",
+  "common": "boom 75 % of span, 40 nozzles, release height 3 m, ASABE-medium-like spectrum (Rosin-Rammler through Dv10 134 and Dv90 499 um), 30 L/ha, 2 m/s headwind and no crosswind (passes were flown into the wind), 28 C, 60 % RH, 1 % non-volatile, nozzles straight back at 276 kPa",
+  "per_aircraft_from_memory": {"Cessna AG-188": "1500 kg, 50 m/s", "Embraer Ipanema 202": "1550 kg, 50 m/s", "Embraer Ipanema 203": "1700 kg, 52 m/s", "Air Tractor AT-402A": "3200 kg, 62 m/s", "Air Tractor AT-502B": "3600 kg, 65 m/s"},
+  "sensitivities": "boom 65 % and 85 %; height 4 m; a fine spectrum (Dv10 62, Dv90 237 um) for the low-rate class; crosswind 1 m/s"
+ },
+ "setup_for_C": "AT-802A as in chapter 25 (18.06 m, 5100 kg, 64.7 m/s, composite CP09 spectrum 148/656 um, 70 L/ha), height 3 m (not given), 2 m/s headwind, CV limit 15 % (not given; 20 % reported beside it)",
+ "what_if_runs": "the AT-802A of chapter 25, not compared with data: effective swath against boom length (50 to 85 %), release height (2 to 6 m) and crosswind (0 to 4 m/s, racetrack and back-and-forth); and the mixed boom against the composite spectrum",
+ "pattern": "deposit of tracer in 0.5 m strips over the middle 40 m of a 100 m pass, 400,000 drops",
+ "expectation_recorded_beforehand": "the model has no turbulence, so the edges of its single-pass pattern are probably too sharp and the pattern too narrow. Expected: effective swaths below the survey means (swath to span nearer 1.0 to 1.3 than 1.4 to 1.8), so B probably fails low; the boom-length ratio in C probably about right.",
+ "deliverables": "module and its tests, this validation, an interactive demo (a pattern-test bench), a video, and a report (water_release/chap26_report.md)"
+}
