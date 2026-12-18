@@ -102,3 +102,15 @@ Fourth step, 24d (tools/retest_wake.py, about 40 minutes on 4 cores)
   (spray_boom.DEFAULT_SPECTRUM), not one of the measured ones.
 
   Demo: python launch_files/chap24/mavsim_chap24.py
+
+Fifth step, 24e (numerical checks; baseline about 2.5 hours on 4 cores)
+  python3 tools/convergence_spray.py          drop count, seed, time step, impact
+  python3 tools/convergence_uniform_step.py   one time step throughout
+  python3 tools/test_spray_field.py           baseline, writes chap24_baseline_a.*
+  python3 tools/test_spray_field_b.py         baseline, writes chap24_baseline_b.*
+  Settings live in water_release/physics_config.py (repaired wake, impact
+  interpolation, one 0.01 s step, 200 000 drops). Add --legacy to the two
+  field tests for the old wake and impact handling. Outcome: drop count, seed
+  and impact handling converged; the 0.1 s late step was not, so one 0.01 s
+  step is adopted. Same three criteria pass and four fail as in 24d (control
+  at 23 m now 3.1 % of rate). See section 24e of water_release/chap24_report.md.

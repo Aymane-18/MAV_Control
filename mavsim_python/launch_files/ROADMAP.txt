@@ -47,6 +47,11 @@ Next
     the boom height, ground images, carried by the crosswind). It puts the
     Thrush deposit in the right place but does not cure the failures: in
     every dataset the modelled deposit dies away too fast beyond the swath.
+    Numerical checks followed (24e): drop count, seed and ground-impact
+    handling are converged; the late time step was not, and one 0.01 s step
+    is now used (water_release/physics_config.py). The failures are not
+    numerical. Runs without any wake fit two datasets better, which points
+    at the wake being too strong or too long-lived as modelled.
     Not attempted: multirotor drones, which need a rotor-downwash model.
     Why here: chapters 22 and 23 leave one thing unresolved, the fine-droplet
     fraction, and agriculture is where that fraction is actually measured.

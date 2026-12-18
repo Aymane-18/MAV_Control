@@ -452,3 +452,96 @@ changes judged against these same three datasets would amount to fitting.
 - The repaired wake is the better model on physical grounds and should be
   used for new work (`Wake(..., ground_effect=True, crosswind=...)`). The
   videos and the numbers in sections 24a-24c were made with the old one.
+
+---
+
+# 24e: numerical checks, and a baseline for further work
+
+An external review asked that the numbers be shown to be free of numerical
+artefacts before any more physics is added. Plan frozen in
+`chap24e_plan.json` before the runs; target, less than 5 % variation.
+
+## What was changed in the code
+
+- **Ground impact.** A drop that crosses the ground during a step is now
+  backed along that step to z = 0, and the crossing-plane position is
+  interpolated the same way (`impact_interp=True`).
+- **Tracer accounting.** `spray()` returns the fate of the tracer: landed,
+  left the domain downwind, still airborne. The three sum to 1 in every run.
+- **One configuration.** `water_release/physics_config.py` holds the wake
+  model, the time step, the drop count and the impact option. The field
+  tests, the interactive demo and the video scripts all read it. The demo
+  (`launch_files/chap24/mavsim_chap24.py`) had been left on the old wake and
+  is corrected.
+
+## Convergence (`tools/convergence_spray.py`, `tools/convergence_uniform_step.py`)
+
+| Varied | Result |
+|---|---|
+| Drop count 100k / 200k / 400k | within 5 % |
+| Random seed (3 seeds) | within 5 % |
+| Early time step 0.04 to 0.005 s | within 5 % |
+| Impact interpolation on / off | less than 3 % |
+| Late time step 0.2 to 0.02 s | **not converged** |
+
+The late step (0.1 s, used once the drops had slowed) was too coarse. The
+control deposit at 23 m went 4.36, 3.79, 3.36, 3.03 % of rate as the late
+step went 0.2, 0.1, 0.05, 0.02 s. With one step throughout:
+
+| Quantity | 0.02 then 0.1 s (24d) | 0.01 s | 0.005 s | 0.01 against 0.005 |
+|---|---|---|---|---|
+| Fritz: reduction downwind, % | 43.3 | 40.2 | 39.2 | +2.5 % |
+| Fritz: reduction at tower, % | 95.0 | 94.0 | 93.9 | +0.2 % |
+| Fritz fine nozzle past the tower, % | 31.0 | 24.7 | 24.7 | +0.3 % |
+| Task Force: control at 23 m, % of rate | 3.79 | 3.14 | 3.20 | -2.0 % |
+| Task Force: fine / control | 2.25 | 2.15 | 2.03 | +5.9 % |
+| Task Force: high / low release | 6.04 | 6.68 | 6.51 | +2.7 % |
+| Task Force: 7.6 m / 23 m | 7.37 | 8.77 | 8.52 | +2.9 % |
+
+A single 0.01 s step is adopted. One quantity, the fine/control ratio, sits
+at 5.9 %, just outside the 5 % target; it is a ratio of two small deposits.
+
+## Baseline with the converged settings
+
+All three field tests re-run with the repaired wake, impact interpolation,
+0.01 s step and 200 000 drops. Pass marks unchanged from 24a and 24b.
+Outputs: `chap24_baseline_a.json/.png`, `chap24_baseline_b.json/.png`. The
+published results of 24a-24d are left as they were.
+
+| Criterion | Model | Reference | Pass |
+|---|---|---|---|
+| Fritz: reduction downwind 0-20 m | 35.6 +- 13.8 % | 56.8 +- 31.0 % | yes |
+| Fritz: reduction at 50 m tower | 93.3 +- 2.1 % | 76.1 +- 18.5 % | yes |
+| Task Force: fine / control at 23 m | 2.15 | 2.0 | yes |
+| Task Force: high / low release | 6.68 | 2.5 | no |
+| Task Force: control at 23 m, % of rate | 3.1 | 7.5 | no |
+| Thrush: correlation of profile | 0.59 | at least 0.8 | no |
+| Thrush: deposit at 20 m / edge | 0.04 | 0.35 | no |
+
+Other numbers from the same runs:
+
+- Fritz reference nozzle past the tower, valid replicates: 20.9, 31.9,
+  26.9 % modelled against 20.7, 8.9, 8.8 % measured. The model sends too
+  much fine spray to the tower in two of three.
+- Fritz in-swath deposit: 38-50 % modelled against 16-43 % measured for the
+  reference nozzle, 86-89 % against 24-35 % for the coarse one. The measured
+  recovery is low; this was already noted in 24a.
+- Fritz sensitivity: boom at 0.85 of semispan gives a downwind reduction of
+  0.1 %, outside the band; without the wake it is 82.6 %. The downwind
+  reduction depends strongly on the wake and the boom length.
+- Thrush without any wake: correlation 0.86, which would pass. The wake, as
+  modelled, makes the profile worse here.
+- Task Force without any wake: control 8.4 % of rate (stated 7.5), high/low
+  5.2.
+
+## Reading
+
+- The failures are not numerical. Refining the step makes them slightly
+  worse, not better.
+- The coarse late step had been overstating the fine spray reaching the
+  Fritz tower by about a quarter.
+- Two of the "no wake" runs agree with the field better than the wake runs.
+  This is not a reason to drop the wake (the Fritz downwind reduction then
+  leaves its band, 82.6 %). It says the wake's effect on the spray is too
+  strong or lasts too long as modelled, which is what vortex decay and
+  wake turbulence would change. That is the subject of 24f.
