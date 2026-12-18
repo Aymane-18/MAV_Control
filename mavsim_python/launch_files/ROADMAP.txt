@@ -43,6 +43,10 @@ Next
     (24c): almost no change, so ambient turbulence is ruled out. What is left
     is the aircraft's own near wake, which this model treats as a bare
     vortex pair.
+    The wake was then repaired after an external review (24d: vortices at
+    the boom height, ground images, carried by the crosswind). It puts the
+    Thrush deposit in the right place but does not cure the failures: in
+    every dataset the modelled deposit dies away too fast beyond the swath.
     Not attempted: multirotor drones, which need a rotor-downwash model.
     Why here: chapters 22 and 23 leave one thing unresolved, the fine-droplet
     fraction, and agriculture is where that fraction is actually measured.
@@ -74,12 +78,12 @@ the correct value. It was fixed and every test re-run; before and after are
 in water_release/evaporation_correction.md. The ground-pattern result of 23.1
 stands; the model now lands 86 % of a load against 62 % measured (was 74 %);
 chapter 24 moves towards the measurements with the same three failures. The
-same review found the wake model starts its vortices too high for low
-releases; that is the next repair.
+same review found the wake model started its vortices too high for low
+releases; that was repaired in 24d.
 
 How these chapters are kept honest
 ----------------------------------
 Each one freezes its plan in a commit before the data it will be judged on is
 opened, and reports the pre-registered pass mark whether it is met or not.
-Several of these chapters record a failure (22b, 22e, 23.2, 24b, 24c) or a correction
+Several of these chapters record a failure (22b, 22e, 23.2, 24b, 24c, 24d) or a correction
 to an earlier claim (23.1); those are part of the result, not footnotes.

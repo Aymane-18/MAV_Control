@@ -78,6 +78,23 @@ Third step, 24c (tools/retest_turbulence.py, about an hour on 4 cores)
   The drone studies in the reference collection were not run: the model has
   no rotor downwash.
 
+Fourth step, 24d (tools/retest_wake.py, about 40 minutes on 4 cores)
+  An external review found the wake started its vortices about 5 m up for a
+  2.4-3 m release. Repaired: the pair starts at the boom height, moves with
+  its mirror images below the ground and is carried by the crosswind
+  (Wake(..., ground_effect=True, crosswind=...); the old wake stays the
+  default). Plan frozen in water_release/chap24d_plan.json. Outcome, with the
+  corrected evaporation:
+    24a still passes (43.7 % and 93.8 %).
+    Task Force: fine/control 2.25 (pass); high/low 6.1 (FAIL, unchanged);
+      control deposit 3.7 % of rate (FAIL by a hair; was 7.0 %, pass).
+    Thrush: correlation 0.61 (was 0.38; needs 0.8), peak now at the swath
+      edge; 20 m / edge 0.04 (FAIL).
+  Using the Thrush paper's real nozzle positions and per-pass winds changes
+  nothing. What remains wrong in every dataset: the model's deposit dies away
+  too fast beyond the swath. Untested candidates: mixing in the aircraft's
+  own wake, vortex decay, or drops finer in flight than in the wind tunnel.
+
   Videos: chap24_spray_field.mp4 (four passes over a field, illustrative drop
   sizes) and chap24_field_trial.mp4 (the 24a trial with measured drop sizes).
 

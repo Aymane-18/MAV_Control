@@ -343,3 +343,112 @@ These are candidates, not findings. None has been tested.
 The wind profile and turbulence stay in the code as an option (`abl=` in
 `cloud_model.fly`), off by default, so that every earlier result in chapters
 23 and 24 is reproduced exactly as published.
+
+---
+
+# Chapter 24d: the wake repaired, and the Thrush trial as it was flown
+
+**Status: mixed. The repaired wake is the more correct model, it fixes where
+the Thrush deposit sits, and it does not fix the two things that were
+failing. One criterion that passed now fails by a small margin.**
+
+All numbers in this section use the corrected evaporation
+(`evaporation_correction.md`); "old wake" means the corrected model with the
+wake as it was. Plan: `water_release/chap24d_plan.json`, committed before any
+run. Script: `tools/retest_wake.py`. Figure: `chap24d_retest.png`.
+
+## What was wrong and what was changed
+
+An external review pointed out that the wake held its vortex pair at a
+minimum height of pi b / 8 from the first instant. For a release at 2.4-3 m
+that put the vortices about 5 m up, above the aircraft that shed them, while
+a 6.7 m release started at the right height. The pair also had no ground
+images and stayed fixed while the crosswind carried the spray past it.
+
+The repair is the classical one and has no free constant: two point vortices
+released at the boom height together with their mirror images below the
+ground, each moving with the velocity the other three induce, and the whole
+system carried at the crosswind speed. The pair now sinks a little, stalls
+above the ground and spreads sideways (for the Thrush: from 5.7 m to 10 m
+half-spacing in 5 s, at 2.7-3 m height). The old wake remains the default in
+the code so that earlier results can be reproduced.
+
+## Stage 1: the wake alone
+
+| test | quantity | measured / stated | old wake | repaired | pass band | result |
+|---|---|---|---|---|---|---|
+| 24a | reduction, 0-20 m downwind | 56.8 +- 31.0 % | 49.7 | 43.7 | 25.8 - 87.8 | pass |
+| 24a | reduction, 50 m tower | 76.1 +- 18.5 % | 93.9 | 93.8 | 57.6 - 94.6 | pass |
+| 24b-A | fine / control | 2.0 | 2.17 | 2.25 | 1.33 - 3.0 | pass |
+| 24b-A | high / low release | 2.5 | 5.9 | 6.1 | 1.67 - 3.75 | **fail** |
+| 24b-A | control deposit, % of rate | 7.5 | 7.0 | 3.7 | 3.75 - 15 | **fail** (was pass) |
+| 24b-B | profile correlation | - | 0.38 | 0.61 | at least 0.8 | **fail**, better |
+| 24b-B | deposit at 20 m / at edge | 0.35 | 0.12 | 0.04 | 0.17 - 0.69 | **fail**, worse |
+
+What improved. The Thrush deposit no longer peaks under the aircraft: the
+peak moves from 10 m inside the swath to its downwind edge (measured: 5 m
+beyond it), and the correlation rises from 0.38 to 0.61. In 24a the absolute
+deposits move towards the measurements: the fine spray landing in the swath
+drops from 67-77 % to 41-51 % (measured 16-23 %, with poor dye recovery).
+
+What did not. The release-height ratio is unchanged (6.1), so the artificial
+difference between the low and high cases in the old wake was not the cause
+of that failure. The deposit still falls off too steeply with distance, and
+more so than before: 7.6 m over 23 m is 7.6 against about 3.5 stated, and the
+control deposit at 23 m falls just below its band.
+
+Sensitivity. 24a: boom 0.85 of span gives 15.5 % downwind reduction, outside
+the band; the other three runs stay inside. 24b-A: the height ratio fails in
+every run (5.2 to 6.8). 24b-B: the correlation stays between 0.50 and 0.64.
+
+## Stage 2: the Thrush trial as the paper reports it
+
+On top of stage 1: the 34 nozzles at the listed, asymmetric positions (both
+orientations, since the paper does not say which wing was downwind), and each
+of the five passes at its own wind speed and direction, averaged as the
+paper's table is.
+
+| run | correlation | peak at | 20 m / edge |
+|---|---|---|---|
+| repaired wake only | 0.61 | 0 m | 0.04 |
+| + nozzle layout, as listed / mirrored | 0.56 / 0.60 | -5 / 0 m | 0.07 / 0.04 |
+| + per-pass winds | 0.57 | 0 m | 0.05 |
+| + both, as listed / mirrored | 0.54 / 0.58 | -5 / 0 m | 0.07 / 0.05 |
+| measured | - | +5 m | 0.35 |
+
+Neither detail matters. The nozzle layout and the pass-to-pass wind
+variation are not what makes the measured deposit wide.
+
+## Reading
+
+The plan asked whether the remaining discrepancy is wake physics or how the
+trial was flown. The answer from these runs:
+
+- **Not how the trial was flown.** Stage 2 changes nothing.
+- **Partly the wake.** Putting the vortices where they belong moves the
+  deposit to the right place.
+- **Mostly something else.** In all three datasets the model's deposit dies
+  away too quickly beyond the swath. The field finds a third of the edge
+  deposit still arriving 20 m out; the model finds a twentieth. The same
+  defect makes the 23 m station too sensitive to release height. Ambient
+  turbulence (24c), the evaporation rate, the wake position, the nozzle
+  layout and the wind variation have now each been tested and none supplies
+  the missing spread.
+
+What is left untested is in the plan's own list of omissions: mixing inside
+the aircraft's wake (propeller slipstream, turbulence in and around the
+vortices, the wake of the fuselage and boom), and vortex decay. A second
+possibility is that the drops in flight are finer than the wind-tunnel
+spectra say. Neither can be separated with the data in hand, and further
+changes judged against these same three datasets would amount to fitting.
+
+## Where chapter 24 stands after 24d
+
+- Holds in two independent datasets, through every correction: how much a
+  coarser spray reduces drift (2.25 against 2.0 stated; tower reduction 94 %
+  against 76 +- 18 % measured).
+- Does not hold: how fast the ground deposit falls off beyond the swath, and
+  with it the effect of release height.
+- The repaired wake is the better model on physical grounds and should be
+  used for new work (`Wake(..., ground_effect=True, crosswind=...)`). The
+  videos and the numbers in sections 24a-24c were made with the old one.

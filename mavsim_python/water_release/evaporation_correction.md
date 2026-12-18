@@ -70,7 +70,7 @@ and has not been repeated. Its conclusion, that ambient turbulence changes
 little, rests on physics that the correction does not touch, but its numbers
 are from the uncorrected model.
 
-## Also found by the same review, not yet fixed
+## Also found by the same review (since repaired: see section 24d of chap24_report.md)
 
 The wake model holds the vortex pair at a minimum height of pi b / 8 from the
 first instant. For a release at 2.4 m or 3 m that places the vortices about
