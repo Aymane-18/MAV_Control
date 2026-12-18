@@ -1,5 +1,11 @@
 # Chapter 24: agricultural application
 
+> **Correction.** The evaporation rate in the model was twice the correct
+> value when this report was written. Everything was re-run after the fix.
+> Where a number here differs from `evaporation_correction.md`, that file is
+> right. In short: every chapter 24 number moves towards the measurements and the
+> same three criteria of 24b still fail.
+
 *Section 24c at the end re-tests everything with turbulence and a wind
 profile added; it changes none of the outcomes below.*
 

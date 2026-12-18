@@ -28,6 +28,12 @@ A = L.append
 
 A('# Chapter 23: predicting the cloud')
 A('')
+A('> **Correction.** The evaporation rate in the model was twice the correct')
+A('> value when this report was written. Everything was re-run after the fix.')
+A('> Where a number here differs from `evaporation_correction.md`, that file is')
+A('> right. In short: the ground pattern is unchanged, the model now loses even')
+A('> less liquid than measured, and two spectra in the 23.3 sweep now pass.')
+A('')
 A('Chapter 22 asked how long a line a drop lays, and answered it by fitting models to the drop tests. This chapter asks a')
 A('different question with a different method: can the cloud, and the pattern it leaves, be predicted from published physics')
 A('alone? It depends on chapter 22 only for its data (the drop tests) and for the fitted model it is measured against.')

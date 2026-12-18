@@ -1,5 +1,9 @@
 Chapter 24: agricultural application (three field tests: one passed, two failed)
 =================================================================================
+CORRECTION: the evaporation rate was twice the correct value when the numbers
+below were produced. Everything was re-run after the fix; the current numbers
+are in water_release/evaporation_correction.md. The videos use the fixed model.
+
 Chapters 22 and 23 predict where an airtanker's load lands, and 23 leaves one
 thing unresolved: the fine-droplet fraction, which no firefighting dataset can
 pin down. Agriculture is where that fraction is measured, because spray drift

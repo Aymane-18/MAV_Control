@@ -67,6 +67,16 @@ Held over
     are for. Doing it earlier would have meant coordinating drops whose
     footprint we could not predict.
 
+Correction (chapters 23 and 24)
+-------------------------------
+An external review found the evaporation rate in the drop flight was twice
+the correct value. It was fixed and every test re-run; before and after are
+in water_release/evaporation_correction.md. The ground-pattern result of 23.1
+stands; the model now lands 86 % of a load against 62 % measured (was 74 %);
+chapter 24 moves towards the measurements with the same three failures. The
+same review found the wake model starts its vortices too high for low
+releases; that is the next repair.
+
 How these chapters are kept honest
 ----------------------------------
 Each one freezes its plan in a commit before the data it will be judged on is
