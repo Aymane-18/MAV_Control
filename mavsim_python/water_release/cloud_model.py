@@ -131,7 +131,12 @@ class Wake:
     and drags the air, and the cloud, down with it. Nothing here is fitted."""
 
     def __init__(self, span_m, mass_kg, U, rho_a=RHO_A, core_frac=0.05, decay_s=None,
-                 ground_effect=False, crosswind=0.0):
+                 ground_effect=False, crosswind=0.0, decay_b=None, prop=None, turb_frac=0.0):
+        # chapter 24f options (chap24f_plan.json), all off by default, all need ground_effect:
+        #   decay_b    m/s; circulation = gamma0 exp(-decay_b age / semispan)
+        #   prop       dict(R, omega, z_off, tau): solid-body swirl of the propeller slipstream
+        #   turb_frac  turbulence inside the wake, as a fraction of the local wake speed (see fly)
+        self.decay_b = decay_b; self.prop = prop; self.turb_frac = turb_frac
         self.b = span_m; self.U = U
         self.bp = np.pi / 4 * span_m                       # spacing of the rolled-up pair
         self.r_c = core_frac * span_m
@@ -161,7 +166,14 @@ class Wake:
                 out[i] = s_
                 k1 = f(s_); k2 = f(s_ + 0.5 * dt * k1); k3 = f(s_ + 0.5 * dt * k2); k4 = f(s_ + dt * k3)
                 s_ = s_ + dt / 6 * (k1 + 2 * k2 + 2 * k3 + k4)
-            self._paths[key] = (np.arange(n) * dt, out[:, 0], out[:, 1])
+            # the slipstream axis: a marker on the centreline carried down by the four vortices
+            zs = np.empty(n); zc = max(float(height_m) + (self.prop or {}).get('z_off', 0.0), 0.3)
+            for i in range(n):
+                zs[i] = zc
+                a, z = out[i]
+                wz = -2 * k * a * (1 / (a * a + (zc - z) ** 2) - 1 / (a * a + (zc + z) ** 2)) * 2
+                zc = max(zc + wz * dt, 0.3)
+            self._paths[key] = (np.arange(n) * dt, out[:, 0], out[:, 1], zs)
         return self._paths[key]
 
     def velocity(self, x, y, z, t, height_m, x_rel=None):
@@ -175,9 +187,23 @@ class Wake:
         g = self.gamma0 if self.decay_s is None else self.gamma0 * np.exp(-age / self.decay_s)
         v = np.zeros((len(np.atleast_1d(x)), 3))
         if self.ground_effect:
-            ta, aa, za = self._path(height_m)
-            a = np.interp(age, ta, aa); z_v = np.interp(age, ta, za)
+            ta, aa, za, zs = self._path(height_m)
+            tau = age
+            if self.decay_b:
+                # a weakening pair follows the same path more slowly: its clock is the
+                # integral of the decay factor
+                s_ = self.b / 2
+                fac = np.exp(-self.decay_b * age / s_)
+                g = self.gamma0 * fac
+                tau = s_ / self.decay_b * (1 - fac)
+            a = np.interp(tau, ta, aa); z_v = np.interp(tau, ta, za)
             yc = self.crosswind * age
+            if self.prop:
+                pr = self.prop
+                dy = y - yc; dz = z - np.interp(tau, ta, zs)
+                om = pr['omega'] * np.exp(-age / pr['tau']) * np.exp(-((dy ** 2 + dz ** 2) / pr['R'] ** 2) ** 3)
+                v[:, 1] += -om * dz                         # clockwise seen from behind
+                v[:, 2] += om * dy
             for sign in (+1.0, -1.0):
                 for img in (+1.0, -1.0):                   # the vortex, then its mirror image
                     dy = y - (yc + sign * a); dz = z - img * z_v
@@ -224,6 +250,9 @@ def fly(pos, vel, r, w, rho_l=1000.0, wind=(0.0, 0.0), wake=None, height_m=0.0, 
         sig = u_star * np.array(abl.get('sigma_over_ustar', (2.4, 1.9, 1.25)))
         rng_t = np.random.default_rng(abl.get('seed', 7))
         fl = rng_t.standard_normal((n, 3)) * sig          # fluctuation along wind, across, vertical
+    wturb = wake is not None and getattr(wake, 'turb_frac', 0.0) > 0
+    if wturb:
+        rng_w = np.random.default_rng(11); fw = np.zeros((n, 3))
     T_wb = wet_bulb(T_a, RH)
     if crossing is not None:
         # where and with how much liquid each drop first passes the plane
@@ -253,8 +282,16 @@ def fly(pos, vel, r, w, rho_l=1000.0, wind=(0.0, 0.0), wake=None, height_m=0.0, 
         else:
             air = np.broadcast_to(wind3, (len(idx), 3))
         if wake is not None:
-            air = air + wake.velocity(pos[idx, 0], pos[idx, 1], pos[idx, 2], t_fly, height_m,
-                                      None if x_rel is None else x_rel[idx])
+            vw = wake.velocity(pos[idx, 0], pos[idx, 1], pos[idx, 2], t_fly, height_m,
+                               None if x_rel is None else x_rel[idx])
+            air = air + vw
+            if wturb:
+                # turbulence inside the wake (24f): an Ornstein-Uhlenbeck fluctuation whose
+                # strength follows the local wake speed, eddy size the vortex core radius
+                sw = wake.turb_frac * np.linalg.norm(vw, axis=1)
+                aw = np.exp(-dt * np.maximum(sw, 1e-3) / wake.r_c)[:, None]
+                fw[idx] = aw * fw[idx] + (np.sqrt(1 - aw[:, 0] ** 2) * sw)[:, None] * rng_w.standard_normal((len(idx), 3))
+                air = air + fw[idx]
         u_rel = vel[idx] - air
         sp = np.linalg.norm(u_rel, axis=1)
         Re = 2 * r[idx] * RHO_A * sp / MU_A

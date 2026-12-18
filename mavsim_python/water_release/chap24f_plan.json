@@ -1,0 +1,52 @@
+{
+ "title": "Chapter 24f: missing wake physics, one term at a time",
+ "written": "before any run with these terms",
+ "starting_point": "the 24e baseline (chap24_baseline_a.json, chap24_baseline_b.json): repaired wake, impact interpolation, one 0.01 s step, 200,000 drops. Three criteria pass, four fail.",
+ "honesty_note": "The three datasets have been seen many times. Each term below is fixed here before it is run, each is run alone against the baseline, the pass marks are the original ones, and every result is reported. Two terms have constants taken from documentation and two do not; the two that do not are run only as brackets and cannot be adopted on the strength of these data.",
+ "terms": {
+  "decay": {
+   "what": "vortex circulation decays as Gamma0 exp(-b t / s), s the semispan",
+   "constant": "b = 0.56 m/s, the AGDISP default in ground effect (AGDISP 8.25 user manual, glossary p. 11 and Advanced Settings; Teske & Thistle 2003). The out-of-ground value is 0.15 m/s; all three trials release below one semispan, so the in-ground value is used throughout.",
+   "note": "the manual gives the rate but not the formula; the exponential form over the semispan is the one that makes a rate in m/s dimensionally consistent and is assumed",
+   "motion": "the weakening pair follows the same path at the slower clock tau = (s/b)(1 - exp(-b t/s))",
+   "status": "literature-fixed"
+  },
+  "wind_profile": {
+   "what": "logarithmic wind profile with surface-layer turbulence (the 24c formulation, unchanged), now with the measurement heights that have since been found",
+   "fritz2011": "wind at 2.5 m (stated in the paper; 24c had assumed 2 m); z0 = 0.03 m as in 24c",
+   "sdtf": "wind at 3 m, z0 = 0.015 m, as in 24c",
+   "martin_latheef2024": "wind at 2 m; z0 = 0.0078 m, from the paper's own mean 2 m and 10 m winds without vortex generators (2.44 and 3.15 m/s). 24c had assumed 0.03 m.",
+   "status": "literature-fixed (measured)"
+  },
+  "propeller": {
+   "what": "swirl of the propeller slipstream: solid-body rotation inside the propeller radius about an axis on the centreline, carried down by the vortex pair and sideways by the crosswind, clockwise seen from behind",
+   "strength": "thrust = drag = 0.5 rho U^2 S C_D with C_D = 0.1 and propeller efficiency 0.8 (both AGDISP defaults); shaft power = thrust U / 0.8, capped at the engine's rated power; torque = power / rotation rate; swirl rate omega = 2 Q / (pi rho U R^4), which carries that torque as angular momentum in the slipstream",
+   "aircraft": {
+    "AT-402B": "S 27.31 m2, R 1.37 m, 2000 rpm (AGDISP library entry for the AT-401), rated 507 kW",
+    "Cessna Ag Husky": "S 19.05 m2, R 1.09 m, 2400 rpm, rated 231 kW (from memory of the type's published data; not checked against a source here)",
+    "Thrush 510G": "S 33.9 m2, R 1.37 m, 2080 rpm, rated 597 kW (from memory; not checked against a source here)"
+   },
+   "unknown": "how long the swirl lasts. No documented value is in hand. Run with an e-folding time of 1 s and of 5 s.",
+   "not_included": "the axial speed-up of the slipstream",
+   "status": "exploratory bracket"
+  },
+  "wake_turbulence": {
+   "what": "turbulent velocity fluctuations inside the wake: an Ornstein-Uhlenbeck process on each drop, standard deviation a fixed fraction of the local wake-induced speed, eddy size the vortex core radius (0.05 b)",
+   "unknown": "the fraction. AGDISP carries a wake turbulence level but its manual gives no formula or constant. Run with 0.1 and 0.3.",
+   "status": "exploratory bracket"
+  }
+ },
+ "runs": {
+  "each_variant": "Fritz valid replicates 2, 3, 4 with both nozzles (6 runs); Task Force control low, fine low, control high (3 runs); Thrush base case with a 50 m tower (1 run)",
+  "variants": ["decay", "wind_profile", "decay + wind_profile", "propeller 1 s", "propeller 5 s", "wake_turbulence 0.1", "wake_turbulence 0.3"],
+  "baseline": "the same ten runs at the baseline, repeated here so that the Thrush tower exists for it too"
+ },
+ "pass_marks": "unchanged: Fritz reductions 25.8-87.8 % downwind and 57.6-94.6 % at the tower; Task Force fine/control 1.33-3.0, high/low 1.67-3.75, control at 23 m 3.75-15 % of rate; Thrush correlation at least 0.8 and 20 m / edge 0.175-0.70",
+ "fresh_checks_no_pass_mark": {
+  "thrush_tower": "airborne spray at 50 m, at 2, 5 and 10 m height (Martin & Latheef Table 2, no vortex generators: 37.2, 47.4, 31.4 % response). Compared as ratios to the 5 m value: 0.79 and 0.66. Not used before. Model value: tracer crossing the line in a 1 m band centred on each height.",
+  "fritz_tower_share": "share of the reference spray passing the tower in each valid replicate (measured 20.7, 8.9, 8.8 %)",
+  "hewitt_fig5": "left for the write-up: the digitised release-height figure has no usable distances (its own notes say so), so only the direction of the height effect is compared"
+ },
+ "adoption_rule": "A literature-fixed term goes into the central configuration if it does not turn a passing criterion into a failing one. An exploratory term is never adopted here; if a bracket moves the failing criteria into band, that is reported as a pointer to what should be measured or sourced, nothing more.",
+ "expectation_recorded_beforehand": "A check of the wake's velocity field shows the vortex pair in ground effect already loses most of its influence near the swath within about 10 s because it spreads apart; a decay with an e-folding time of about 14 s is therefore expected to change little."
+}

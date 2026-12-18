@@ -33,17 +33,22 @@ YM = 0.5 * (YE[:-1] + YE[1:])
 
 
 def one(U, height, span, mass, boom, n_noz, P_kPa, defl, flow, spec, wind, temp_C, RH_pct, solids, wake=True, seed=1, abl=None, gwake=None, wind_along=0.0, nozzle_y=None,
-        n=None, dt=PC.DT, dt_late=PC.DT_LATE, impact_interp=None):
+        n=None, dt=PC.DT, dt_late=PC.DT_LATE, impact_interp=None, tower_y=None):
     """one pass on y = 0; returns the landing density across track, 1/m of the applied tracer"""
     gwake = (not LEGACY) if gwake is None else gwake
     impact_interp = (PC.IMPACT_INTERP and not LEGACY) if impact_interp is None else impact_interp
     r = spray(U=U, height_m=height, n_nozzles=n_noz, span_m=boom * span, P_pa=P_kPa * 1e3, deflection_deg=defl,
               pass_length_m=LEN, spectrum=spec, wind=(wind_along, -wind), nozzle_y=nozzle_y, T_a=273.15 + temp_C, RH=RH_pct / 100.0, n_drops=N if n is None else n,
-              wake=Wake(span, mass, U, ground_effect=gwake, crosswind=-wind if gwake else 0.0) if wake else None, flow_m3s=flow, seed=seed, solids=solids, dt=dt, dt_late=dt_late, y_stop=-400.0, abl=abl, impact_interp=impact_interp)
+              wake=Wake(span, mass, U, ground_effect=gwake, crosswind=-wind if gwake else 0.0) if wake else None, flow_m3s=flow, seed=seed, solids=solids, dt=dt, dt_late=dt_late, y_stop=-400.0, abl=abl, impact_interp=impact_interp, crossing_y=tower_y)
     applied = flow / U * (BAND[1] - BAND[0])
     band = (r['x'] >= BAND[0]) & (r['x'] < BAND[1])
     h, _ = np.histogram(r['y'][band], YE, weights=r['w_tracer'][band])
-    return dict(f=(h / applied / 0.5).tolist(), landed=float(r['w_tracer'][band].sum() / applied), fate=r['fate'])
+    out = dict(f=(h / applied / 0.5).tolist(), landed=float(r['w_tracer'][band].sum() / applied), fate=r['fate'])
+    if tower_y is not None:                      # airborne tracer passing a vertical line, per metre of height (24f)
+        cr = r['crossing']; ok = (cr['x'] >= BAND[0]) & (cr['x'] < BAND[1])
+        hz, _ = np.histogram(cr['z'][ok], np.arange(0.0, 30.5, 1.0), weights=r['w_start'][ok])
+        out['tower'] = (hz / applied).tolist()
+    return out
 
 
 def at(f, y, half):
