@@ -1,0 +1,60 @@
+{
+ "values": {
+  "0.02 then 0.1 (old baseline)": {
+   "Fritz fine nozzle: in swath %": 46.10776646598793,
+   "Fritz fine nozzle: downwind %": 16.7185031101866,
+   "Fritz fine nozzle: tower %": 31.04186251175069,
+   "Fritz coarse nozzle: in swath %": 89.32535952157124,
+   "Fritz coarse nozzle: downwind %": 9.485569134148042,
+   "Fritz coarse nozzle: tower %": 1.550093005580334,
+   "Fritz: reduction downwind %": 43.263047704501275,
+   "Fritz: reduction tower %": 95.00644329896907,
+   "Task Force: control at 23 m, % of rate": 3.792195517148944,
+   "Task Force: fine / control": 2.2538392050589477,
+   "Task Force: high / low": 6.0415537488711974,
+   "Task Force: 7.6 m / 23 m": 7.367359229148143
+  },
+  "0.02 throughout": {
+   "Fritz fine nozzle: in swath %": 43.08008480508828,
+   "Fritz fine nozzle: downwind %": 17.316038962337725,
+   "Fritz fine nozzle: tower %": 29.761785707142412,
+   "Fritz coarse nozzle: in swath %": 88.98783927035616,
+   "Fritz coarse nozzle: downwind %": 9.440566433986033,
+   "Fritz coarse nozzle: tower %": 1.6550993059583567,
+   "Fritz: reduction downwind %": 45.48079699682355,
+   "Fritz: reduction tower %": 94.4388440860215,
+   "Task Force: control at 23 m, % of rate": 3.028275372320588,
+   "Task Force: fine / control": 2.170437405732275,
+   "Task Force: high / low": 6.976621417800005,
+   "Task Force: 7.6 m / 23 m": 9.224736048267795
+  },
+  "0.01 throughout": {
+   "Fritz fine nozzle: in swath %": 42.652559153549184,
+   "Fritz fine nozzle: downwind %": 15.520931255875345,
+   "Fritz fine nozzle: tower %": 24.728983739024326,
+   "Fritz coarse nozzle: in swath %": 88.87783266996013,
+   "Fritz coarse nozzle: downwind %": 9.28055683341,
+   "Fritz coarse nozzle: tower %": 1.4750885053103175,
+   "Fritz: reduction downwind %": 40.20618556701031,
+   "Fritz: reduction tower %": 94.03498129612778,
+   "Task Force: control at 23 m, % of rate": 3.1378962002778823,
+   "Task Force: fine / control": 2.1499272197968997,
+   "Task Force: high / low": 6.681950509463478,
+   "Task Force: 7.6 m / 23 m": 8.7660116448348
+  },
+  "0.005 throughout": {
+   "Fritz fine nozzle: in swath %": 42.47254835290114,
+   "Fritz fine nozzle: downwind %": 15.258415504930287,
+   "Fritz fine nozzle: tower %": 24.661479688781313,
+   "Fritz coarse nozzle: in swath %": 88.81782906974414,
+   "Fritz coarse nozzle: downwind %": 9.270556233373997,
+   "Fritz coarse nozzle: tower %": 1.5125907554453257,
+   "Fritz: reduction downwind %": 39.24299524823858,
+   "Fritz: reduction tower %": 93.86658556366584,
+   "Task Force: control at 23 m, % of rate": 3.2018416832529843,
+   "Task Force: fine / control": 2.0299572039948752,
+   "Task Force: high / low": 6.506776034238797,
+   "Task Force: 7.6 m / 23 m": 8.516405135522806
+  }
+ }
+}

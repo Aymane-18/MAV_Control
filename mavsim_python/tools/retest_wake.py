@@ -26,7 +26,7 @@ D = TA.D
 
 
 def any_job(kind, kw):
-    kw = dict(kw, impact_interp=False)          # as published in 24d, before impact interpolation existed
+    kw = dict(kw, impact_interp=False, dt=0.02, dt_late=0.1)     # as published in 24d
     return (TA.one if kind == 'a' else TB.one)(**kw)
 
 

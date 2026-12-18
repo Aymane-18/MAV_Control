@@ -114,7 +114,7 @@ def main():
                                                               all_downwind=reduction(ag['reference']['downwind'] + ag['reference']['beyond_20'],
                                                                                      ag['DRT']['downwind'] + ag['DRT']['beyond_20']))),
                sensitivity={vn: reds(vn) for vn in VAR})
-    json.dump(out, open(WR / 'chap24_results.json', 'w'), indent=1)
+    json.dump(out, open(WR / ('chap24_results.json' if LEGACY else 'chap24_baseline_a.json'), 'w'), indent=1)
     print('\nreduction, DRT against reference (valid replicates 2, 3, 4):')
     print(f"  downwind 0-20 m : model {model['downwind']['mean']:.1f} +- {model['downwind']['sd']:.1f} %   field {fr['downwind']['mean']} +- {fr['downwind']['sd']}   AGDISP 74.9   in band: {ok_d}")
     print(f"  50 m tower      : model {model['tower']['mean']:.1f} +- {model['tower']['sd']:.1f} %   field {fr['tower_50m']['mean']} +- {fr['tower_50m']['sd']}   AGDISP 99.3   in band: {ok_t}")
@@ -155,7 +155,7 @@ def main():
     ax.set_xlabel('distance from the downwind edge of the swath (m)'); ax.set_ylabel('% of applied per metre'); ax.legend(fontsize=8); ax.grid(alpha=.3)
     ax.set_title('model deposit across and beyond the swath (1.3 m/s crosswind)', fontsize=10)
     fig.suptitle('Chapter 24: spray-boom model against the aerial field study of Fritz et al. (2011)')
-    fig.tight_layout(); fig.savefig(WR / 'chap24_field.png', dpi=110)
+    fig.tight_layout(); fig.savefig(WR / ('chap24_field.png' if LEGACY else 'chap24_baseline_a.png'), dpi=110)
 
 
 if __name__ == '__main__':

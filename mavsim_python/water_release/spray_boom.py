@@ -117,7 +117,7 @@ def spray(U, height_m, n_nozzles=40, span_m=14.0, P_pa=2.0e5, orifice_m=1.9e-3, 
     w_start = w.copy()                             # what each drop carried at the nozzle (the tracer)
     frames = [] if record else None
     crossing = dict(y=crossing_y) if crossing_y is not None else None
-    pos, vel, r, w, keep, _ = fly(pos, vel, r, w, rho_l=rho_l, wind=wind, wake=wake, crossing=crossing, abl=abl, impact_interp=impact_interp,
+    pos, vel, r, w, keep, _ = fly(pos, vel, r, w, rho_l=rho_l, wind=wind, wake=wake, crossing=crossing, abl=abl, impact_interp=impact_interp, max_steps=max(20000, int(600.0 / (dt_late or dt))),
                                   height_m=height_m, dt=dt, evaporate=evaporate, T_a=T_a, RH=RH,
                                   record=record, frames=frames, x_rel=x.copy(),
                                   record_points=record_points, solids=solids, dt_late=dt_late, y_stop=y_stop)

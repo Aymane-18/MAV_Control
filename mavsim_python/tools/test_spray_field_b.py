@@ -147,7 +147,7 @@ def main():
                study_B=dict(stations_m=STN.tolist(), measured_scaled=(np.array(B['table3']['no_VG_mean']) / np.mean(B['table3']['no_VG_mean'])).tolist(),
                             measured_VG_scaled=(np.array(B['table3']['VG_mean']) / np.mean(B['table3']['VG_mean'])).tolist(),
                             runs=b, pass_mark=dict(**pb, passed=all(pb.values()))))
-    json.dump(out, open(WR / 'chap24b_results.json', 'w'), indent=1)
+    json.dump(out, open(WR / ('chap24b_results.json' if LEGACY else 'chap24_baseline_b.json'), 'w'), indent=1)
 
     print('\nA. Spray Drift Task Force (deposit at the 23 m station)')
     print(f"  fine / control       : model {a['fine_over_control']:.2f}   stated 2.0   pass {pa['fine_over_control']}")
@@ -198,7 +198,7 @@ def main():
     ax.set_xlabel('distance from the downwind edge of the swath (m)'); ax.set_ylabel('deposit, scaled to its own mean'); ax.legend(fontsize=8); ax.grid(alpha=.3)
     ax.set_title('B. Thrush 510G (Martin & Latheef 2024): shape of the deposit\n(faint lines: sensitivity runs)', fontsize=10)
     fig.suptitle('Chapter 24b: the same model against two more fixed-wing studies')
-    fig.tight_layout(); fig.savefig(WR / 'chap24b_field.png', dpi=110)
+    fig.tight_layout(); fig.savefig(WR / ('chap24b_field.png' if LEGACY else 'chap24_baseline_b.png'), dpi=110)
 
 
 if __name__ == '__main__':

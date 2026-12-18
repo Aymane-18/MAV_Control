@@ -28,8 +28,9 @@ WR = ROOT / 'water_release'
 Z0V = dict(base=1.0, z0_x3=3.0, z0_div3=1 / 3.0)
 
 
-def job_a(kw): return TA.one(**kw)
-def job_b(kw): return TB.one(**kw)
+OLD = dict(gwake=False, impact_interp=False, dt=0.02, dt_late=0.1)     # as published in 24c
+def job_a(kw): return TA.one(**kw, **OLD)
+def job_b(kw): return TB.one(**kw, **OLD)
 
 
 def job_c(kw):

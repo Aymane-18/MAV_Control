@@ -12,8 +12,8 @@ from .cloud_model import Wake
 
 WAKE_MODEL = 'ground_effect'     # pair at the boom height, mirror images, carried by the crosswind (24d)
 IMPACT_INTERP = True             # land a drop where its path meets the ground, not at the end of the step (24e)
-DT = 0.02                        # s, time step for the first 5 s of a drop's flight
-DT_LATE = 0.1                    # s, time step afterwards
+DT = 0.01                        # s, time step. One step throughout: the earlier 0.02 s then 0.1 s was
+DT_LATE = 0.01                   # not converged for the deposit beyond the swath (chap24e_uniform_step.json)
 N_DROPS = 200000                 # simulated drops per spray pass
 
 
