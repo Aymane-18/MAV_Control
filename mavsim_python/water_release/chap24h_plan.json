@@ -1,0 +1,34 @@
+{
+ "title": "Chapter 24h: the model against published AGDISP predictions",
+ "written": "after 24g, before any run of these cases",
+ "what_this_is": "a comparison of two models, not a validation: the reference numbers are AGDISP outputs printed by others. AGDISP could not be run here. It answers one question left by 24f: does this model, fixed as in physics_config, behave like AGDISP on AGDISP's own cases?",
+ "model": "physics_config as at the end of 24f (ground-effect wake, vortex decay 0.56 m/s, uniform wind, no turbulence). Run once. Nothing is changed afterwards on the strength of these results.",
+ "accounting": "tracer (non-volatile) shares of what was sprayed over the middle 40 m of a 100 m pass: in the spray block (flight line +- half a swath), landed between the downwind edge and 795 m, and the rest (aloft at 795 m or after 600 s), as AGDISP defines them. Anything landing upwind of the block is reported separately.",
+ "part_A_at802": {
+  "cases": "the two published AT-802 runs: boom 75 % of span with 43 nozzles, and 65 % with 37",
+  "taken_from_the_source": "73.76 m/s, release 3.96 m, crosswind 3.58 m/s, 23.9 C, 50 % RH, 28.06 L/ha, swath 22.86 m, aircraft half a swath upwind of the edge",
+  "assumptions": {
+   "aircraft": "span 18.06 m, mass 5100 kg (from memory: the AGDISP library entry was not available); mass 4100 and 6100 kg run as sensitivity",
+   "spectrum": "the exact 'ASABE Medium' curve of AGDISP 8.28 is not in hand. Primary: a Rosin-Rammler curve through Dv10 134 and Dv90 499 um, the geometric means of the Fine-to-Medium and Medium-to-Coarse boundary curves. Both boundary curves (114/444 and 157/560 um) are run as a bracket.",
+   "canopy": "the source gives a 3 ft canopy without saying how AGDISP used it. Primary: deposition on a plane 3.96 m below the boom. Sensitivity: plane at the canopy top (3.05 m below).",
+   "nonvolatile": "3 % (AGDISP default); nozzles evenly spaced along the stated boom fraction; drops leave straight back at 276 kPa"
+  },
+  "pass_marks": {
+   "downwind_level": "with the primary spectrum, downwind deposition within a factor of two of AGDISP in both cases (8.0-32.0 % and 5.4-21.6 %)",
+   "boom_effect": "AGDISP's downwind deposition falls by 32.6 % when the boom is shortened; the modelled fall, primary spectrum, between 16 and 65 %"
+  },
+  "also_reported": "airborne drift (AGDISP 1.01 and 0.91 %), application efficiency, all sensitivities, and whether AGDISP's values lie inside the bracket of the two boundary spectra"
+ },
+ "part_B_fritz": {
+  "cases": "the two aerial treatments of Fritz et al. (2011) at the conditions the paper ran AGDISP at: wind 1.3 m/s across the line, 28.5 C, 81 % RH. Aircraft, boom, nozzles and spectra as in 24a.",
+  "agdisp": "downwind deposition 35.4 % (reference) and 8.9 % (DRT), reduction 74.9 %; airborne drift 2.96 and 0.02 %, reduction 99.3 %",
+  "assumption": "the paper's AGDISP figures are taken to use AGDISP's standard accountancy (edge of a 20 m swath to 795 m)",
+  "pass_marks": {
+   "downwind_level": "both treatments within a factor of two of AGDISP (17.7-70.8 % and 4.45-17.8 %)",
+   "reduction": "modelled reduction in downwind deposition within 15 points of AGDISP's 74.9 %"
+  },
+  "also_reported": "airborne drift for both"
+ },
+ "expectation_recorded_beforehand": "the model has no turbulence and a uniform wind, and 24g showed it keeps too little spray airborne beyond 20 m. Expected: airborne drift below AGDISP's, downwind deposition of the same order.",
+ "sampling": "200,000 drops per run"
+}

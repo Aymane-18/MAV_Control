@@ -1,0 +1,21 @@
+{
+ "note": "Published AGDISP outputs only. No AGDISP run was made for this project. Transcribed from the files supplied with the project notes.",
+ "at802_boom": {
+  "source": "Reducing boom length to reduce drift potential with fixed wing aircraft, pp. 1-2 (EPA docket EPA-HQ-OPP-2010-0384-0256, attachment 4); AGDISP 8.28",
+  "inputs": {"aircraft": "Air Tractor AT-802", "airspeed_mph": 165, "release_height_ft": 13, "droplet_class": "ASABE Medium",
+             "stability": "day, moderate solar insolation", "wind_mph": 8, "wind_direction_deg": -90, "wind_type": "single height",
+             "temp_degF": 75, "rh_pct": 50, "application_gal_acre": 3, "active_solution_pct": 1.5, "swath_width_ft": 75,
+             "canopy_ft": 3, "swath_displacement_ft": 0, "swath_offset_widths": 0.5, "spray_lines": 1},
+  "cases": {
+   "boom75": {"boom_pct_wingspan": 75, "nozzles": 43, "application_efficiency_pct": 83.00, "downwind_deposition_pct": 15.99, "airborne_drift_pct": 1.01},
+   "boom65": {"boom_pct_wingspan": 65, "nozzles": 37, "application_efficiency_pct": 88.31, "downwind_deposition_pct": 10.78, "airborne_drift_pct": 0.91}
+  }
+ },
+ "class_boundaries_um": {
+  "source": "AGDISP 8.25 user manual, table of the ASAE S-572 boundary curves",
+  "fine_to_medium": {"Dv10": 114, "Dv50": 255, "Dv90": 444},
+  "medium_to_coarse": {"Dv10": 157, "Dv50": 341, "Dv90": 560}
+ },
+ "accountancy_definitions": "AGDISP 8.25 user manual: application efficiency = active landing in the spray block; downwind deposition = active landing between the edge of the application area and the downwind end of the grid (795 m); airborne drift = active aloft beyond that; the three add to 100 %. Maximum computational time 600 s.",
+ "fritz2011": "the AGDISP figures the Fritz et al. (2011) paper prints for its two aerial treatments are in fritz2011_aerial.json under 'agdisp'"
+}
