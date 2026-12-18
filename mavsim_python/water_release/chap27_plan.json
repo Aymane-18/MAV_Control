@@ -27,5 +27,6 @@
   "C2": "passes, and says little: the two days differ by 1 m",
   "D": "passes"
  },
- "deliverables": "module and its tests, this validation, an interactive demo, a video, and a report (water_release/chap27_report.md)"
+ "deliverables": "module and its tests, this validation, an interactive demo, a video, and a report (water_release/chap27_report.md)",
+ "correction_after_first_launch": "the first launch computed checks A, B and D and then stopped in the spray runs: throw_kernel read two fields that a mixed-boom result does not carry. The pass length is now passed in. No spray result had been produced. A, B and D do not use the spray runs; their results from the first launch stand and the rerun repeats them unchanged."
 }

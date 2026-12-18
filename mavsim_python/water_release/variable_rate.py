@@ -147,19 +147,19 @@ def predict_trace(t_meas, cmd_meas, tau, delay, dt=0.01):
 
 
 # ---------------------------------------------------------------- spray to ground
-def throw_kernel(res, half_width_m, bin_m=0.5, span=(-40.0, 80.0), trim_m=20.0):
+def throw_kernel(res, half_width_m, pass_length_m, bin_m=0.5, span=(-40.0, 80.0), trim_m=20.0):
     """distribution of (landing position - release position) along the track,
     for the tracer landing within half_width_m of the middle of the deposit.
     res: a spray result with x_release. Drops released near the ends of the
     simulated pass are left out. Returns (offsets, share per bin summing to the
     landed share of what those drops carried)."""
-    x0, x1 = res['x_release'].min() + trim_m, res['x_release'].max() - trim_m
+    x0, x1 = trim_m, pass_length_m - trim_m
     yc = np.average(res['y'], weights=res['w_tracer'])
     sel = (res['x_release'] >= x0) & (res['x_release'] <= x1)
     near = sel & (np.abs(res['y'] - yc) <= half_width_m)
     edges = np.arange(span[0], span[1] + bin_m / 2, bin_m)
     hist, _ = np.histogram((res['x'] - res['x_release'])[near], bins=edges, weights=res['w_tracer'][near])
-    released = res['applied_m3'] * (x1 - x0) / (res['U'] * res['pass_s'])
+    released = res['applied_m3'] * (x1 - x0) / pass_length_m
     return 0.5 * (edges[1:] + edges[:-1]), hist / released
 
 

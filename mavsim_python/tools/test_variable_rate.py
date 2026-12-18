@@ -41,7 +41,7 @@ def kernel_run(rate_L_ha, U=65.0, height=3.0, cross=3.0, along=0.0, seed=1, n=No
     r = spray_mixed(yy, orifice, {o: rosin_rammler(g['Dv10_um'] * 1e-6, g['Dv90_um'] * 1e-6) for o, g in G.items()}, flow,
                     shares=area_flow_shares(orifice), n_drops=n or N, seed=seed, U=U, height_m=height, P_pa=P, deflection_deg=0.0,
                     pass_length_m=LEN, wind=wind, T_a=298.15, RH=0.5, wake=wake, solids=0.01, y_stop=-200.0, **PC.flight_kwargs())
-    off, share = VR.throw_kernel(r, SWATH / 2)
+    off, share = VR.throw_kernel(r, SWATH / 2, LEN)
     c = np.cumsum(share) / share.sum()
     return dict(off=off.tolist(), share=share.tolist(), landed_in_band=float(share.sum()), P_kPa=P / 1e3,
                 throw_p10=float(np.interp(0.1, c, off)), throw_p50=float(np.interp(0.5, c, off)), throw_p90=float(np.interp(0.9, c, off)))
