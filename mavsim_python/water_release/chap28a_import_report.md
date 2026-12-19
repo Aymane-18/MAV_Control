@@ -1,10 +1,10 @@
-# Chapter 28a, first part: seven real recorder tables imported and checked
+# Chapter 28a: seven real recorder tables imported, checked and replayed
 
 All seven recorder tables of the chapter 28 data package (public NTSB
 docket exhibits) were read with the reader of chapter 27c and checked for
 consistency. Plan: `chap28a_plan.json`, committed first. This step covers
-import and numerical consistency only. **The replay, the 3D view and the
-video are not done yet** (see the end).
+import and numerical consistency first, then a replay of three of the
+records.
 
 Positions are read from the package where it sits on disk; none are in
 the repository. Only the summary numbers below are stored
@@ -69,15 +69,61 @@ A, wrong for B (B passes, with 135 repeated times against 41,916). I3
 met except where direction is a heading: it failed only on table A, for
 the clock reason above.
 
-## Not done yet: replay and video
+## The replay
 
-A replay shows where and how these aircraft flew. Two things about that
-are the owner's call and are left open:
+Three records are replayed: the AT-802 (with its application map), the
+AT-402B and the AT-502B of the 2024 flow log. Rules, set beforehand in
+the plan:
 
-- The package asks that raw tracks and identifiable locations be kept
-  out of public demonstrations until reuse rights are reviewed.
-- The records come from accident investigations, several of them fatal.
+- Only spraying work: blocks that contain spraying, from 30 s before the
+  first spray-on to 30 s after the last spray-off.
+- The last spraying block of every record is left out whole.
+- Positions are stored as metres from the middle of the kept track. No
+  latitude, longitude, date, clock time or registration is stored.
+- Altitude is relative to the median while spraying. Height above ground
+  was not recorded; the replay puts the ground 3 m under the lowest
+  spraying and says so on screen.
+
+| | AT-802 | AT-402B | AT-502B |
+|---|---|---|---|
+| rows kept / total | 3,930 / 6,865 | 1,314 / 3,328 | 10,810 / 15,966 |
+| spray runs kept | 76 | 24 | 65 |
+| speed while spraying | 72 m/s | 66 m/s | 61 m/s |
+| typical run length | 819 m | 816 m | 755 m |
+| R1 track rebuilt from speed and direction, median error per run (limit 2 %) | **4.1 %, not met** | 0.3 %, met | 1.2 %, met |
+| R2 lane spacing, median | 23.4 m against 24.4 m on the map, met | 19.1 m | 18.4 m |
+| altitude while spraying, 5th to 95th percentile | -7 to +13 m | -3 to +5 m | -7 to +6 m |
+
+**R1 fails on the AT-802.** Its log has one fix a second and whole-second
+times, so the start and end of each 10-second run are each uncertain by
+up to a second of flight (about 70 m in 800 m). The 5 Hz logs rebuild
+their runs to about 1 %. The expectation recorded beforehand (met for
+all three) was wrong for this log.
+
+**R3, footprint of the AT-802 (no mark).** Sweeping the map's 24.4 m
+width along the spray-on track covers 96 ha; the 71 map
+polygons that touch the kept blocks cover 104 ha. 99 % of the
+rebuilt area lies inside the map and 92 % of the map inside the
+rebuilt area. The rebuilt area is 8 % smaller, within the 15 % expected;
+the shortfall is at the ends of runs, where one fix a second cuts each
+run short.
+
+The altitude spread while spraying is terrain plus GPS altitude error
+plus pilot; without ground elevation it cannot be turned into a height
+above the crop, which is what the spray model needs.
+
+## What this does and does not validate
+
+Validated: the importer, the clock rules, the coordinate conversion, and
+that flag, track and application map tell the same story. Not validated:
+the aircraft dynamics (nothing is simulated here), release height, flow
+calibration, or anything on the ground.
+
+The records come from accident investigations. Nothing here concerns or
+shows those events: the last spraying block of each record is excluded.
 
 ## Reproduce
 
     python3 tools/check_flight_import.py /path/to/Chapter28_public_data
+    python3 tools/build_replay_tracks.py /path/to/Chapter28_public_data
+    python3 launch_files/chap28a/mavsim_chap28a.py

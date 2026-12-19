@@ -1,0 +1,35 @@
+What it is
+  Replay of three real spray flights from their recorders (Air Tractor
+  802, 402B and 502B; public NTSB docket exhibits), after importing and
+  checking all seven recorder tables of the chapter 28 data package.
+  Nothing is simulated: this tests the importer and the timing.
+
+Run the demo
+  python3 launch_files/chap28a/mavsim_chap28a.py
+  Choose the aircraft, drag the time slider or press play; drag the 3D
+  view to turn it. Green on the ground: where the recorder says the spray
+  was on, one lane wide. Gold outlines (802 only): the aircraft's own
+  application map. Right: speed, relative altitude, spray flag or flow.
+
+What is stored and shown
+  Spraying work only; the last spraying block of each record is left out.
+  Positions are metres from the middle of the track: no place, date or
+  time. Height above ground was not recorded; the ground is drawn 3 m
+  under the lowest spraying and heights are drawn 6 times larger.
+
+Run the checks (needs the data package, which holds the positions)
+  python3 tools/check_flight_import.py /path/to/Chapter28_public_data
+  python3 tools/build_replay_tracks.py /path/to/Chapter28_public_data
+  Plan, frozen beforehand: water_release/chap28a_plan.json
+  All counts of all seven tables reproduced (83,849 rows). Positions
+  agree with speed x time on six tables; the seventh stamps whole seconds
+  on 20 Hz rows. Track rebuilt from speed and direction to 0.3 % and
+  1.2 % of a run on the 5 Hz logs, 4.1 % on the 1 Hz log (limit 2 %, not
+  met). Lane spacing 23.4 m against 24.4 m on the application map.
+
+Record the video
+  python3 launch_files/chap28a/record_chap28a_video.py out.mp4
+  The result is chap28a_flight_replay.mp4 at the top of the repository.
+
+Report
+  water_release/chap28a_import_report.md

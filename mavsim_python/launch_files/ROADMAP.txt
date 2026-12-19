@@ -130,15 +130,15 @@ Next
 28  Real flight validation (in progress)
     From a package of public recorder logs and published field patterns.
 
-28a Real aircraft flight replay (import done; replay not started)
+28a Real aircraft flight replay (done)
     All seven recorder tables read (83,849 rows); every published count
-    reproduced. Positions agree with speed x time and with logged
-    direction on six tables; the seventh stamps whole seconds on 20 Hz
-    rows and cannot time single rows. The aircraft's own application map
-    (102 polygons, 160 ha) contains 91 % of the spray-on fixes. Positions
-    are not stored in the repository. Report:
-    water_release/chap28a_import_report.md. The replay and video wait on
-    a decision about showing tracks from accident dockets.
+    reproduced. Positions agree with speed x time on six tables; the
+    seventh stamps whole seconds on 20 Hz rows. Three flights replayed in
+    3D (spraying work only, no place or date stored). Track rebuilt from
+    speed and direction to about 1 % on the 5 Hz logs, 4 % on the 1 Hz
+    log (limit 2 %). Lane spacing 23.4 m against 24.4 m on the aircraft's
+    own application map. Tests the importer and timing, not the aircraft
+    dynamics or the ground. Report: water_release/chap28a_import_report.md.
 
 28b Flow predicted on a second aircraft (done)
     A model of the reported boom flow built on one AT-502B (2024), frozen,

@@ -1,0 +1,98 @@
+{
+ "at802": {
+  "label": "Air Tractor 802",
+  "rows_kept": 3930,
+  "rows_total": 6865,
+  "duration_kept_s": 4512.0,
+  "blocks_kept": [
+   2,
+   3
+  ],
+  "spray_intervals": 76,
+  "intervals_checked": 56,
+  "R1_median_error_pct": 4.060363119227253,
+  "R1_p90_error_pct": 8.713408135753792,
+  "passes": 35,
+  "R2_lane_spacing_median_m": 23.406620338442426,
+  "R2_lane_spacing_p25_p75_m": [
+   22.388214815116356,
+   24.040117633470683
+  ],
+  "spray_speed_median_m_s": 72.2794,
+  "spray_altitude_spread_p05_p95_m": [
+   -7.345699999999965,
+   13.456900000000019
+  ],
+  "pass_length_median_m": 818.7248197326802,
+  "R3_footprint": {
+   "map_polygons_total": 102,
+   "map_polygons_touching_kept_blocks": 71,
+   "map_area_ha": 103.8696,
+   "swept_area_ha": 95.7276,
+   "share_of_swept_inside_map": 0.9935065749062966,
+   "share_of_map_inside_swept": 0.9156288269137457
+  }
+ },
+ "at402b": {
+  "label": "Air Tractor 402B",
+  "rows_kept": 1314,
+  "rows_total": 3328,
+  "duration_kept_s": 1288.6,
+  "blocks_kept": [
+   1,
+   2,
+   3
+  ],
+  "spray_intervals": 24,
+  "intervals_checked": 18,
+  "R1_median_error_pct": 0.29356006050156114,
+  "R1_p90_error_pct": 0.37197087647239907,
+  "passes": 16,
+  "R2_lane_spacing_median_m": 19.061473984982783,
+  "R2_lane_spacing_p25_p75_m": [
+   17.261478443245338,
+   20.16402724432879
+  ],
+  "spray_speed_median_m_s": 66.0796,
+  "spray_altitude_spread_p05_p95_m": [
+   -2.988919999999996,
+   4.97368
+  ],
+  "pass_length_median_m": 815.5501044249236
+ },
+ "at502b": {
+  "label": "Air Tractor 502B",
+  "rows_kept": 10810,
+  "rows_total": 15966,
+  "duration_kept_s": 4806.8,
+  "blocks_kept": [
+   1,
+   2,
+   3
+  ],
+  "spray_intervals": 65,
+  "intervals_checked": 64,
+  "R1_median_error_pct": 1.2422732378360917,
+  "R1_p90_error_pct": 1.7516238022260089,
+  "passes": 44,
+  "R2_lane_spacing_median_m": 18.44817819012842,
+  "R2_lane_spacing_p25_p75_m": [
+   17.473425425281825,
+   19.11847459127744
+  ],
+  "spray_speed_median_m_s": 61.2703,
+  "spray_altitude_spread_p05_p95_m": [
+   -7.010400000000118,
+   6.096000000000004
+  ],
+  "pass_length_median_m": 754.6189400059054
+ },
+ "pass": {
+  "R1_reconstruction": {
+   "at802": false,
+   "at402b": true,
+   "at502b": true
+  },
+  "R2_lane_spacing_at802": true
+ }
+}
