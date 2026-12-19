@@ -1,0 +1,22 @@
+{
+ "ground_speed_m_s": 67.9,
+ "lead_s": 0.5,
+ "measured_mean_onset_m": {
+  "east_west": -3.8,
+  "north_south": -2.8,
+  "all": -3.466666666666667
+ },
+ "total_lag_implied_s": 0.5510554737358861,
+ "lag_already_in_model_s": 0.17010309278350522,
+ "unattributed_s": 0.38095238095238093,
+ "fitted_in_chapter_27_s": 0.41000000000000003,
+ "direction_test": {
+  "quoted_latency_difference_m": 12.4,
+  "model_difference_with_quoted_latency_m": 12.200000000000001,
+  "measured_difference_m": -1.0,
+  "standard_error_m": 3.254398732655713,
+  "gap_in_standard_errors": 4.056048777166374,
+  "reverse_sign_gap_in_standard_errors": 3.4414959321411653
+ },
+ "where_it_can_sit": "The flow traces are timed against the logged command and show 0.01 to 0.1 s, so the unattributed part lies between true position and the logged command: receiver latency and controller processing. The papers give no position against time, so it cannot be split further."
+}
