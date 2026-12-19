@@ -54,3 +54,7 @@ def test_28b_flow_three_of_four():
 def test_28a_replay_checks():
     p = J('chap28a_replay_checks.json')['pass']
     assert p['R1_reconstruction'] == dict(at802=False, at402b=True, at502b=True) and p['R2_lane_spacing_at802'] is True
+
+
+def test_28c_rotary_atomizers_four_of_five():
+    assert J('chap28c_results.json')['pass'] == dict(S1_width=False, S2_two_aircraft=True, S3_displacement=True, S4_shape=True, S5_uniformity=True)
