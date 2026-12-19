@@ -1,0 +1,12 @@
+{
+ "title": "Chapter 28a, first part: import of seven real recorder tables and consistency checks",
+ "written": "before the reader was run on any table other than the two flow logs",
+ "scope": "import and numerical consistency only. The replay, the 3D view and the video are not part of this step. Positions are read from the data package where it sits on disk and are not copied into the repository; only summary numbers are stored.",
+ "checks": {
+  "I1_counts": "the reader reproduces every count in the package's clock_checks.csv for all seven tables (rows, blocks, repeated times, longest step, and for flagged logs the on rows), and the rows sum to 83,849",
+  "I2_speed": "over steps of 0.1 to 2 s within a block, distance between consecutive positions divided by logged ground speed times the step: median within 2 % of 1 for every table that moves",
+  "I3_direction": "for the same steps at more than 20 m/s, track bearing from positions against the logged direction: median absolute difference under 3 degrees for every table",
+  "I4_map": "the application map of the AT-802 has 102 polygons; reported: their total area, their median width, the share of spray-on fixes of the AT-802 table inside any polygon and the share of spray-off fixes inside. No mark: the package says the map and the table cover different recording windows."
+ },
+ "expectation_recorded_beforehand": "I1 exact. I2 met for the 5 Hz and event-timed logs; doubtful for the two whole-second logs with tens of thousands of repeated times (CEN24), where the step length is not known to better than a second. I3 met except possibly where 'direction' is a heading rather than a track."
+}
