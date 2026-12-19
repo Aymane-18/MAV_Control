@@ -122,3 +122,74 @@ def test_zero_command_shuts_the_flow_without_a_tail():
     cmd = np.concatenate((np.zeros(50), np.full(200, 250.0), np.zeros(50)))
     q = VR.boom_flow(cmd, 0.01, 0.1)
     assert q[251] == 0.0 and q[249] > 200.0
+
+
+# ---- chapter 27c: uneven clocks, the half-cell offset, recorder logs
+from water_release import flight_log as FL
+import csv
+AGRI = Path(__file__).resolve().parents[1] / 'water_release' / 'agri' / 'chap28'
+
+
+def _uneven_pass(seed=3):
+    rng = np.random.default_rng(seed)
+    step = rng.choice([0.05, 0.1, 0.2, 0.4, 0.8], size=120)
+    t = np.concatenate(([0.0], np.cumsum(step)))
+    return dict(t=t, s=60.0 * t, Vg=np.full(len(t), 60.0)), step
+
+
+def test_one_litre_on_uneven_steps_is_one_litre_on_the_ground():
+    fl, step = _uneven_pass()
+    flow = np.full(len(fl['t']), 60.0 / fl['t'][-1])                    # one litre over the record
+    ker = (np.arange(-10, 10.01, 0.5), np.where(np.abs(np.arange(-10, 10.01, 0.5)) < 0.1, 1.0, 0.0))
+    g, dep = VR.deposit(fl, flow, ker, 18.3)
+    assert abs(dep.sum() * 0.5 * 18.3 * 1e-4 - 1.0) < 1e-9
+
+
+@pytest.mark.parametrize('first', [-40.0, -39.75, -39.9])
+def test_a_point_release_lands_where_the_throw_puts_it(first):
+    fl = VR.steady_pass(50.0, 3.0, 4.0)
+    flow = np.where(np.abs(fl['s'] - 100.0) < 0.26, 300.0, 0.0)         # released within a quarter metre of 100 m
+    off = first + 0.5 * np.arange(240)
+    j = np.argmin(np.abs(off - 7.0))
+    ker = (off, np.where(np.arange(240) == j, 1.0, 0.0))                # thrown off[j] metres forward
+    g, dep = VR.deposit(fl, flow, ker, 18.3)
+    centre = np.sum(g * dep) / dep.sum()
+    assert abs(centre - (100.0 + off[j])) < 0.005
+
+
+def test_throw_kernel_cells_sit_on_whole_multiples():
+    rng = np.random.default_rng(0)
+    xr = rng.uniform(0, 100, 20000)
+    res = dict(x_release=xr, x=xr + 3.0, y=np.zeros(20000), w_tracer=np.ones(20000), applied_m3=20000.0)
+    off, share = VR.throw_kernel(res, 5.0, 100.0)
+    assert abs(off[np.argmax(share)] - 3.0) < 1e-9 and abs(off[0] / 0.5 - round(off[0] / 0.5)) < 1e-9
+    assert abs(share.sum() - 1.0) < 0.02
+
+
+@pytest.mark.parametrize('rec', ['WPR24FA201_AT502B', 'CEN18FA339_AT502B'])
+def test_reader_reproduces_the_published_clock_checks(rec):
+    log = FL.read(AGRI / f'flow_inputs_{rec}.csv', AGRI / f'flow_responses_{rec}.csv')
+    want = {r['record']: r for r in csv.DictReader(open(AGRI / 'clock_checks.csv'))}[rec]
+    got = FL.clock_summary(log)
+    for k, v in got.items():
+        assert abs(float(want[k]) - v) < 0.051, k
+    n = sum(1 for r in csv.DictReader(open(AGRI / 'spray_intervals.csv')) if r['record'] == rec)
+    assert len(FL.on_intervals(log)) == n
+
+
+def test_a_repeated_time_adds_no_volume_and_a_gap_is_not_integrated():
+    t = np.array([0.0, 1.0, 1.0, 2.0, 60.0, 61.0])
+    q = np.array([60.0, 60.0, 600.0, 60.0, 60.0, 60.0])                 # the repeated row carries a wild value
+    assert abs(FL.integrate(t, np.full(6, 60.0)) - 3.0) < 1e-12         # 2 s + 1 s; the 58 s gap is left out
+    assert FL.integrate(t, q) == pytest.approx(1.0 + 0.0 + 5.5 + 1.0)   # trapezoids over 1 s, 0 s, 1 s, then 1 s after the gap
+    assert list(FL.blocks(t)) == [1, 1, 1, 1, 2, 2]
+
+
+def test_blank_states_are_unknown_unless_carried():
+    log = dict(t=np.arange(6.0), on=np.array([0, 1, np.nan, 1, 0, np.nan]))
+    assert FL.on_intervals(log) == [(1, 1), (3, 3)]
+    assert FL.on_intervals(log, carry=True) == [(1, 3)]
+    assert np.isnan(FL.state(log)[2]) and FL.state(log, carry=True)[5] == 0
+    on = FL.state(log) == 1
+    assert FL.integrate(log['t'], np.full(6, 60.0), on) == 0.0          # no step has both ends known to be on
+    assert FL.integrate(log['t'], np.full(6, 60.0), FL.state(log, carry=True) == 1) == pytest.approx(2.0)

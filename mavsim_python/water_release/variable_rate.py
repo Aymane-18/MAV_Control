@@ -158,7 +158,7 @@ def throw_kernel(res, half_width_m, pass_length_m, bin_m=0.5, span=(-40.0, 80.0)
     yc = np.average(res['y'], weights=res['w_tracer'])
     sel = (res['x_release'] >= x0) & (res['x_release'] <= x1)
     near = sel & (np.abs(res['y'] - yc) <= half_width_m)
-    edges = np.arange(span[0], span[1] + bin_m / 2, bin_m)
+    edges = np.arange(span[0] - bin_m / 2, span[1] + bin_m, bin_m)   # cells centred on whole multiples of the cell
     hist, _ = np.histogram((res['x'] - res['x_release'])[near], bins=edges, weights=res['w_tracer'][near])
     released = res['applied_m3'] * (x1 - x0) / pass_length_m
     return 0.5 * (edges[1:] + edges[:-1]), hist / released
@@ -170,20 +170,25 @@ def deposit(flight, flow_L_min, kernel, swath_m, ds=0.5, s_range=None):
     along the track by the throw kernel from where it left the boom."""
     off, share = kernel
     t, s = flight['t'], flight['s']
-    dt = t[1] - t[0]
+    step = np.diff(t)                                             # each step's own length: recorder clocks are uneven
     lo, hi = s_range or (s[0] + off[0], s[-1] + off[-1])
     grid = np.arange(lo, hi + ds / 2, ds)
     # litres released per cell: the running total against distance, read at the cell edges
     # (dropping each time step whole into one cell leaves a ripple when a step covers more than a cell)
-    total = np.concatenate(([0.0], np.cumsum(0.5 * (flow_L_min[1:] + flow_L_min[:-1]) / 60.0 * dt)))
+    total = np.concatenate(([0.0], np.cumsum(0.5 * (flow_L_min[1:] + flow_L_min[:-1]) / 60.0 * step)))
     rel = np.diff(np.interp(np.append(grid - ds / 2, grid[-1] + ds / 2), s, total))
     kb = off[1] - off[0]
     assert abs(kb - ds) < 1e-9, 'kernel bin and ds must match'
-    n0 = int(round(off[0] / ds))
+    n0 = int(np.floor(off[0] / ds + 0.5))
+    frac = off[0] - n0 * ds                                       # part of a cell by which the kernel sits off the grid
     full = np.convolve(rel, share)                                # index i + j  ->  position grid[i] + off[j]
     land = np.zeros(len(grid))
     a = max(0, -n0); b = min(len(full), len(grid) - n0)
-    land[a + n0:b + n0] = full[a:b]
+    land[a + n0:b + n0] = full[a:b]                               # land[k] belongs at grid[k] + frac
+    if abs(frac) > 1e-9:                                          # put it where it belongs, keeping the total
+        cum = np.concatenate(([0.0], np.cumsum(land)))
+        edges = np.append(grid - ds / 2, grid[-1] + ds / 2)
+        land = np.diff(np.interp(edges, edges + frac, cum, left=0.0, right=cum[-1]))
     return grid, land / (ds * swath_m) / L_HA_TO_L_M2
 
 

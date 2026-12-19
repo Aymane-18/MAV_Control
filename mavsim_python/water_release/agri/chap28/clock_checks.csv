@@ -1,0 +1,8 @@
+record,n_data_rows,source_speed_unit_used,blocks_with_gap_over_2s,rows_same_time_as_previous,max_dt_s,missing_flags_when_recorded,flow_log_on_intervals,flow_log_on_rows,on_rows_with_zero_applied
+WPR24FA201_AT502B,15966,kt,4,109,306.2,69,69,4916,334
+CEN18FA339_AT502B,514,kt,1,16,0.8,0,10,282,0
+CEN23LA324_AT402B,3328,kt,5,0,9.6,0,,,
+WPR24FA201_AT802,6865,kt,6,184,342.0,0,,,
+ERA21FA184_A188B,11101,mph,2,317,3.8,0,,,
+CEN24FA221_AT502B_A,44138,mph,1,41916,1.0,,,,
+CEN24FA221_AT502B_B,1937,mph,1,135,2.0,,,,
