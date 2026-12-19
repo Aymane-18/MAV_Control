@@ -8,5 +8,15 @@
   "I3_direction": "for the same steps at more than 20 m/s, track bearing from positions against the logged direction: median absolute difference under 3 degrees for every table",
   "I4_map": "the application map of the AT-802 has 102 polygons; reported: their total area, their median width, the share of spray-on fixes of the AT-802 table inside any polygon and the share of spray-off fixes inside. No mark: the package says the map and the table cover different recording windows."
  },
- "expectation_recorded_beforehand": "I1 exact. I2 met for the 5 Hz and event-timed logs; doubtful for the two whole-second logs with tens of thousands of repeated times (CEN24), where the step length is not known to better than a second. I3 met except possibly where 'direction' is a heading rather than a track."
+ "expectation_recorded_beforehand": "I1 exact. I2 met for the 5 Hz and event-timed logs; doubtful for the two whole-second logs with tens of thousands of repeated times (CEN24), where the step length is not known to better than a second. I3 met except possibly where 'direction' is a heading rather than a track.",
+ "replay_added": {
+  "written": "after the import checks, before any track was reconstructed or drawn",
+  "what_is_shown": "three records: the AT-802 (with its application map), the AT-402B and the AT-502B of the 2024 flow log. Only spraying work: blocks that contain spraying, from 30 s before the first spray-on to 30 s after the last spray-off. The last spraying block of every record is left out whole. Positions are stored as metres from the middle of each record's kept track; latitude, longitude, dates, clock times and registration are not stored. Altitude is stored relative to the median altitude while spraying (height above ground is unknown).",
+  "checks": {
+   "R1_reconstruction": "for every kept spray interval longer than 5 s, the displacement obtained by integrating logged speed along logged direction (the reader's rules) against the displacement between positions: median error under 2 % of the interval's length for each record",
+   "R2_lane_spacing": "spray intervals longer than 10 s are taken as passes; for each, the perpendicular distance to the nearest other pass on a parallel heading (within 5 degrees, either direction). For the AT-802 the median must be within 10 % of the application map's polygon width (24.4 m). Reported for the other two.",
+   "R3_footprint": "AT-802 only, no mark: the area swept by the spray-on track with the map's width, as a union on a 2 m grid, against the union of the map's polygons that touch the kept blocks; the share of each inside the other"
+  },
+  "expectation_recorded_beforehand": "R1 met for all three (the import check already gave speed x time within 1 % row by row). R2 met. R3: the two areas within 15 % of each other; 1 Hz fixes on the AT-802 will blur the ends of each pass by up to 70 m."
+ }
 }
