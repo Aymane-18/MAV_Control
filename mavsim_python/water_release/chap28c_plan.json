@@ -1,0 +1,33 @@
+{
+ "title": "Chapter 28c: eight field passes with rotary atomizers, and the standing of the chapter 24 marks",
+ "written": "after reading the paper and the transcribed tables, before any simulation of these passes",
+ "data": "Zhang et al. (2015), Int J Agric & Biol Eng 8(2) 21-30: four passes of a PZL M-18B (5 m, 180 km/h, 270 L/min) and four of a Thrush 510G (4 m, 240 km/h, 336 L/min) with Micronair AU-5000 rotary atomizers at Jiamusi, flown into the wind over one line of water-sensitive cards every 3 m, 60 cm above the ground. 194 coverage readings (% of card area), 67 deposition estimates (microlitres) at a subset. Stored in water_release/agri/zhang2015/.",
+ "not_blind": "every measured value was seen before this plan was written (the tables are in the data package and were printed while the package was being read). No simulation had been run. The assumptions below are fixed here and are not adjusted afterwards; results are reported for the primary case and for the stated brackets.",
+ "what_the_paper_does_not_give": "droplet sizes; the number and positions of the atomizers; their rotation speed; what 'upward' and 'downward' orientation means mechanically; aircraft weight; the crosswind (only 'upwind within 15 degrees' for the M-18B and the first Thrush pass; Thrush passes 2-4 'adjusted to the wind', which was variable); the card size and how microlitres were derived.",
+ "model": "physics_config as fixed at the end of chapter 24 with the repairs of 27b and 27c; nothing in it is changed. A rotary atomizer is represented as a point source: drops leave at the aircraft's speed with no jet. The cage's throw and the orientation are not modelled.",
+ "assumptions": {
+  "atomizers": "primary: ten, five on each wing, evenly spaced from 12 % to 78 % of the half span (the five blade angles listed per aircraft are read as one wing's five units). Alternative: eight, four on each wing over the same stretch.",
+  "spectrum": "not documented. Rosin-Rammler through Dv10 and Dv90. Primary: volume median near 200 um (Dv10 100, Dv90 320). Bracket: fine (65, 210; median near 130 um) and coarse (150, 480; median near 300 um). The range is from memory of the manufacturer's charts for this atomizer at these airspeeds and is an assumption, not a source.",
+  "mass": "M-18B 4200 kg, Thrush 510G 3500 kg (between empty and maximum take-off weight)",
+  "height": "release 4.4 m and 3.4 m above the plane of the cards (flight height less 0.6 m)",
+  "wind": "uniform. Headwind = wind speed x cos(angle), crosswind = wind speed x sin(angle). Primary angle 7.5 degrees; bound 15 degrees; also 0. Temperature and humidity as printed.",
+  "liquid": "water with 3 % non-volatile"
+ },
+ "quantities": {
+  "coverage": "a card's stained area goes with drop diameter squared while volume goes with diameter cubed, so the model's stand-in for coverage is the sum of volume/diameter of the drops landing in each 3 m cell (constant spread factor assumed). Compared only in relative terms.",
+  "centroid": "sum(position x coverage) / sum(coverage) over a pass's stations",
+  "width": "W80: distance between the points where the running total of coverage across the stations reaches 10 % and 90 %",
+  "alignment": "for shape and uniformity the model's profile is shifted to the measured centroid, because the crosswind is not known"
+ },
+ "pass_marks": {
+  "S1_width": "primary case: W80 within 30 % of measured for at least 6 of the 8 passes",
+  "S2_two_aircraft": "ratio of the mean W80 of the Thrush to that of the M-18B: model within 25 % of measured",
+  "S3_displacement": "the five passes flown 'upwind within 15 degrees' (M-18B 1-4, Thrush 1): the size of the measured centroid shift is no larger than the model gives at the 15 degree bound with the fine spectrum, for at least 4 of 5. This asks whether the stated geometry can produce the shift seen.",
+  "S4_shape": "primary case, aligned: correlation between model and measured coverage across the stations, median over the 8 passes at least 0.6",
+  "S5_uniformity": "aligned, at the stations of the paper's swath interval: coefficient of variation of the model's deposited volume within a factor of two of the paper's CV of deposition, for at least 5 of 8"
+ },
+ "also_reported": "everything for the fine and coarse spectra, the eight-atomizer layout and the 0 and 15 degree cases; the correlation of model volume with the 67 deposition estimates; the paper's own half-peak swath widths against the model's.",
+ "chapter_24_marks": "no new run. The marks of 24f, 24g, 24h, 25, 26 and 27 as they stand after 27b and 27c are collected in one table with the published AGDISP numbers at the same stations where they exist, and tests are added that fail if any stored verdict changes without the plan-and-report route (tests/test_standing_marks.py). No fresh AGDISP run exists; the AGDISP numbers are those printed by others.",
+ "sampling": "200,000 drops per run, 100 m pass, deposit counted over its middle 40 m; seven runs per pass (56 in all)",
+ "expectation_recorded_beforehand": "S4 met (both are single broad humps). S2 met. S1 doubtful: without turbulence the model's patterns are probably too narrow at the higher winds; expected not met. S3 not met: shifts of 6 to 12 m in 1 m/s of wind need more crosswind or finer drops than the stated geometry allows. S5 not met: the model's deposit is smoother than single cards, so its CV will be less than half the measured one on most passes."
+}
