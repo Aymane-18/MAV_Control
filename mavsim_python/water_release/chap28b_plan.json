@@ -1,0 +1,25 @@
+{
+ "title": "Chapter 28b: a flow model built on one aircraft and tested on another",
+ "written": "after the development fit on the 2024 record and before any model was run on the 2018 record",
+ "data": "two Air Tractor 502B recorder logs from public NTSB dockets (chapter 28 data package): 20 June 2024 (15,966 rows, 69 spray-on intervals, rows every 0.2 s while spraying) and 18 August 2018 (514 rows, 10 intervals, rows every 0.2 to 0.8 s). Each row has required flow, applied flow as the recorder reports it, a spray flag and ground speed. Positions are not used and not stored in the repository.",
+ "what_can_and_cannot_be_tested": "can: whether the reported flow follows the required flow, at start, in steady spraying and at shut-off, on a second aircraft with a different recorder. Cannot: the meter itself (no calibration), anything on the ground, a prescription change (required litres per metre vary by 0.93 % and 0.43 % in the two records), or the 0.41 s of chapter 27.",
+ "split": "all development on the 2024 record; the 2018 record is the test. This is a retrospective test: the package's author had checked both files, and both are visible.",
+ "disclosure": "while testing the log reader for chapter 27c, before this plan existed, summary numbers of the 2018 record were printed: applied over required across all on rows (0.937), and the rows at the start and end of its first interval (flow reaching the required value within two rows, about 0.6 % above it in steady spraying, still reported on the row after the flag went off). No model was run on it or fitted to it. The pass marks below are set from the 2024 results, not from those numbers.",
+ "model": "water_release/flow_model.py. target = gain x required while the valve is open; the valve opens d_on after the flag goes on and closes d_off after it goes off; at opening the target is raised by a fraction A that dies away over tau_o; the flow is a first-order lag (tau) of the target; the report at each row is the mean flow since the previous row. Structure chosen among four on the 2024 record (blocks 1-2 to fit, blocks 3-4 to check): the four differ by less than 0.3 points of RMS on the check blocks, so the choice is weakly supported.",
+ "frozen_parameters": {"gain": 0.9966600653550259, "d_on": 0.029999526557855608, "d_off": -0.007146036210079419, "tau": 0.0686496942325995, "A": 0.5858569409716468, "tau_o": 0.1447141092334559, "meter": "mean"},
+ "baselines": {
+  "instant": "required flow while the flag is on, zero otherwise",
+  "chapter_27_lag": "delay 0.01 s and lag 0.065 s, as fitted to the AT-402B trace in chapter 27, unchanged"
+ },
+ "rules": "the reader's rules of chapter 27c (repeated times have zero length, no integration across gaps over 2 s, blank states unknown). Scored rows: from 1 s before each flag-on to 2 s after each flag-off; intervals whose rows overlap are scored as one window. Excluded from the primary score: any window in which more than half the on rows report zero applied flow (in 2024: two windows holding three intervals, at the start of block 3); reported separately with them included. RMS errors are given as a percentage of the mean applied flow in steady spraying (more than 2 s after flag-on, more than 0.5 s before flag-off).",
+ "development_result_2024": {"frozen_model_rms_pct": 8.08, "chapter_27_lag_rms_pct": 9.08, "instant_rms_pct": 12.92, "steady_mean_abs_pct": 1.97, "volume_total_pct": -0.10, "volume_window_mean_abs_pct": 1.25, "startup_rms_pct": 20.07, "shutoff_rms_pct": 14.42},
+ "pass_marks_2018": {
+  "P1_beats_baselines": "RMS error of the frozen model lower than that of each baseline",
+  "P2_transfers": "RMS error no more than 1.5 times the 2024 value: at most 12.1 %",
+  "P3_volume": "total volume within 2 %, and the mean absolute volume error per window at most 3 %",
+  "P4_steady": "mean absolute error in steady spraying at most 3 %"
+ },
+ "uncertainty": "windows resampled with replacement 2000 times: 90 % intervals for each RMS and for the difference from each baseline. P1 is judged on the point values; the report says whether the intervals exclude zero.",
+ "also_reported_without_a_mark": "start-up and shut-off RMS separately; the 2018 record with blank states carried forward (it has none, so no change is expected); the frozen model and both baselines on the two AT-402B traces of Thomson et al. (chapter 27, Figs 6 and 7), noting that Fig 6 is what the chapter 27 lag was fitted to; the best the same structure can do when fitted to 2018 itself, as a bound on what transfer costs.",
+ "expectation_recorded_beforehand": "P3 and P4 met. P2 met. P1: better than the instant baseline clearly; against the chapter 27 lag the 2024 margin is one point, and with ten intervals and rows 0.4 s apart the difference will probably not be distinguishable from zero and may go either way. Start-up and shut-off errors larger than in 2024 because the rows are further apart."
+}
