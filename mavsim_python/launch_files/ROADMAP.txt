@@ -158,6 +158,14 @@ Next
     blind. All verdicts from 24f to 28c are now held by
     tests/test_standing_marks.py. Report: water_release/chap28c_report.md.
 
+28c-R Rerun of 28c with the card-stain rule repaired (next)
+    Found after the 28c report: coverage was worked out from each drop's
+    original volume and its landed (evaporated) diameter, which inflates
+    the stains of fine drops. With remaining liquid, or plain volume, the
+    width is within 30 % on 6 of 8 passes. Exploratory until rerun with
+    the stain rule, spread factors and atomizer set-up fixed beforehand.
+    The 28c verdict stands until then.
+
 28d Blind end-to-end validation (waiting for data)
     Needs matched flight, controller, weather and collector records with
     the collector measurements withheld until predictions are frozen.

@@ -10,6 +10,44 @@ before any run.
 patterns are far too wide.** Its core is about right; it puts a long
 tail of fine spray downwind that the cards do not show.
 
+## Found after this report: the width failure is in the comparison, not shown to be in the spray
+
+An outside check found a flaw in how this chapter turned landed drops
+into card coverage, and it reproduces exactly
+(`tools/check_coverage_standin.py`, `chap28c_standin_check.json`).
+
+The stand-in was "volume / diameter" of each landed drop. It used the
+drop's **original** volume with its **landed** diameter. A drop that has
+partly evaporated is smaller when it lands, so dividing its original
+volume by its shrunken diameter inflates its stain, most of all for the
+fine drops that drift furthest. A stain goes with the liquid that
+arrives, not the liquid that left.
+
+| eight primary cases, two seeds | median W80 | within 30 % |
+|---|---|---|
+| as in this chapter (original volume / landed diameter) | 71.6 and 70.6 m | 0 of 8 |
+| remaining liquid / landed diameter | 31.9 and 31.9 m | 6 of 8 |
+| plain deposited volume | 31.9 and 32.1 m | 6 of 8 |
+| cards | 28.8 m | |
+
+So the "long tail of fine spray" described below was produced by the
+stand-in. With either of the other two measures the model's width is
+within 30 % of the cards on six of eight passes, which is exactly the
+mark.
+
+**What stands and what does not.** The verdict of this chapter stays as
+recorded (S1 not met): the rule here is that a mark changes only through
+a plan fixed beforehand, and this was found after the results were
+known. The sentences below that blame the spray's tail, and the "thread"
+linking this failure to chapters 24f to 24h, are withdrawn as
+explanations. A formal rerun (chapter 28c-R) with the stain rule, the
+card spread factors and the atomizer set-up fixed beforehand is next.
+
+A second point from the same check: ten atomizers at the stated flows
+means 27 and 33.6 L/min each. If the maker's limit for this atomizer on
+water is about 23 L/min, as the check says, ten is too few; that figure
+has not been checked against a source here.
+
 ## What this test is, and is not
 
 - **Not blind.** Every measured value was in the data package and had
