@@ -18,5 +18,9 @@
    "R3_footprint": "AT-802 only, no mark: the area swept by the spray-on track with the map's width, as a union on a 2 m grid, against the union of the map's polygons that touch the kept blocks; the share of each inside the other"
   },
   "expectation_recorded_beforehand": "R1 met for all three (the import check already gave speed x time within 1 % row by row). R2 met. R3: the two areas within 15 % of each other; 1 Hz fixes on the AT-802 will blur the ends of each pass by up to 70 m."
+ },
+ "replay_added_for_28b": {
+  "written": "before the 2018 track was built",
+  "what": "the 2018 AT-502B record is added to the replay so that chapter 28b can be shown in the 3D world. It is one block, so the rule 'leave out the last spraying block' would leave nothing. For a record with a single spraying block the rule is: keep from 30 s before the first spray-on to 2 s after the end of the second-to-last spray run; the last run and everything after it are left out. The checks R1 and R2 are reported for it without a mark (nine runs)."
  }
 }
