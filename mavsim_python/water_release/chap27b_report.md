@@ -29,7 +29,7 @@ Before and after, same scripts, same marks. Reruns are kept apart in
 | 24f (vortex decay only) | seven marks | each as in 24f | 4 of 7; Fritz reduction 43.0 % downwind, 93.3 % on the tower | 4 of 7; 43.3 %, 93.3 % | unchanged |
 | 24g | 2009 markers within a factor of two | 4 of 5 | 3 of 5 | 3 of 5 | not met, unchanged |
 | 24g | 2008 card diameters within one sd | as planned | 8 of 9 | 8 of 9 | met, unchanged |
-| 24h | AT-802 downwind level against AGDISP | within 10 points | efficiency 56.1 / 59.9 against 83.0 / 88.3 | 55.9 / 59.7 | not met, unchanged |
+| 24h | AT-802 downwind deposition against AGDISP | within a factor of two (8.0-32.0 % and 5.4-21.6 %) | 42.3 % and 38.8 % | 42.2 % and 38.6 % | not met, unchanged |
 | 24h | fall in downwind deposit, boom 75 to 65 % | AGDISP 32.6 % | 8.5 % | 8.5 % | not met, unchanged |
 | 24h | Fritz downwind level and reduction | as planned | 35.0 and 11.1 %; reduction 68.3 % | 34.6 and 11.0 %; 68.3 % | met, unchanged |
 | 25 | A flow shares, B composite spectrum | as planned | met | met | unchanged |
@@ -47,6 +47,10 @@ Before and after, same scripts, same marks. Reruns are kept apart in
 Not rerun, as the plan states: chapters 24a to 24e and the rejected
 variants of 24f (model stages that were superseded), and 24i (a diagnosis
 without pass marks).
+
+Corrected in chapter 27c: the AT-802 row first described the mark as
+"within 10 points" of efficiency. The frozen mark is the factor of two on
+downwind deposition shown above; the verdict was always computed with it.
 
 ## Mass accounting (24h)
 

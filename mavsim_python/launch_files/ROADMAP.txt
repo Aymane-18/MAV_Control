@@ -120,6 +120,13 @@ Next
     halves the swath in a crosswind. 14 regression tests
     (tests/test_spray_regression.py). Report: water_release/chap27b_report.md.
 
+27c Numerical repairs after a second review (done)
+    Uneven time steps in the deposit, a quarter-metre offset in where it
+    was laid, and a reader for real recorder logs (repeated times, blank
+    states, gaps: water_release/flight_log.py). Chapter 27 run again: no
+    verdict changed. 23 regression tests. Report:
+    water_release/chap27c_report.md.
+
 28  Blind prediction of a real aircraft's pattern and variable-rate pass
     (waiting for data)
     Needs flight, GPS, flow, pressure, wind, nozzle and collector
