@@ -127,10 +127,29 @@ Next
     verdict changed. 23 regression tests. Report:
     water_release/chap27c_report.md.
 
-28  Blind prediction of a real aircraft's pattern and variable-rate pass
-    (waiting for data)
-    Needs flight, GPS, flow, pressure, wind, nozzle and collector
-    measurements taken together on one clock.
+28  Real flight validation (in progress)
+    From a package of public recorder logs and published field patterns.
+
+28a Real aircraft flight replay (next)
+    Import of all seven recorder tables, trajectories, spray activation,
+    replay. Tests the importer and the timing, not the aircraft dynamics.
+
+28b Flow predicted on a second aircraft (done)
+    A model of the reported boom flow built on one AT-502B (2024), frozen,
+    tested on another (2018). Three of four marks met: better than both
+    simpler models (14.3 % against 17.9 and 26.3 %), volume -1.3 %, steady
+    flow 1.1 %. Not met: error within 1.5 times the first aircraft's
+    (limit 12.1 %); the second aircraft's flow starts more slowly. The
+    logs cannot test a prescription change or the 0.41 s of chapter 27.
+    Report: water_release/chap28b_report.md.
+
+28c Independent deposition patterns (to do)
+    Eight passes of Zhang et al. (2015), rotary atomizers, 194 card
+    readings; needs a rotary-atomizer spectrum, documented or bounded.
+
+28d Blind end-to-end validation (waiting for data)
+    Needs matched flight, controller, weather and collector records with
+    the collector measurements withheld until predictions are frozen.
 
 Held over
 ---------

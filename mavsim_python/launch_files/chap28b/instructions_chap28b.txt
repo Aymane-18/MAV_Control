@@ -1,0 +1,29 @@
+What it is
+  A model of the boom flow a spray recorder reports, built on one Air
+  Tractor 502B (recorder log of 2024), frozen, and tested on another
+  (recorder log of 2018). water_release/flow_model.py; the logs are read by
+  water_release/flight_log.py. The logs come from public NTSB dockets and
+  are stored without positions in water_release/agri/chap28/.
+
+Run the demo
+  python3 launch_files/chap28b/mavsim_chap28b.py
+  Choose the aircraft and a spray window. Dots: reported flow. Grey:
+  required flow. Blue: the model. Sliders change the model; "frozen" puts
+  the tested values back.
+
+Run the test (a few seconds)
+  python3 tools/fit_flow_2024.py       # development: reads the 2024 log only
+  python3 tools/test_flow_transfer.py  # scores the frozen model on 2018
+  Plan, frozen beforehand: water_release/chap28b_plan.json
+  Writes water_release/chap28b_results.json and chap28b_flow.png.
+  Four marks on the 2018 aircraft. Met: better than both simpler models
+  (14.3 % against 17.9 and 26.3 %); volume (-1.3 %); steady flow (1.1 %).
+  Not met: error within 1.5 times the first aircraft's (14.3 % against a
+  limit of 12.1 %): the second aircraft starts more slowly than the model.
+
+Record the video
+  python3 launch_files/chap28b/record_chap28b_video.py out.mp4
+  The result is chap28b_flow_two_aircraft.mp4 at the top of the repository.
+
+Report
+  water_release/chap28b_report.md
