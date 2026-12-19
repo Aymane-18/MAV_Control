@@ -121,8 +121,8 @@ class SprayReplayViewer:
             if len(x) < 2: continue
             dx, dy = np.gradient(x), np.gradient(y); L = np.hypot(dx, dy).clip(1e-6); nx, ny = -dy / L * T['width'] / 2, dx / L * T['width'] / 2
             for k in range(len(x) - 1):
-                P = np.array([(x[k] + nx[k], y[k] + ny[k], 0.15), (x[k + 1] + nx[k + 1], y[k + 1] + ny[k + 1], 0.15),
-                              (x[k + 1] - nx[k + 1], y[k + 1] - ny[k + 1], 0.15), (x[k] - nx[k], y[k] - ny[k], 0.15)])
+                P = np.array([(x[k] + nx[k], y[k] + ny[k], 0.35), (x[k + 1] + nx[k + 1], y[k + 1] + ny[k + 1], 0.35),
+                              (x[k + 1] - nx[k + 1], y[k + 1] - ny[k + 1], 0.35), (x[k] - nx[k], y[k] - ny[k], 0.35)])
                 q += [P[[0, 1, 2]], P[[0, 2, 3]]]; q_row.append(a + k + 1)
                 ratio = T['applied'][a + k + 1] / max(T['required'][a + k + 1], 1.0) if has_flow else None
                 q_col.append(FW.ratio_colour(np.array([ratio]))[0] if has_flow else (0.78, 0.93, 1.0))
@@ -131,7 +131,7 @@ class SprayReplayViewer:
         self.q_vcol = np.repeat(self.q_col[:, None, :], 3, axis=1)                 # one colour per corner of every triangle
         self.lanes = gl.GLMeshItem(vertexes=self.quads[:2], vertexColors=self.q_vcol[:2], smooth=False, shader=None, glOptions='translucent'); v.addItem(self.lanes)
         for p in T['map']:
-            v.addItem(gl.GLLinePlotItem(pos=np.column_stack((p[:, 0], p[:, 1], np.full(len(p), 0.3))), color=(1.0, 0.85, 0.2, 0.9), width=1.5, antialias=True))
+            v.addItem(gl.GLLinePlotItem(pos=np.column_stack((p[:, 0], p[:, 1], np.full(len(p), 0.6))), color=(1.0, 0.85, 0.2, 0.9), width=1.5, antialias=True))
         # the aircraft (a schematic of its type), its shadow and the spray behind it
         self.plane, self._plane_body = FW.aircraft_item(name, plane_scale)
         v.addItem(self.plane)
@@ -193,7 +193,7 @@ class SprayReplayViewer:
         self.lanes.setVisible(bool(n))
         R = R_NED_TO_ENU @ euler_to_rotation(phi, theta, psi); pos = p + np.array([0, 0, 1.9 * self.plane_scale])
         self.plane.setTransform(transform_from(R, pos))
-        tri = self._plane_body @ R.T + pos; tri[:, :, 2] = 0.4
+        tri = self._plane_body @ R.T + pos; tri[:, :, 2] = 0.8
         self.shadow.setMeshData(vertexes=tri)
         on = bool(T['on'][i - 1] == 1 and T['on'][i] == 1)
         flowing = on if self.pred is None else T['applied'][i] > 20.0     # with a flow channel the spray follows the reported flow

@@ -174,8 +174,8 @@ def add_ground(view, T, margin=1500.0, res=None, seed=7):
     img *= (1 + 0.035 * coarse + 0.008 * rng.standard_normal(n))[..., None]
     rgba = np.concatenate((np.clip(img, 0, 1) * 255, np.full(n + (1,), 255)), axis=2).astype(np.ubyte)
     item = gl.GLImageItem(rgba, smooth=True); item.scale(res, res, 1); item.translate(x0, y0, 0.0); item.setGLOptions('opaque'); view.addItem(item)
-    ext = 30000.0
-    view.addItem(gl.GLMeshItem(vertexes=np.array([[[-ext, -ext, -0.5], [ext, -ext, -0.5], [ext, ext, -0.5]], [[-ext, -ext, -0.5], [ext, ext, -0.5], [-ext, ext, -0.5]]]) + np.array([x0, y0, 0]),
+    ext = 30000.0                                            # the far ground sits well below the picture, so the two never flicker
+    view.addItem(gl.GLMeshItem(vertexes=np.array([[[-ext, -ext, -12.0], [ext, -ext, -12.0], [ext, ext, -12.0]], [[-ext, -ext, -12.0], [ext, ext, -12.0], [-ext, ext, -12.0]]]) + np.array([x0, y0, 0]),
                                color=(0.50, 0.58, 0.36, 1.0), smooth=False, glOptions='opaque'))
     # windbreaks along some field margins and a few farmsteads, kept off the treated crop and its approaches
     clear = ~ndimage.binary_dilation(treated, iterations=int(140 / res))
