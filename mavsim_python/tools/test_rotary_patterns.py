@@ -20,7 +20,8 @@ from water_release.parallel import run_cases
 
 WR = ROOT / 'water_release'; Z = WR / 'agri' / 'zhang2015'
 PLAN = json.load(open(WR / 'chap28c_plan.json'))
-N, LEN, BAND = 200000, 100.0, (30.0, 70.0)
+N, LEN, BAND = 80000, 100.0, (30.0, 70.0)
+CACHE = Path(os.environ.get('CHAP28C_CACHE', WR / 'chap28c_runs'))      # one file per finished run: a restart loses nothing
 SPEC = {'primary': (100.0, 320.0), 'fine': (65.0, 210.0), 'coarse': (150.0, 480.0)}
 MASS = {'M-18B': 4200.0, 'Thrush 510G': 3500.0}
 ANG = {'0': 0.0, '7.5': 7.5, '15': 15.0}
@@ -40,8 +41,11 @@ def atomizers(span, n):
     return np.concatenate((-half[::-1], half))
 
 
-def one(span, mass, U, height, wind_speed, angle_deg, spec, n_units, temp_C, rh, flow_L_min, seed=1):
+def one(span, mass, U, height, wind_speed, angle_deg, spec, n_units, temp_C, rh, flow_L_min, seed=1, key=None):
     """one pass: drops landed in the middle of the pass, as (y, volume, volume/diameter). The crosswind carries towards +y."""
+    f = CACHE / (key.replace('|', '_') + f'_{N}.json') if key else None
+    if f is not None and f.exists():
+        return json.load(open(f))
     head, cross = wind_speed * np.cos(np.radians(angle_deg)), wind_speed * np.sin(np.radians(angle_deg))
     wind = (-head, -cross)
     wake = PC.make_model(span, mass, U, wind)[0]
@@ -52,8 +56,11 @@ def one(span, mass, U, height, wind_speed, angle_deg, spec, n_units, temp_C, rh,
     vol, _ = np.histogram(-r['y'][m], bins=edges, weights=r['w_tracer'][m])
     cov, _ = np.histogram(-r['y'][m], bins=edges, weights=r['w_tracer'][m] / r['d_land'][m].clip(5e-6))
     released = r['applied_m3'] * (BAND[1] - BAND[0]) / LEN
-    return dict(y=(0.5 * (edges[1:] + edges[:-1])).tolist(), volume=(vol / released).tolist(), coverage=(cov / cov.sum()).tolist() if cov.sum() > 0 else cov.tolist(),
+    out = dict(y=(0.5 * (edges[1:] + edges[:-1])).tolist(), volume=(vol / released).tolist(), coverage=(cov / cov.sum()).tolist() if cov.sum() > 0 else cov.tolist(),
                 landed=float(vol.sum() / released))
+    if f is not None:
+        CACHE.mkdir(exist_ok=True); json.dump(out, open(f, 'w'))
+    return out
 
 
 def centroid(y, c):
@@ -84,9 +91,9 @@ if __name__ == '__main__':
         for spec, ang, n in VARIANTS:
             keys.append(f'{pid}|{spec}|{ang}|{n}')
             jobs.append(dict(span=float(p['wingspan_m']), mass=MASS[p['aircraft']], U=float(p['speed_km_h']) / 3.6, height=float(p['flight_height_m']) - 0.6, wind_speed=float(p['weather_wind_m_s']),
-                             angle_deg=ANG[ang], spec=SPEC[spec], n_units=n, temp_C=float(p['weather_temp_C']), rh=float(p['weather_rh_pct']), flow_L_min=float(p['flow_L_min'])))
+                             angle_deg=ANG[ang], spec=SPEC[spec], n_units=n, temp_C=float(p['weather_temp_C']), rh=float(p['weather_rh_pct']), flow_L_min=float(p['flow_L_min']), key=keys[-1]))
     print(len(jobs), 'runs', flush=True)
-    runs = dict(zip(keys, run_cases(one, jobs, progress=lambda k, n: print(f'  {k}/{n}', flush=True) if k % 8 == 0 else None)))
+    runs = dict(zip(keys, run_cases(one, jobs, progress=lambda k, n: print(f'  {k}/{n}', flush=True) if k % 4 == 0 else None)))
     CV = {}
     for r in csv.DictReader(open(Z / 'Zhang2015_deposition_CV.csv')):
         CV.setdefault(r['pass_id'], []).append(r)
