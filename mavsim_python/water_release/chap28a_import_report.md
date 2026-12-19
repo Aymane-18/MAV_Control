@@ -94,6 +94,12 @@ the plan:
 | R2 lane spacing, median | 23.4 m against 24.4 m on the map, met | 19.1 m | 18.4 m |
 | altitude while spraying, 5th to 95th percentile | -7 to +13 m | -3 to +5 m | -7 to +6 m |
 
+The 2018 AT-502B was added afterwards so that chapter 28b can be shown in
+the same 3D world. It is a single block, so its last spray run and
+everything after it are left out instead (rule added to the plan before
+the track was built). Nine runs kept; track rebuilt to 3.0 % of a run
+(rows 0.4 s apart), reported without a mark.
+
 **R1 fails on the AT-802.** Its log has one fix a second and whole-second
 times, so the start and end of each 10-second run are each uncertain by
 up to a second of flight (about 70 m in 800 m). The 5 Hz logs rebuild
@@ -126,4 +132,4 @@ shows those events: the last spraying block of each record is excluded.
 
     python3 tools/check_flight_import.py /path/to/Chapter28_public_data
     python3 tools/build_replay_tracks.py /path/to/Chapter28_public_data
-    python3 launch_files/chap28a/mavsim_chap28a.py
+    python launch_files/chap28a/mavsim_chap28a.py

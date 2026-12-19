@@ -12,7 +12,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.jo
 from water_release import flight_log as FL
 D = sys.argv[1]; W = os.path.join(HERE, '..', 'water_release'); OUT = os.path.join(W, 'agri', 'chap28')
 RECS = {'at802': ('02_flight_import/WPR24FA201_AT802.csv', 3, 'Air Tractor 802'), 'at402b': ('02_flight_import/CEN23LA324_AT402B.csv', 1, 'Air Tractor 402B'),
-        'at502b': ('01_flow/inputs/WPR24FA201_AT502B.csv', 1, 'Air Tractor 502B')}
+        'at502b': ('01_flow/inputs/WPR24FA201_AT502B.csv', 1, 'Air Tractor 502B'),
+        'at502b_2018': ('01_flow/inputs/CEN18FA339_AT502B.csv', 1, 'Air Tractor 502B (2018)')}
 R = 6371000.0; MAP_W = 24.4
 res = {}
 
@@ -21,6 +22,9 @@ def keep_rows(log):
     b = FL.blocks(log['t']); on = log['on'] == 1
     spraying = [k for k in np.unique(b) if on[b == k].any()]
     keep = np.zeros(len(b), bool)
+    if len(spraying) == 1:                                    # one block: leave out the last spray run and everything after it
+        iv = FL.on_intervals(log)
+        return (log['t'] >= log['t'][iv[0][0]] - 30) & (log['t'] <= log['t'][iv[-2][1]] + 2), b
     for k in spraying[:-1]:                                   # the last spraying block is left out whole
         i = np.where((b == k) & on)[0]; t0, t1 = log['t'][i[0]] - 30, log['t'][i[-1]] + 30
         keep |= (b == k) & (log['t'] >= t0) & (log['t'] <= t1)
@@ -36,8 +40,8 @@ for name, (path, onv, label) in RECS.items():
     z = log['altitude_as_logged_m'] - np.median(log['altitude_as_logged_m'][keep & on])
     t = log['t'] - log['t'][keep][0]
     K = dict(t=t[keep], x=x[keep], y=y[keep], z=z[keep], v=log['groundspeed_m_s'][keep], dirn=log['direction_as_logged_deg'][keep], on=on[keep].astype(float), block=b[keep])
-    if name == 'at502b':
-        resp = {int(r['source_line']): float(r['reported_applied_L_min']) for r in csv.DictReader(open(os.path.join(D, '01_flow/responses/WPR24FA201_AT502B.csv')))}
+    if name.startswith('at502b'):
+        resp = {int(r['source_line']): float(r['reported_applied_L_min']) for r in csv.DictReader(open(os.path.join(D, path.replace('inputs', 'responses'))))}
         K['required'] = log['required_L_min'][keep]; K['applied'] = np.array([resp[s] for s in log['source_line'][keep]])
     cols = list(K)
     with open(os.path.join(OUT, f'replay_{name}.csv'), 'w', newline='') as f:
@@ -102,6 +106,6 @@ for name, (path, onv, label) in RECS.items():
         res[name]['R3_footprint'] = dict(map_polygons_total=len(polys), map_polygons_touching_kept_blocks=len(touch), map_area_ha=float(in_map.sum() * g * g / 1e4), swept_area_ha=float(swept.sum() * g * g / 1e4),
                                          share_of_swept_inside_map=float((swept & in_map).sum() / swept.sum()), share_of_map_inside_swept=float((swept & in_map).sum() / in_map.sum()))
         json.dump(dict(width_m=MAP_W, polygons=[np.round(p, 1).tolist() for p in touch]), open(os.path.join(OUT, 'replay_at802_map.json'), 'w'))
-res['pass'] = dict(R1_reconstruction={k: bool(v['R1_median_error_pct'] < 2) for k, v in res.items()}, R2_lane_spacing_at802=bool(abs(res['at802']['R2_lane_spacing_median_m'] / MAP_W - 1) <= 0.10))
+res['pass'] = dict(R1_reconstruction={k: bool(v['R1_median_error_pct'] < 2) for k, v in res.items() if k != 'at502b_2018'}, R2_lane_spacing_at802=bool(abs(res['at802']['R2_lane_spacing_median_m'] / MAP_W - 1) <= 0.10))
 json.dump(res, open(os.path.join(W, 'chap28a_replay_checks.json'), 'w'), indent=1)
 print(json.dumps(res, indent=1))

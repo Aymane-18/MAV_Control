@@ -163,4 +163,4 @@ row matters more than the valve constants.
 
     python3 tools/fit_flow_2024.py
     python3 tools/test_flow_transfer.py
-    python3 launch_files/chap28b/mavsim_chap28b.py
+    python launch_files/chap28b/mavsim_chap28b.py

@@ -87,6 +87,31 @@
   ],
   "pass_length_median_m": 754.6189400059054
  },
+ "at502b_2018": {
+  "label": "Air Tractor 502B (2018)",
+  "rows_kept": 464,
+  "rows_total": 514,
+  "duration_kept_s": 231.2,
+  "blocks_kept": [
+   1
+  ],
+  "spray_intervals": 9,
+  "intervals_checked": 9,
+  "R1_median_error_pct": 2.998725556386274,
+  "R1_p90_error_pct": 3.629265597918539,
+  "passes": 6,
+  "R2_lane_spacing_median_m": 21.807374215756838,
+  "R2_lane_spacing_p25_p75_m": [
+   15.178059400769751,
+   22.48696533772973
+  ],
+  "spray_speed_median_m_s": 68.7994,
+  "spray_altitude_spread_p05_p95_m": [
+   -2.1336000000000013,
+   10.287000000000006
+  ],
+  "pass_length_median_m": 759.543379674265
+ },
  "pass": {
   "R1_reconstruction": {
    "at802": false,

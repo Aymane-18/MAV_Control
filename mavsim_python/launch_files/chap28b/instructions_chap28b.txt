@@ -3,17 +3,26 @@ What it is
   Tractor 502B (recorder log of 2024), frozen, and tested on another
   (recorder log of 2018). water_release/flow_model.py; the logs are read by
   water_release/flight_log.py. The logs come from public NTSB dockets and
-  are stored without positions in water_release/agri/chap28/.
+  are stored without place, date or time in water_release/agri/chap28/.
+  Viewer: viewers/spray_replay_viewer.py
 
 Run the demo
-  python3 launch_files/chap28b/mavsim_chap28b.py
-  Choose the aircraft and a spray window. Dots: reported flow. Grey:
-  required flow. Blue: the model. Sliders change the model; "frozen" puts
-  the tested values back.
+  python launch_files/chap28b/mavsim_chap28b.py
+  At the top of the file: AIRCRAFT ('at502b_2018', the test, or 'at502b',
+  where the model was built), REPLAY_SPEED, FOLLOW_AIRCRAFT, START_AT_RUN.
+  Left: the aircraft over the crop; the spray behind it follows the
+  reported flow. Right: flow asked for, reported and predicted over the
+  last 30 s, the model's error, ground speed and height.
+  The last spray run of the 2018 record is left out of the replay.
+
+Sliders on the model
+  python launch_files/chap28b/mavsim_chap28b_sliders.py
+  Pick the aircraft and a spray window; the sliders change the model and
+  "frozen" puts the tested values back.
 
 Run the test (a few seconds)
-  python3 tools/fit_flow_2024.py       # development: reads the 2024 log only
-  python3 tools/test_flow_transfer.py  # scores the frozen model on 2018
+  python tools/fit_flow_2024.py       # development: reads the 2024 log only
+  python tools/test_flow_transfer.py  # scores the frozen model on 2018
   Plan, frozen beforehand: water_release/chap28b_plan.json
   Writes water_release/chap28b_results.json and chap28b_flow.png.
   Four marks on the 2018 aircraft. Met: better than both simpler models
@@ -22,7 +31,7 @@ Run the test (a few seconds)
   limit of 12.1 %): the second aircraft starts more slowly than the model.
 
 Record the video
-  python3 launch_files/chap28b/record_chap28b_video.py out.mp4
+  xvfb-run -a python launch_files/chap28b/record_chap28b_video.py out.mp4
   The result is chap28b_flow_two_aircraft.mp4 at the top of the repository.
 
 Report
