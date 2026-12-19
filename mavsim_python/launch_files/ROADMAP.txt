@@ -149,9 +149,14 @@ Next
     logs cannot test a prescription change or the 0.41 s of chapter 27.
     Report: water_release/chap28b_report.md.
 
-28c Independent deposition patterns (to do)
-    Eight passes of Zhang et al. (2015), rotary atomizers, 194 card
-    readings; needs a rotary-atomizer spectrum, documented or bounded.
+28c Eight field passes with rotary atomizers (done)
+    The fixed model against the card lines of Zhang et al. (2015), M-18B
+    and Thrush 510G. Four of five marks met; the width mark fails on all
+    eight passes (the model's pattern is 1.5 to 5.5 times too wide: its
+    middle is about right, its tail of fine spray is not on the cards).
+    Drop sizes and atomizer positions are assumed, and the test is not
+    blind. All verdicts from 24f to 28c are now held by
+    tests/test_standing_marks.py. Report: water_release/chap28c_report.md.
 
 28d Blind end-to-end validation (waiting for data)
     Needs matched flight, controller, weather and collector records with

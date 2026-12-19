@@ -1,0 +1,36 @@
+What it is
+  The fixed spray model against eight field passes it was never set up
+  for: a PZL M-18B and a Thrush 510G with rotary atomizers, flown into the
+  wind over a line of water-sensitive cards (Zhang et al. 2015). Also the
+  standing of every mark from chapter 24f to 28b, held by tests.
+  Data: water_release/agri/zhang2015/
+
+Run the demo
+  python launch_files/chap28c/mavsim_chap28c.py
+  Needs water_release/chap28c_results.json. Choose the pass and one of the
+  cases run for the test (drop size, angle to the wind, eight or ten
+  atomizers). Grey bars: the cards. Blue: the model, centred on the cards.
+  "run" simulates the pass afresh with the sliders' angle and drop size
+  (a minute or two: fine drops stay up for minutes).
+
+Run the test (about 45 minutes on 4 cores; each finished run is saved)
+  python tools/test_rotary_patterns.py
+  Plan, frozen beforehand: water_release/chap28c_plan.json
+  Writes water_release/chap28c_results.json and chap28c_patterns.png.
+  Five marks, four met. Not met: width (the model's pattern is 1.5 to 5.5
+  times too wide; its middle is about right but it adds a long tail of
+  fine spray that the cards do not show). Met: the Thrush narrower than
+  the M-18B; the sideways shift is one the geometry allows; shape; variation
+  inside the swath. The paper gives no drop sizes and no atomizer
+  positions: both are assumed, and the test is not blind.
+
+Standing marks
+  python -m pytest -q tests/test_standing_marks.py
+  Fails if any stored verdict of chapters 24f to 28c changes.
+
+Record the video
+  xvfb-run -a python launch_files/chap28c/record_chap28c_video.py out.mp4
+  The result is chap28c_rotary_field_pass.mp4 at the top of the repository.
+
+Report
+  water_release/chap28c_report.md

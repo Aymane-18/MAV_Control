@@ -134,7 +134,7 @@ printed by others; no fresh AGDISP run exists.
 | 27 variable rate | Thomson AT-402B | 2 of 5 | flow lag 12.9 % against 10 %; rate timing; onset with nothing fitted |
 | 28a replay | seven recorder tables | counts all met | track rebuild on the 1 Hz log 4.1 % against 2 % |
 | 28b flow | second AT-502B | 3 of 4 | error 14.3 % against a limit of 12.1 % |
-| 28c rotary atomizers | Zhang et al. cards | 4 of 5 | width: 2 to 5 times too wide |
+| 28c rotary atomizers | Zhang et al. cards | 4 of 5 | width: 1.5 to 5.5 times too wide |
 
 One thread runs through the failures of 24f, 24g, 24h and 28c: **how much
 fine spray stays up, and where it comes down.** In 24h the model puts

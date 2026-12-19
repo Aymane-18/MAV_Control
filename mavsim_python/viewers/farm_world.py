@@ -28,6 +28,8 @@ TYPES = {   # span, length (m) and trim colour
     'at502b': dict(span=15.85, length=10.0, trim=(0.70, 0.12, 0.10)),
     'at502b_2018': dict(span=15.85, length=10.0, trim=(0.10, 0.45, 0.30)),
     'at402b': dict(span=15.54, length=9.9, trim=(0.15, 0.15, 0.18)),
+    'm18b': dict(span=17.70, length=9.47, trim=(0.85, 0.85, 0.88)),
+    'thrush510g': dict(span=14.48, length=9.85, trim=(0.10, 0.35, 0.65)),
 }
 
 
