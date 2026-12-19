@@ -101,9 +101,12 @@ shows the size is plausible for a plausible setup, not more.
 
 - Boom length 50, 60, 65, 75, 85 % of span: 13.8, 16.8, 17.8, 20.3, 24.3 m.
 - Release height 2, 3, 4.6, 6 m: 17.8, 20.3, 25.0, 28.0 m.
-- Crosswind 1, 2, 3.6 m/s: racetrack stays at 21.8 m, because every pass is
-  displaced the same way; back-and-forth drops to 12.3, 11.5, 11.3 m. The
-  pattern centre moves 3.0, 5.8, 9.9 m downwind.
+- Crosswind 1, 2, 3.6 m/s: the pattern centre moves 3.0, 5.8, 9.9 m
+  downwind; the swath stays at 21.8 m for racetrack and for
+  back-and-forth. **Correction (chapter 27b):** this report first said
+  back-and-forth dropped to 12.3, 11.5, 11.3 m. That came from mirroring
+  the wind along with the aircraft on the return pass and is withdrawn;
+  see `chap27b_report.md`.
 - Mixed boom of chapter 25 against its composite spectrum: 24.3 against
   25.0 m.
 - Second seed: 20.3 m, the same as the first.

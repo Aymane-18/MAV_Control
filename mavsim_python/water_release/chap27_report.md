@@ -151,3 +151,11 @@ Both are recorded in the plan file.
 - Drop size is held fixed while the boom pressure changes with rate
   (67 to 268 kPa between 28 and 56 L/ha).
 - Aircraft mass, boom length, height and wind are assumed.
+
+## Follow-up
+
+Chapter 27b (`chap27b_report.md`) repaired the dead-reckoning extrapolation
+(no reported number changed), looked into the flow miss (mostly timestamp
+resolution: 5.2 % without the samples where the command changes) and into
+the 0.41 s delay (direction-independent, upstream of the logged command,
+still fitted).

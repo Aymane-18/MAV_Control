@@ -76,7 +76,7 @@ def draw(_=None):
     axp.set_xlim(-40, 40); axp.set_ylabel('share per metre'); axp.legend(fontsize=8); axp.grid(alpha=.3)
     axp.set_title(f"single pass (downwind is negative): centre {st['centre_m']:+.1f} m, 90 % of the deposit within {st['width90_m']:.1f} m", fontsize=10)
     for k in range(-4, 5):
-        d = np.interp(-(y - k * L) if (mode == 'back_and_forth' and k % 2) else (y - k * L), y, dep, left=0, right=0)
+        d = np.interp(y - k * L, y, dep, left=0, right=0)   # the wind stays put when the aircraft turns round
         axo.plot(y, d * L, lw=0.8, color='tab:blue', alpha=.5)
     yy, tot = SW.overlap(y, dep, L, mode, dep)
     per = yy[-1] - yy[0] + (yy[1] - yy[0])

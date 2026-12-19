@@ -110,6 +110,21 @@ Next
     command is fitted, not explained. No measurements exist for the flight
     or for the amount on the ground. Report: water_release/chap27_report.md.
 
+27b Repairs after an outside review (done)
+    Four faults: release timing and mass accounting (an airborne share of
+    -0.196 % in 24h), the wind mirrored with the aircraft on return passes
+    (26), dead reckoning reading positions it could not have (27), and the
+    flow miss investigated rather than fitted. Benchmarks 24f, 24g, 24h,
+    25, 26 and 27 run again against their original marks: no verdict
+    changed. Withdrawn: chapter 26's claim that back-and-forth flying
+    halves the swath in a crosswind. 14 regression tests
+    (tests/test_spray_regression.py). Report: water_release/chap27b_report.md.
+
+28  Blind prediction of a real aircraft's pattern and variable-rate pass
+    (waiting for data)
+    Needs flight, GPS, flow, pressure, wind, nozzle and collector
+    measurements taken together on one clock.
+
 Held over
 ---------
 --  Multi-aircraft firefighting mission: several aircraft coordinating drops
