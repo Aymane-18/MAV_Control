@@ -8,7 +8,9 @@ mavsim_python
     2018 aircraft was scored (water_release/flow_model.py).
 
     Left: the aircraft over the crop; the spray behind it follows the
-    reported flow. Right: flow asked for, reported and predicted over the
+    reported flow, and each lane is coloured by reported flow over flow
+    asked for (red too little, green as asked, blue too much). The scenery
+    around the treated crop is invented; the aircraft is a schematic. Right: flow asked for, reported and predicted over the
     last 30 s, the model's error, ground speed and height.
 
     Result on the 2018 aircraft: error 14.3 % of the steady flow against

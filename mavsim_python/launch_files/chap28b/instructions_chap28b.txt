@@ -4,7 +4,9 @@ What it is
   (recorder log of 2018). water_release/flow_model.py; the logs are read by
   water_release/flight_log.py. The logs come from public NTSB dockets and
   are stored without place, date or time in water_release/agri/chap28/.
-  Viewer: viewers/spray_replay_viewer.py
+  Viewer: viewers/spray_replay_viewer.py; scenery and aircraft:
+  viewers/farm_world.py (sky, fields, roads, trees, farmsteads, and a
+  schematic Air Tractor of each type, also saved as viewers/air_tractor_*.stl)
 
 Run the demo
   python launch_files/chap28b/mavsim_chap28b.py

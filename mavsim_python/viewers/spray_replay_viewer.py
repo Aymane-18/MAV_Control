@@ -11,6 +11,13 @@ spray_replay_viewer
     not: bank and pitch (worked out from the track) and height above ground
     (the ground is placed 3 m under the lowest spraying).
 
+    The scenery around the treated crop is invented (the logs are stored
+    without their place) and the aircraft is a schematic of its type; both
+    come from viewers/farm_world.py and must be labelled so when shown.
+    Sprayed lanes are coloured by reported flow over flow asked for where
+    the log has both (red too little, green as asked, blue too much, as in
+    chapters 26 and 27) and pale blue where it has only the spray flag.
+
     Rendering frame: x = east, y = north, z = up. True scale, except the
     aircraft, drawn plane_scale times its size.
 """
@@ -18,7 +25,8 @@ import csv, json, os
 import numpy as np
 import pyqtgraph as pg
 import pyqtgraph.opengl as gl
-from stl import mesh as stl_mesh
+from scipy.interpolate import PchipInterpolator
+from viewers import farm_world as FW
 from tools.rotations import euler_to_rotation
 from viewers.city_world_viewer import transform_from, R_NED_TO_ENU
 
@@ -102,20 +110,12 @@ class SprayReplayViewer:
             plots = False; v.resize(*size)
         else:
             lay.addWidget(v, 3)
-        ext = 9000.0
-        v.addItem(gl.GLMeshItem(vertexes=np.array([[[-ext, -ext, -0.3], [ext, -ext, -0.3], [ext, ext, -0.3]], [[-ext, -ext, -0.3], [ext, ext, -0.3], [-ext, ext, -0.3]]]),
-                                color=(0.36, 0.48, 0.25, 1.0), smooth=False, glOptions='opaque'))
-        # a striped crop wherever the aircraft sprays
-        on = T['on'] == 1; rng = np.random.default_rng(3)
-        cells = {(int(np.floor(x / 400)), int(np.floor(y / 400))) for x, y in zip(T['x'][on], T['y'][on])}
-        cells |= {(i + a, j + b) for i, j in cells for a in (-2, -1, 0, 1, 2) for b in (-2, -1, 0, 1, 2)}
-        tex = np.zeros((200, 200, 4), np.uint8); stripe = 0.5 + 0.5 * np.sin(2 * np.pi * np.arange(200) / 3.0)
-        tex[:, :, :3] = np.clip((np.array([74, 112, 50])[None, :] + np.array([26, 30, 16])[None, :] * stripe[:, None])[None, :, :] + rng.normal(0, 2, (200, 1, 1)), 0, 255)
-        tex[:, :, 3] = 255
-        for i, j in cells:
-            it = gl.GLImageItem(tex); it.scale(2, 2, 1); it.translate(400 * i, 400 * j, -0.1); it.setGLOptions('opaque'); v.addItem(it)
+        FW.add_sky(v, (float(np.mean(T['x'])), float(np.mean(T['y']))))
+        self.ground = FW.add_ground(v, T)
+        rng = np.random.default_rng(3)
         # the sprayed lanes: every quad built once, shown up to the present
-        q, q_row = [], []
+        q, q_row, q_col = [], [], []
+        has_flow = 'applied' in T
         for a, c in T['runs']:
             x, y = T['x'][a:c + 1], T['y'][a:c + 1]
             if len(x) < 2: continue
@@ -124,19 +124,26 @@ class SprayReplayViewer:
                 P = np.array([(x[k] + nx[k], y[k] + ny[k], 0.15), (x[k + 1] + nx[k + 1], y[k + 1] + ny[k + 1], 0.15),
                               (x[k + 1] - nx[k + 1], y[k + 1] - ny[k + 1], 0.15), (x[k] - nx[k], y[k] - ny[k], 0.15)])
                 q += [P[[0, 1, 2]], P[[0, 2, 3]]]; q_row.append(a + k + 1)
+                ratio = T['applied'][a + k + 1] / max(T['required'][a + k + 1], 1.0) if has_flow else None
+                q_col.append(FW.ratio_colour(np.array([ratio]))[0] if has_flow else (0.78, 0.93, 1.0))
         self.quads, self.q_row = np.array(q), np.array(q_row)
-        self.lanes = gl.GLMeshItem(vertexes=self.quads[:2], color=(0.55, 0.95, 0.45, 0.0), smooth=False, glOptions='translucent'); v.addItem(self.lanes)
+        self.q_col = np.column_stack((np.repeat(np.array(q_col), 2, axis=0), np.full(2 * len(q_col), 0.72 if has_flow else 0.55)))
+        self.q_vcol = np.repeat(self.q_col[:, None, :], 3, axis=1)                 # one colour per corner of every triangle
+        self.lanes = gl.GLMeshItem(vertexes=self.quads[:2], vertexColors=self.q_vcol[:2], smooth=False, shader=None, glOptions='translucent'); v.addItem(self.lanes)
         for p in T['map']:
             v.addItem(gl.GLLinePlotItem(pos=np.column_stack((p[:, 0], p[:, 1], np.full(len(p), 0.3))), color=(1.0, 0.85, 0.2, 0.9), width=1.5, antialias=True))
-        # the aircraft and the spray behind it
-        pts = stl_mesh.Mesh.from_file(os.path.join(os.path.dirname(__file__), 'aircraft1.stl')).points.reshape(-1, 3)
-        body = 4.5 * span / 18.1 * plane_scale * pts @ (np.diag([-1, -1, 1]) @ R_NED_TO_ENU.T).T
-        faces = np.arange(len(body)).reshape(-1, 3)
-        tri = body[faces]
-        nrm = np.cross(tri[:, 1] - tri[:, 0], tri[:, 2] - tri[:, 0]); nrm /= np.linalg.norm(nrm, axis=1, keepdims=True) + 1e-12
-        k_face = 0.55 + 0.45 * np.abs(nrm @ np.array([0.3, 0.2, -0.93]))
-        col = np.column_stack((np.clip(np.outer(k_face, (0.98, 0.80, 0.10)), 0, 1), np.ones(len(faces))))
-        self.plane = gl.GLMeshItem(meshdata=gl.MeshData(vertexes=body, faces=faces, faceColors=col), smooth=False, glOptions='opaque'); v.addItem(self.plane)
+        # the aircraft (a schematic of its type), its shadow and the spray behind it
+        self.plane, self._plane_body = FW.aircraft_item(name, plane_scale)
+        v.addItem(self.plane)
+        self.shadow = gl.GLMeshItem(vertexes=np.zeros((1, 3, 3)), color=(0.0, 0.0, 0.0, 0.33), smooth=False, shader=None, glOptions='translucent', drawEdges=False); v.addItem(self.shadow)
+        # smooth motion between the recorder's rows: one monotone curve per unbroken stretch of the record
+        self.pieces = []
+        cut = np.where(np.diff(T['t']) > 2.0)[0] + 1
+        for seg in np.split(np.arange(len(T['t'])), cut):
+            seg = seg[np.concatenate(([True], np.diff(T['t'][seg]) > 0))]
+            if len(seg) < 3: continue
+            tt = T['t'][seg]; psi = np.unwrap(self.psi[seg])
+            self.pieces.append((tt[0], tt[-1], [PchipInterpolator(tt, a_) for a_ in (T['x'][seg], T['y'][seg], T['h'][seg], self.phi[seg], self.theta[seg], psi)]))
         self.mist = gl.GLScatterPlotItem(pos=np.zeros((1, 3)), size=0.9, color=(1, 1, 1, 0), pxMode=False); self.mist.setGLOptions('translucent'); v.addItem(self.mist)
         self.rng, self.cam = rng, None
         # ---- plots on one time axis (seconds before now)
@@ -169,18 +176,25 @@ class SprayReplayViewer:
         return int(np.searchsorted(self.T['t'], t).clip(1, len(self.T['t']) - 1))
 
     def state(self, t):
-        """position and attitude at time t, between rows (held across gaps)"""
-        T = self.T; i = self.row(t); t0, t1 = T['t'][i - 1], T['t'][i]
-        f = 0.0 if (t1 - t0 > 2.0 or t1 <= t0) else float(np.clip((t - t0) / (t1 - t0), 0, 1))
-        lerp = lambda a: a[i - 1] + f * (a[i] - a[i - 1])
-        dpsi = (self.psi[i] - self.psi[i - 1] + np.pi) % (2 * np.pi) - np.pi
-        return i, np.array([lerp(T['x']), lerp(T['y']), max(lerp(T['h']), 1.0)]), lerp(self.phi), lerp(self.theta), self.psi[i - 1] + f * dpsi
+        """position and attitude at time t: along a smooth curve through the recorder's rows; held where the record breaks"""
+        i = self.row(t)
+        for t0, t1, f in self.pieces:
+            if t0 <= t <= t1:
+                x, y, h, phi, theta, psi = (float(g(t)) for g in f)
+                return i, np.array([x, y, max(h, 1.0)]), phi, theta, psi
+        T = self.T
+        return i, np.array([T['x'][i], T['y'][i], max(T['h'][i], 1.0)]), self.phi[i], self.theta[i], self.psi[i]
 
     def update(self, t, follow=True, chase_distance=300.0, elevation=17.0, orbit=0.0):
         T = self.T; i, p, phi, theta, psi = self.state(t)
         n = int(np.searchsorted(self.q_row, i, side='right'))
-        self.lanes.setMeshData(vertexes=self.quads[:max(2 * n, 2)], color=(0.55, 0.95, 0.45, 0.62 if n else 0.0), smooth=False)
-        self.plane.setTransform(transform_from(R_NED_TO_ENU @ euler_to_rotation(phi, theta, psi), p + np.array([0, 0, 1.2 * self.plane_scale])))
+        if n:
+            self.lanes.setMeshData(vertexes=self.quads[:2 * n], vertexColors=self.q_vcol[:2 * n], smooth=False)
+        self.lanes.setVisible(bool(n))
+        R = R_NED_TO_ENU @ euler_to_rotation(phi, theta, psi); pos = p + np.array([0, 0, 1.9 * self.plane_scale])
+        self.plane.setTransform(transform_from(R, pos))
+        tri = self._plane_body @ R.T + pos; tri[:, :, 2] = 0.4
+        self.shadow.setMeshData(vertexes=tri)
         on = bool(T['on'][i - 1] == 1 and T['on'][i] == 1)
         flowing = on if self.pred is None else T['applied'][i] > 20.0     # with a flow channel the spray follows the reported flow
         if flowing:
@@ -208,3 +222,39 @@ class SprayReplayViewer:
             else:
                 self.curves['on'].setData(x, T['on'][m])
         return i, on
+
+    def minimap(self, t, size=(300, 300), window_s=600.0):
+        """the job from straight above, as a picture: the treated crop, the lanes laid so far in their colours,
+        the application map where there is one, and the aircraft. North is up. Returns a PIL image."""
+        from PIL import Image, ImageDraw
+        T = self.T; i, p, _, _, psi = self.state(t)
+        near = (T['on'] == 1) & (np.abs(T['t'] - t) <= window_s)
+        if not near.any():
+            k = np.where(T['on'] == 1)[0]; k = k[np.argmin(np.abs(T['t'][k] - t))]; near = (T['on'] == 1) & (np.abs(T['t'] - T['t'][k]) <= window_s)
+        cx, cy = 0.5 * (T['x'][near].min() + T['x'][near].max()), 0.5 * (T['y'][near].min() + T['y'][near].max())
+        half = 0.5 * max(np.ptp(T['x'][near]), np.ptp(T['y'][near])) + 250.0
+        W, H = size; sc = W / (2 * half)
+        to = lambda x, y: ((x - cx + half) * sc, (cy + half - y) * sc)
+        im = Image.new('RGBA', size, (60, 84, 48, 255)); d = ImageDraw.Draw(im, 'RGBA')
+        g = self.ground; res = g['res']
+        i0, i1 = int((cx - half - g['x0']) / res), int((cx + half - g['x0']) / res); j0, j1 = int((cy - half - g['y0']) / res), int((cy + half - g['y0']) / res)
+        sub = np.zeros((i1 - i0, j1 - j0), bool)
+        a0, a1 = max(i0, 0), min(i1, g['treated'].shape[0]); b0, b1 = max(j0, 0), min(j1, g['treated'].shape[1])
+        if a1 > a0 and b1 > b0:
+            sub[a0 - i0:a1 - i0, b0 - j0:b1 - j0] = g['treated'][a0:a1, b0:b1]
+        crop = Image.fromarray((sub.T[::-1] * 255).astype(np.uint8)).resize(size)
+        im.paste(Image.new('RGBA', size, (36, 110, 44, 255)), (0, 0), crop)
+        for poly in T['map']:
+            d.line([to(x, y) for x, y in poly], fill=(255, 215, 60, 140), width=1)
+        n = int(np.searchsorted(self.q_row, i, side='right'))
+        for k in range(0, n):
+            quad = np.vstack((self.quads[2 * k], self.quads[2 * k + 1][2:]))
+            col = tuple(int(255 * c) for c in self.q_col[2 * k][:3]) + (235,)
+            d.polygon([to(x, y) for x, y, _ in quad], fill=col)
+        x, y = to(p[0], p[1]); u = (np.sin(psi), -np.cos(psi))
+        d.polygon([(x + 9 * u[0], y + 9 * u[1]), (x - 5 * u[0] - 5 * u[1], y - 5 * u[1] + 5 * u[0]), (x - 5 * u[0] + 5 * u[1], y - 5 * u[1] - 5 * u[0])], fill=(255, 235, 60, 255), outline=(0, 0, 0, 255))
+        bar = 500.0 if half > 900 else 200.0
+        d.line((12, H - 14, 12 + bar * sc, H - 14), fill=(255, 255, 255, 255), width=3); d.text((12, H - 32), f'{bar:.0f} m', fill=(255, 255, 255, 255))
+        d.text((W - 22, 8), 'N', fill=(255, 255, 255, 255)); d.line((W - 18, 40, W - 18, 22), fill=(255, 255, 255, 255), width=2); d.polygon([(W - 18, 18), (W - 22, 26), (W - 14, 26)], fill=(255, 255, 255, 255))
+        d.rectangle((0, 0, W - 1, H - 1), outline=(255, 255, 255, 200), width=2)
+        return im

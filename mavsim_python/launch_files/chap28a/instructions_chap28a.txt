@@ -3,7 +3,9 @@ What it is
   802, 402B and 502B; public NTSB docket exhibits), after importing and
   checking all seven recorder tables of the chapter 28 data package.
   Nothing is simulated: this tests the importer and the timing.
-  Viewer: viewers/spray_replay_viewer.py
+  Viewer: viewers/spray_replay_viewer.py; scenery and aircraft:
+  viewers/farm_world.py (sky, fields, roads, trees, farmsteads, and a
+  schematic Air Tractor of each type, also saved as viewers/air_tractor_*.stl)
 
 Run the demo
   python launch_files/chap28a/mavsim_chap28a.py
@@ -18,6 +20,11 @@ What is recorded and what is not
   Recorded: position, direction, speed, altitude changes, spray flag.
   Not recorded: bank and pitch (worked out from the track) and height
   above ground (the ground is placed 3 m under the lowest spraying).
+  Invented: everything on the ground except the treated crop, because
+  the logs are stored without their place. The aircraft shape is a
+  schematic of its type, not the maker's geometry.
+  Lanes: pale blue where only the spray flag is logged; for the 502B,
+  coloured by reported flow over flow asked for.
   The aircraft is drawn at twice its size. Spraying work only; the last
   spraying block of each record is left out. Positions are metres from
   the middle of the track: no place, date or time.
