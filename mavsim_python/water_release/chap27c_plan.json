@@ -1,0 +1,14 @@
+{
+ "title": "Chapter 27c: three numerical faults and one wrong sentence found in a second review",
+ "written": "after each point had been checked in the code and before any repair or rerun",
+ "faults": {
+  "irregular_timestamps": "deposit() in variable_rate.py takes the first time step for the whole record. With uneven steps the litres released are wrong (the reviewer's synthetic case gave 1.60 L for 1.00 L). Repair: integrate with each step's own length.",
+  "half_cell_offset": "throw_kernel() returns offsets at bin centres (-39.75, -39.25, ...) and deposit() places them as if they were whole cells (-40.0, -39.5, ...). Every deposit is laid 0.25 m behind where it belongs. Repair: bin the throw on cells centred on whole multiples of the cell.",
+  "recorder_logs": "nothing in the code handles a real recorder log: repeated timestamps, blank spray states, gaps. Repair: a reader (water_release/flight_log.py) in which a repeated time has zero weight, nothing is integrated across a gap of more than 2 s, and a blank state is unknown (not on, not off) in the primary count, with carry-forward as a stated sensitivity.",
+  "criterion_in_27b_report": "the 27b report describes the AT-802 mark of 24h as 'within 10 points' of AGDISP's efficiency. The mark frozen in chap24h_plan.json is downwind deposition within a factor of two of AGDISP (8.0-32.0 % and 5.4-21.6 %). The verdict (not met) was computed with the right mark by the test script; only the report's wording and the numbers shown were wrong. Repair: the table row."
+ },
+ "rerun": "chapter 27 only (the only user of deposit and throw_kernel), with its original pass marks, written to water_release/chap27c/. The verdict of the rerun replaces the earlier one whichever way it goes.",
+ "tests": "added to tests/test_spray_regression.py: one litre released on uneven steps is one litre on the ground; a deposit from a point release with a known throw lands centred where it should, to within a hundredth of a cell; the reader reproduces every count in the data package's clock_checks.csv for the two flow logs; a repeated time adds no volume; nothing is integrated across a gap; blank states are counted as unknown.",
+ "data": "the two AT-502B flow logs of the chapter 28 package, with positions removed, are stored in water_release/agri/chap28/ for these tests. The response channel (applied flow) is read only to count rows; no flow comparison is made in this chapter.",
+ "expectation_recorded_beforehand": "chapter 27 verdicts unchanged. Onset positions move forward by 0.25 m in the deposit, which shows as 0 or 2 m on cards laid every 2 m; mean onset errors move by less than 1 m. Zone accuracy changes by less than 1 point. The simulated flights have even steps, so the timestamp fault changes nothing there."
+}
